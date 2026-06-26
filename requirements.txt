@@ -1,0 +1,8 @@
+ryu
+eventlet==0.30.2
+requests
+python-dotenv
+pandas
+jupyter
+openai
+anthropic
