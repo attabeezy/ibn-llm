@@ -1,6 +1,6 @@
 # Research Contribution Direction
 
-**Status:** Pending final decision (fill in after running `notebooks/01_ibnbench_exploration.ipynb`)
+**Status:** Decided — Dir 2 (Conflict Detection), confirmed 2026-07-16 after building and evaluating a symbolic conflict detector against the real IBNBench FlowConflict data.
 
 ---
 
@@ -33,13 +33,13 @@
 ## Chosen Direction
 
 **[ ] Dir 1 — Cross-controller benchmark**  
-**[ ] Dir 2 — Conflict detection as first-class component** ← recommended  
+**[x] Dir 2 — Conflict detection as first-class component** ← recommended, chosen  
 **[ ] Dir 3 — Latency/accuracy tradeoff study**
 
 *Check one box above after reviewing the notebook output and deciding.*
 
 ---
 
-## Justification (fill in after deciding)
+## Justification
 
-> _Write 1–2 sentences explaining why this direction was chosen over the alternatives, citing specific dataset properties or setup constraints that made it the best fit._
+Direction 2 was confirmed after implementing a symbolic, formal conflict detector (`src/conflict/`) and evaluating it against the real IBNBench FlowConflict data across all four controllers: binary conflict/no-conflict detection achieves F1 between 0.947 and 1.0 with zero false positives anywhere, deterministically and without any LLM calls — a strong, clearly novel result relative to prior work, which treats conflict checking as secondary or implicit. Cross-controller benchmarking (Dir 1) remained a secondary consideration only, since it would have added scope without a comparable ground-truth evaluation angle. See `project.md`'s Known Limitations section for the caveats found during evaluation (conflict-*type* classification has a real ceiling, independent of implementation quality).
