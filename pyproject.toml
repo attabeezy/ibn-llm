@@ -1,0 +1,26 @@
+[project]
+name = "ibn-llm"
+version = "0.1.0"
+description = "Intent-based networking LLM experiments"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic",
+    "eventlet==0.33.3",
+    "openai",
+    "openpyxl",
+    "pandas",
+    "python-dotenv",
+    "requests",
+    "ryu",
+]
+
+[dependency-groups]
+dev = ["jupyterlab", "pytest"]
+
+[tool.uv]
+package = false
+build-constraint-dependencies = ["setuptools==67.8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
