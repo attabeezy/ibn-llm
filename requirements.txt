@@ -3,6 +3,7 @@ eventlet==0.30.2
 requests
 python-dotenv
 pandas
+openpyxl
 jupyter
 openai
 anthropic

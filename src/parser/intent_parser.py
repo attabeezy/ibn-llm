@@ -4,46 +4,173 @@ import json
 import os
 import re
 
-import anthropic
+import openai
 from dotenv import load_dotenv
 
 load_dotenv()
+
+OPENROUTER_MODEL = "anthropic/claude-haiku-4.5"
 
 SYSTEM_PROMPT = """\
 You are an SDN flow rule compiler. Given a plain English network intent and a target \
 controller, output a single valid JSON flow rule for that controller. \
 Output ONLY the JSON object — no explanation, no markdown fences."""
 
-# Few-shot examples (Ryu format) included in every request to anchor output format.
-RYU_EXAMPLES = [
-    {
-        "intent": "In switch 1, forward TCP traffic on port 80 destined for 10.0.0.3 through port 2.",
-        "flow": {
-            "dpid": 1,
-            "table_id": 0,
-            "priority": 100,
-            "match": {"eth_type": 2048, "ip_proto": 6, "tcp_dst": 80, "ipv4_dst": "10.0.0.3"},
-            "actions": [{"type": "OUTPUT", "port": 2}],
+# Few-shot examples, one pair per controller, anchoring each controller's
+# distinct target JSON shape. Deliberately synthetic (different switch/IP/port
+# values than any real IBNBench Intent2Flow row) so evaluation runs don't leak
+# ground-truth answers through the prompt.
+FEW_SHOT_EXAMPLES: dict[str, list[dict]] = {
+    "Ryu": [
+        {
+            "intent": "In switch 1, forward TCP traffic on port 80 destined for 10.0.0.3 through port 2.",
+            "flow": {
+                "dpid": 1,
+                "table_id": 0,
+                "priority": 100,
+                "match": {"eth_type": 2048, "ip_proto": 6, "tcp_dst": 80, "ipv4_dst": "10.0.0.3"},
+                "actions": [{"type": "OUTPUT", "port": 2}],
+            },
         },
-    },
-    {
-        "intent": "Forward traffic entering on port 1 of switch 2 to port 2.",
-        "flow": {
-            "dpid": 2,
-            "table_id": 0,
-            "priority": 50,
-            "match": {"in_port": 1},
-            "actions": [{"type": "OUTPUT", "port": 2}],
+        {
+            "intent": "Forward traffic entering on port 1 of switch 2 to port 2.",
+            "flow": {
+                "dpid": 2,
+                "table_id": 0,
+                "priority": 50,
+                "match": {"in_port": 1},
+                "actions": [{"type": "OUTPUT", "port": 2}],
+            },
         },
-    },
-]
+    ],
+    "ONOS": [
+        {
+            "intent": "In switch 2, forward UDP traffic on port 53 destined for 10.0.0.5 through port 4.",
+            "flow": {
+                "flows": [
+                    {
+                        "priority": 105,
+                        "timeout": 0,
+                        "isPermanent": "true",
+                        "deviceId": "of:0000000000000002",
+                        "treatment": {"instructions": [{"type": "OUTPUT", "port": "4"}]},
+                        "selector": {
+                            "criteria": [
+                                {"type": "ETH_TYPE", "ethType": "0x0800"},
+                                {"type": "IPV4_DST", "ip": "10.0.0.5/32"},
+                                {"type": "IP_PROTO", "protocol": 17},
+                                {"type": "UDP_DST", "udpPort": 53},
+                            ]
+                        },
+                    }
+                ]
+            },
+        },
+        {
+            "intent": "Forward traffic entering on port 1 of switch 3 to port 2.",
+            "flow": {
+                "flows": [
+                    {
+                        "priority": 50,
+                        "timeout": 0,
+                        "isPermanent": "true",
+                        "deviceId": "of:0000000000000003",
+                        "treatment": {"instructions": [{"type": "OUTPUT", "port": "2"}]},
+                        "selector": {"criteria": [{"type": "IN_PORT", "port": "1"}]},
+                    }
+                ]
+            },
+        },
+    ],
+    "ODL": [
+        {
+            "intent": "In switch 2, forward UDP traffic on port 53 destined for 10.0.0.5 through port 4.",
+            "flow": {
+                "flow-node-inventory:flow": [
+                    {
+                        "id": "1",
+                        "priority": 105,
+                        "table_id": 0,
+                        "match": {
+                            "ethernet-match": {"ethernet-type": {"type": 2048}},
+                            "ipv4-destination": "10.0.0.5/32",
+                            "ip-match": {"ip-protocol": 17},
+                            "udp-destination-port": 53,
+                        },
+                        "instructions": {
+                            "instruction": [
+                                {
+                                    "order": 0,
+                                    "apply-actions": {
+                                        "action": [
+                                            {"order": 0, "output-action": {"output-node-connector": "4"}}
+                                        ]
+                                    },
+                                }
+                            ]
+                        },
+                    }
+                ]
+            },
+        },
+        {
+            "intent": "Forward traffic entering on port 1 of switch 3 to port 2.",
+            "flow": {
+                "flow-node-inventory:flow": [
+                    {
+                        "id": "1",
+                        "priority": 50,
+                        "table_id": 0,
+                        "match": {"in-port": 1},
+                        "instructions": {
+                            "instruction": [
+                                {
+                                    "order": 0,
+                                    "apply-actions": {
+                                        "action": [
+                                            {"order": 0, "output-action": {"output-node-connector": "2"}}
+                                        ]
+                                    },
+                                }
+                            ]
+                        },
+                    }
+                ]
+            },
+        },
+    ],
+    "Floodlight": [
+        {
+            "intent": "In switch 2, forward UDP traffic on port 53 destined for 10.0.0.5 through port 4.",
+            "flow": {
+                "switch": "00:00:00:00:00:00:00:02",
+                "priority": "100",
+                "eth_type": "0x0800",
+                "ip_proto": "17",
+                "udp_dst": "53",
+                "ipv4_dst": "10.0.0.5",
+                "actions": "output=4",
+            },
+        },
+        {
+            "intent": "Forward traffic entering on port 1 of switch 3 to port 2.",
+            "flow": {
+                "switch": "00:00:00:00:00:00:00:03",
+                "priority": "50",
+                "in_port": "1",
+                "actions": "output=2",
+            },
+        },
+    ],
+}
 
 
 def _build_few_shot_text(controller: str) -> str:
-    if controller != "Ryu":
+    examples = FEW_SHOT_EXAMPLES.get(controller)
+    if not examples:
         return ""
-    lines = ["Examples (Ryu):"]
-    for ex in RYU_EXAMPLES:
+    lines = [f"Examples ({controller}):"]
+    for ex in examples:
         lines.append(f"Intent: {ex['intent']}")
         lines.append(f"Flow rule: {json.dumps(ex['flow'])}")
         lines.append("")
@@ -63,19 +190,24 @@ def translate_intent(intent: str, controller: str = "Ryu") -> dict:
     Raises:
         ValueError: If the LLM output cannot be parsed as valid JSON.
     """
-    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+    client = openai.OpenAI(
+        api_key=os.environ["OPENROUTER_API_KEY"],
+        base_url="https://openrouter.ai/api/v1",
+    )
 
     few_shot = _build_few_shot_text(controller)
     user_message = f"{few_shot}Intent: {intent}\nController: {controller}\nFlow rule:"
 
-    response = client.messages.create(
-        model="claude-sonnet-4-6",
+    response = client.chat.completions.create(
+        model=OPENROUTER_MODEL,
         max_tokens=512,
-        system=SYSTEM_PROMPT,
-        messages=[{"role": "user", "content": user_message}],
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_message},
+        ],
     )
 
-    raw = response.content[0].text.strip()
+    raw = response.choices[0].message.content.strip()
 
     # Strip markdown fences if the model adds them despite instructions
     raw = re.sub(r"^```[a-z]*\n?", "", raw)

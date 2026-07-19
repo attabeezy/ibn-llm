@@ -17,22 +17,19 @@ def flow_rule_match(predicted: dict, expected: dict) -> bool:
     return predicted == expected
 
 
-def soft_match(predicted: dict, expected: dict) -> float:
+def soft_match(predicted, expected) -> float:
     """Field-level F1: fraction of expected key-value pairs present in predicted."""
-    def flatten(d: dict, prefix: str = "") -> dict:
+    def flatten(v, prefix: str = "") -> dict:
         out = {}
-        for k, v in d.items():
-            key = f"{prefix}.{k}" if prefix else k
-            if isinstance(v, dict):
-                out.update(flatten(v, key))
-            elif isinstance(v, list):
-                for i, item in enumerate(v):
-                    if isinstance(item, dict):
-                        out.update(flatten(item, f"{key}[{i}]"))
-                    else:
-                        out[f"{key}[{i}]"] = item
-            else:
-                out[key] = v
+        if isinstance(v, dict):
+            for k, sub in v.items():
+                key = f"{prefix}.{k}" if prefix else k
+                out.update(flatten(sub, key))
+        elif isinstance(v, list):
+            for i, item in enumerate(v):
+                out.update(flatten(item, f"{prefix}[{i}]"))
+        else:
+            out[prefix] = v
         return out
 
     exp_flat = flatten(expected)
