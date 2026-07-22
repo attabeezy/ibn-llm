@@ -19,3 +19,6 @@ data/ibnbench/
 # OS
 .DS_Store
 Thumbs.db
+
+# Draft research writeup (not for the public repo yet)
+research.md
