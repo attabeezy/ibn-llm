@@ -194,6 +194,10 @@ All required software is open-source and freely available. IBNBench carries an M
 
 > Weeks 1–4 are implementation-heavy; do not allow paper writing to slip into this window. Weeks 5–6 are writing-only. Week 7 is a protected buffer — treat any work entering this week as a schedule risk and escalate scope cuts immediately.
 
+**Status update (2026-07-28):** A technical-hardening pass (11 issues, tracked and executed sequentially/in parallel via subagents, each independently verified before merge) closed out reproducibility, correctness, and test-coverage gaps found in a repo audit — see the 8 commits from `chore(deps)` through `docs(conflict)` for the full list. Headline changes: `requirements.txt` removed (uv is now the sole dependency source), the Imbrication classification heuristic was calibrated (Ryu 80.0%→96.7%, Floodlight 73.3%→80.0% type accuracy, binary F1 unchanged), real JSON-schema enforcement was added to the LLM parser, the `soft_match`/F1 metric-naming bug was fixed (it's recall), test coverage grew from 6 to 46 tests including a regression guard on the headline conflict-detection F1, and a minimal live Ryu/Mininet demo was built (conflict-blocking logic verified end-to-end with real data; the full live `sudo` run is blocked by a confirmed structural Ryu-4.34/Python-3.12/eventlet incompatibility with no fixable version combination — see the README's "Known issue" note).
+
+**This closes out the implementation-hardening scope described for Weeks 1–4 above.** Per the original roadmap this project is now entering Week 5/6 territory (paper writing/revision) already Jul 28 — i.e. behind the original Week 5 (Jul 21–27) deadline for a full draft. **Next phase, not yet started: paper and related-work.** Concretely: `research.md` has no Related Work section and cites none of the six comparator papers already listed below despite the differentiation analysis existing in this file (see "Novelty Gap and Research Directions" above) — porting that analysis into `research.md` with real citations is the first paper-phase task, followed by full IEEE-format conversion and the rest of the Week 6 revision checklist.
+
 ---
 
 ## References
