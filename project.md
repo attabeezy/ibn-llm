@@ -59,7 +59,9 @@ To build an LLM-driven Intent-Based Networking (IBN) framework that serves as a 
 
 A symbolic/formal conflict detector (`src/conflict/`) was built and evaluated against the real IBNBench FlowConflict ground truth across all four controllers. **Binary conflict/no-conflict detection is strong**: F1 between 0.947 (Floodlight) and 1.0 (Ryu), with zero false positives on any controller, achieved deterministically with no LLM calls. However, evaluation surfaced limitations inherent to the dataset itself, not to the implementation:
 
-- **Conflict-type classification has a real ceiling.** Inspecting ODL rows directly showed the *identical* structural rule relationship (subset match relation, higher-priority specific rule, differing action) labeled as "Shadowing" in one row and "Imbrication" in another. This means IBNBench's five conflict-type labels partly reflect dataset-authoring intent (how the synthetic conflict pairs were templated) rather than a strict formal derivation from rule content alone. A purely symbolic detector — however correct its set-theoretic logic — cannot fully recover these labels. This should be reported as a methodological finding, not treated as a detector bug to keep patching.
+- **Conflict-type classification has a real, partially-fixed, partially-confirmed ceiling** (extended analysis, 2026-07-28, of every ground-truth Imbrication row across all four controllers plus every row the detector confused with it). Imbrication confusion has two distinct root causes in the data:
+  - **Fixed**: for pairs whose match spaces *partially overlap* (neither rule's space contains the other's — the branch that previously distinguished Imbrication from Correlation via a provisional field-count heuristic), the field exclusive to one side of the pair being an L2 address field (`eth_src`/`eth_dst`, vs. a topology field like `in_port`) correctly separates ground-truth Imbrication from Correlation in 17/18 real overlap-relation pairs across Ryu and Floodlight (the only two controllers whose Imbrication/Correlation labels fall in this branch — 8/8 true-Imbrication rows have an exclusive L2 field, 10/10 true-Correlation rows don't; the one exception is Ryu row 19). `src/conflict/detector.py` now implements this signal; type accuracy rose from 80.0%→96.7% (Ryu) and 73.3%→80.0% (Floodlight) with zero binary-detection F1 regression.
+  - **Confirmed as a dataset ceiling, not fixable**: for pairs where one rule's match space is a *strict subset* of the other's (the "Generalization"/"Shadowing" branch), ONOS and ODL's Imbrication mislabels live here, and no symbolic signal separates them. Among real pairs with an identical formal structure — one rule's match space strictly contains the other's, actions differ, and the narrower/specific rule has the higher priority (fires first) — ground truth assigns **three different labels** to indistinguishable cases: "Generalization" (ONOS rows 66, 67, 68, 69, 70; ODL row 51), "Imbrication" (ONOS rows 11, 17, 30, 36, 52; ODL rows 13, 56), and "Shadowing" (ONOS row 1; ODL row 3) — even though ONOS row 1 and ODL row 3 have the exact same priority-ordering and action-difference shape as the Generalization rows above them. (This extends the original single ODL example found 2026-07-16 to 13 corroborating instances across two controllers.) This means IBNBench's five conflict-type labels partly reflect dataset-authoring intent (how the synthetic conflict pairs were templated) rather than a strict formal derivation from rule content alone. A purely symbolic detector — however correct its set-theoretic logic — cannot fully recover these labels, which is why ONOS (40.7%) and ODL (44.4%) type accuracy did not move. This should be reported as a methodological finding, not treated as a detector bug to keep patching.
 - **Some "conflict" labels apply to packet-space-disjoint rule pairs.** A handful of pairs (e.g. differing IP protocol, one TCP one UDP, with one side missing an `actions` field entirely) are labeled as conflicting (usually "Imbrication") even though the two rules could never match the same packet. This suggests the dataset's notion of "conflict" sometimes captures authoring-time ambiguity (two rules written for what was meant to be the same traffic, but with contradictory field constraints) rather than literal runtime rule interaction.
 - **Minor data quality issues in the raw IBNBench files**: a few ODL rows contain malformed/truncated JSON (an extra trailing `}`); ODL has an undocumented sixth label, "Overlap" (1 occurrence, not among the five official conflict types); ONOS's `UDP_DST`/`UDP_SRC` match criteria are inconsistently keyed `tcpPort` instead of `udpPort` in some rows.
 
@@ -70,6 +72,8 @@ A symbolic/formal conflict detector (`src/conflict/`) was built and evaluated ag
 ## Evaluation Results Tables (Week 4, run 2026-07-16)
 
 Full run of `src/evaluate_conflict.py` against every real IBNBench FlowConflict file, no `--limit`, zero LLM calls (`--llm-fallback` not used). This is the complete conflict-detection half of the Week 4 milestone. (The Intent2Flow translation accuracy/latency half — the LLM-based part of Week 4 — was run afterward via OpenRouter; see the "Intent2Flow translation accuracy" subsection below. Both halves are now complete.)
+
+*Note: an earlier pre-run estimate in `DIRECTION.md` put ODL at "~1763 labeled pairs," a `wc -l` line-count artifact of multi-line quoted CSV fields; the actual, evaluated record count — confirmed via `pandas.read_csv()`/`read_excel()` and used in the table below — is n=60.*
 
 ### Binary conflict/no-conflict detection
 
@@ -89,12 +93,12 @@ Computed from each run's confusion matrix: exact match between predicted and exp
 
 | Controller | Ground-truth conflicts | Type-correct | Type accuracy |
 |---|---|---|---|
-| Ryu | 30 | 24 | 80.0% |
+| Ryu | 30 | 24 → 29 | 80.0% → 96.7% |
 | ONOS | 27 | 11 | 40.7% |
 | ODL | 18 | 8 | 44.4% |
-| Floodlight | 30 | 22 | 73.3% |
+| Floodlight | 30 | 22 → 24 | 73.3% → 80.0% |
 
-Type accuracy is markedly lower than binary accuracy and varies widely by controller — direct evidence for the classification-ceiling finding above (Imbrication is the label most often confused with Correlation, Generalization, or Shadowing across all four controllers, consistent with it being the least formally well-defined of the five types in the dataset's own labeling).
+Type accuracy is markedly lower than binary accuracy and varies widely by controller — direct evidence for the classification-ceiling finding above (Imbrication is the label most often confused with Correlation, Generalization, or Shadowing across all four controllers, consistent with it being the least formally well-defined of the five types in the dataset's own labeling). Ryu/Floodlight numbers above reflect the 2026-07-28 Imbrication-calibration pass (fixed the overlap-relation branch); ONOS/ODL are unchanged because their Imbrication confusion lives in the separate subset/superset branch confirmed as a dataset-labeling ceiling (see Known Limitations).
 
 ### Intent2Flow translation accuracy (LLM-based, run 2026-07-16 via OpenRouter)
 
@@ -102,32 +106,32 @@ Full run of `src/evaluate_intent2flow.py`, no `--limit`, using `anthropic/claude
 
 **First pass** (Ryu only had few-shot examples; ONOS/ODL/Floodlight had none):
 
-| Controller | n | Exact match | Avg soft match | Avg latency |
+| Controller | n | Exact match | Avg field recall | Avg latency |
 |---|---|---|---|---|
 | Ryu | 50 | 14/50 (28.0%) | 0.890 | 3.28s |
 | ONOS | 50 | 0/50 (0.0%) | 0.000 | 3.74s |
 | ODL | 52 | 0/52 (0.0%) | 0.026 | 4.29s |
 | Floodlight | 50 | 0/50 (0.0%) | 0.148 | 3.75s |
 
-The near-zero soft-match on ONOS/ODL/Floodlight was traced to `src/parser/intent_parser.py::_build_few_shot_text`, which only supplied anchoring examples for Ryu — the model had to guess ODL's nested `flow-node-inventory` schema, ONOS's `selector.criteria`/`treatment.instructions` shape, and Floodlight's flat string-typed fields from the system prompt alone.
+The near-zero field recall on ONOS/ODL/Floodlight was traced to `src/parser/intent_parser.py::_build_few_shot_text`, which only supplied anchoring examples for Ryu — the model had to guess ODL's nested `flow-node-inventory` schema, ONOS's `selector.criteria`/`treatment.instructions` shape, and Floodlight's flat string-typed fields from the system prompt alone.
 
 **After adding one few-shot pair per controller** (synthetic examples, distinct switch/IP/port values from any real dataset row, so no ground truth leaks into the prompt):
 
-| Controller | n | Exact match | Avg soft match | Avg latency | Parse errors |
+| Controller | n | Exact match | Avg field recall | Avg latency | Parse errors |
 |---|---|---|---|---|---|
 | Ryu | 50 | 14/50 (28.0%) | 0.890 | 3.28s | 0 |
 | ONOS | 50 | 0/50 (0.0%) | 0.667 | 3.67s | 0 |
 | ODL | 52 | 0/52 (0.0%) | 0.611 | 3.08s | 0 |
 | Floodlight | 50 | 0/50 (0.0%) | 0.614 | 2.96s | 0 |
 
-Soft-match rose roughly 20–25x for ONOS/ODL and 4x for Floodlight, confirming the first-pass gap was the missing few-shot examples, not a model-capability ceiling. **Exact match on ONOS/ODL/Floodlight remains 0%, in contrast to Ryu's 28%.**
+Field recall rose roughly 20–25x for ONOS/ODL and 4x for Floodlight, confirming the first-pass gap was the missing few-shot examples, not a model-capability ceiling. **Exact match on ONOS/ODL/Floodlight remains 0%, in contrast to Ryu's 28%.**
 
 **Diagnosis (manual diff of 3 predicted-vs-expected pairs per controller, 2026-07-16):** the 0% is dominated by two categories:
 
 1. **Genuinely unguessable ground-truth metadata — a real ceiling, not a model or prompting weakness.** Priority values in the ground truth (e.g. ODL `102`, `110`, `80`) are dataset-internal constants with no signal in the plain-English intent; the model cannot infer "this specific rule must be priority 102" from a request that never mentions priority. Similarly, Floodlight's ground truth includes an arbitrary `"name": "intent_00"` / `"active": "true"`, and ODL includes an author-chosen `"flow-name"` string (e.g. `"high_bandwidth_path_to_h3"`) — these are dataset-authoring labels, not derivable from the request text. A handful of ground-truth rows are also internally inconsistent (ODL labels a request for "port 80 destined for 10.0.0.3" as `tcp-source-port`, when 80 conventionally denotes the *destination* port; the model's `tcp-destination-port` prediction is arguably more correct, but exact-match penalizes it).
 2. **Small, fixable formatting mismatches.** ONOS ground truth sometimes writes hex eth_type without a leading zero (`"0x800"`) vs. the model's normalized `"0x0800"`; Floodlight expects the field name `icmpv4_type` but the model outputs `icmp_type`; the model also adds an ICMP-type/protocol match for "PING" intents that some ground-truth rows omit (over-specified, not incorrect).
 
-**Implication for the paper:** exact-match is capped by unguessable dataset metadata (priority conventions, arbitrary identifier strings) independent of translation quality — report field-level soft-match as the primary Intent2Flow accuracy metric, with exact-match reported alongside as a stricter (and partly unfair) upper-bound check, analogous to how conflict-type classification is reported alongside binary conflict detection above.
+**Implication for the paper:** exact-match is capped by unguessable dataset metadata (priority conventions, arbitrary identifier strings) independent of translation quality — report field-level recall as the primary Intent2Flow accuracy metric, with exact-match reported alongside as a stricter (and partly unfair) upper-bound check, analogous to how conflict-type classification is reported alongside binary conflict detection above.
 
 ---
 

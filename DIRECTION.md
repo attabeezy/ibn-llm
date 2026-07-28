@@ -12,7 +12,7 @@
 - Intents appear template-generated with variation in protocol, port, IP, switch
 
 ### FlowConflict
-- ODL: ~1763 labeled pairs (largest)
+- ODL: 60 labeled pairs (the earlier "~1763" figure was a raw `wc -l` line-count of `FlowConflict-ODL.csv`, which overcounts because the CSV has multi-line quoted fields — rule JSON strings with embedded newlines — so one logical row spans many physical lines; the true record count, confirmed via both `pandas.read_csv()` and `read_excel()`, is 60)
 - ONOS: ~74 labeled pairs
 - Ryu, Floodlight: xlsx format (run notebook to confirm sizes)
 - Schema: Rule 1 + Rule 2 → Conflicting (Yes/No) + Type of Conflict
