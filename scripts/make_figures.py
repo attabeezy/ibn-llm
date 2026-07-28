@@ -131,7 +131,7 @@ def fig3_type_classification():
     save(fig, "fig3_type_classification.png")
 
 
-# --- Fig 4: Soft-match before vs after few-shot fix ------------------------
+# --- Fig 4: Field recall before vs after few-shot fix -----------------------
 def fig4_softmatch_fewshot():
     before = [0.890, 0.000, 0.026, 0.148]
     after = [0.890, 0.667, 0.611, 0.614]
@@ -150,15 +150,15 @@ def fig4_softmatch_fewshot():
 
     ax.set_xticks(x)
     ax.set_xticklabels(CONTROLLERS)
-    ax.set_ylabel("Field-level soft-match")
+    ax.set_ylabel("Field-level recall")
     ax.set_ylim(0, 1.05)
-    ax.set_title("Intent2Flow Soft-Match: Effect of Per-Controller Few-Shot Examples")
+    ax.set_title("Intent2Flow Field Recall: Effect of Per-Controller Few-Shot Examples")
     ax.legend(loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.12), frameon=False)
     fig.subplots_adjust(bottom=0.2)
     save(fig, "fig4_softmatch_fewshot.png")
 
 
-# --- Fig 5: Exact-match vs soft-match (final) ------------------------------
+# --- Fig 5: Exact-match vs field recall (final) -----------------------------
 def fig5_exact_vs_soft():
     exact = [28.0, 0.0, 0.0, 0.0]
     soft = [89.0, 66.7, 61.1, 61.4]
@@ -168,7 +168,7 @@ def fig5_exact_vs_soft():
 
     fig, ax = plt.subplots(figsize=FIGSIZE)
     b1 = ax.bar(x - width / 2, exact, width, label="Exact match", color="#C44E52")
-    b2 = ax.bar(x + width / 2, soft, width, label="Field-level soft match", color="#55A868")
+    b2 = ax.bar(x + width / 2, soft, width, label="Field-level recall", color="#55A868")
 
     for bars in (b1, b2):
         for b in bars:
@@ -179,7 +179,7 @@ def fig5_exact_vs_soft():
     ax.set_xticklabels(CONTROLLERS)
     ax.set_ylabel("Accuracy (%)")
     ax.set_ylim(0, 100)
-    ax.set_title("Intent2Flow Translation: Exact Match vs. Soft Match")
+    ax.set_title("Intent2Flow Translation: Exact Match vs. Field Recall")
     ax.legend(loc="upper right")
     save(fig, "fig5_exact_vs_soft.png")
 

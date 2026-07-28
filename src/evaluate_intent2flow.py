@@ -17,8 +17,10 @@ def flow_rule_match(predicted: dict, expected: dict) -> bool:
     return predicted == expected
 
 
-def soft_match(predicted, expected) -> float:
-    """Field-level F1: fraction of expected key-value pairs present in predicted."""
+def field_recall(predicted, expected) -> float:
+    """Field-level recall: fraction of expected key-value pairs present with
+    matching values in the prediction. Does not penalize extra or incorrect
+    predicted fields (this is recall, not F1)."""
     def flatten(v, prefix: str = "") -> dict:
         out = {}
         if isinstance(v, dict):
@@ -46,7 +48,7 @@ def evaluate(controller: str, limit: int | None = None) -> None:
         df = df.head(limit)
 
     exact = 0
-    soft_scores = []
+    recall_scores = []
     errors = []
     latencies = []
 
@@ -59,24 +61,24 @@ def evaluate(controller: str, limit: int | None = None) -> None:
             predicted = translate_intent(intent, controller=controller)
         except Exception as e:
             errors.append((i, str(e)))
-            soft_scores.append(0.0)
+            recall_scores.append(0.0)
             latencies.append(time.perf_counter() - t0)
             continue
         latencies.append(time.perf_counter() - t0)
 
         em = flow_rule_match(predicted, expected)
-        sm = soft_match(predicted, expected)
+        fr = field_recall(predicted, expected)
         if em:
             exact += 1
-        soft_scores.append(sm)
+        recall_scores.append(fr)
 
-        status = "EXACT" if em else f"SOFT={sm:.2f}"
+        status = "EXACT" if em else f"RECALL={fr:.2f}"
         print(f"[{i+1:3d}/{len(df)}] {status} | {intent[:60]}")
 
     n = len(df)
     print(f"\n=== Results ({controller}, n={n}) ===")
     print(f"Exact match:      {exact}/{n} ({100*exact/n:.1f}%)")
-    print(f"Avg soft match:   {sum(soft_scores)/n:.3f}")
+    print(f"Avg field recall: {sum(recall_scores)/n:.3f}")
     print(f"Avg latency:      {sum(latencies)/n:.2f}s")
     print(f"Parse errors:     {len(errors)}")
     if errors:
