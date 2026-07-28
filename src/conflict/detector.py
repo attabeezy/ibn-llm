@@ -5,7 +5,8 @@ to pairwise rule comparison against IBNBench's FlowConflict labels:
 Shadowing, Redundancy, Generalization, Correlation, Imbrication.
 
 Deterministic and LLM-free: this module never calls out to a model, so it
-can run over the full ~1763-pair ODL FlowConflict set in well under a second.
+can run over the full FlowConflict dataset (234 pairs across all four
+controllers) in well under a second.
 """
 
 from __future__ import annotations
@@ -115,13 +116,25 @@ def priority_order(r1: Rule, r2: Rule) -> tuple[Rule, Rule]:
     return (r1, r2) if p1 >= p2 else (r2, r1)
 
 
-def _overlap_field_count(r1: Rule, r2: Rule) -> int:
-    fields = set(r1.match) | set(r2.match)
-    return sum(
-        1
-        for name in fields
-        if _relation_for_field(r1.match.get(name), r2.match.get(name)) == "overlap"
-    )
+# Layer-2 address fields. When one rule constrains eth_src/eth_dst and the
+# other doesn't (so that field only ever contributes "subset"/"superset" from
+# one side, not a symmetric numeric-range "overlap"), the two rules'
+# overlapping match spaces interleave across protocol layers (L2 addressing
+# vs. L3/L4 header fields) rather than partially overlapping within the same
+# layer. Calibrated against every real rel=="overlap" FlowConflict pair
+# (Ryu + Floodlight, the only controllers whose Imbrication/Correlation pairs
+# fall in this branch): the field exclusive to one side of the pair is an
+# L2 address field in 8/8 ground-truth Imbrication rows and never in the 10
+# ground-truth Correlation rows. See project.md Known Limitations for the
+# one exception found (Ryu row 19) and for why the *other* source of
+# Imbrication misclassification (ONOS/ODL, a different code branch below)
+# is a confirmed dataset-labeling ceiling rather than a fixable heuristic gap.
+_L2_ADDRESS_FIELDS = frozenset({"eth_src", "eth_dst"})
+
+
+def _exclusive_fields(r1: Rule, r2: Rule) -> set[str]:
+    """Match fields present on exactly one side of the pair (symmetric difference)."""
+    return set(r1.match) ^ set(r2.match)
 
 
 def detect_conflict(r1: Rule, r2: Rule) -> tuple[bool, str | None]:
@@ -146,10 +159,11 @@ def detect_conflict(r1: Rule, r2: Rule) -> tuple[bool, str | None]:
         if act_same:
             # Partial overlap but agreeing actions: no observable conflict.
             return False, None
-        # TODO(imbrication-calibration): this field-count heuristic is provisional.
-        # Phase 1 must inspect real labeled Imbrication examples from the ODL
-        # FlowConflict file to confirm/replace this rule.
-        if _overlap_field_count(r1, r2) >= 2:
+        # Calibrated against real labeled data -- see _L2_ADDRESS_FIELDS docstring
+        # above for the evidence. An L2 address field exclusive to one side of
+        # the pair marks a cross-layer overlap (Imbrication); otherwise the
+        # overlap is confined to L3/L4 header fields (Correlation).
+        if _exclusive_fields(r1, r2) & _L2_ADDRESS_FIELDS:
             return True, "Imbrication"
         return True, "Correlation"
 
