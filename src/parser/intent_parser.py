@@ -165,6 +165,135 @@ FEW_SHOT_EXAMPLES: dict[str, list[dict]] = {
 }
 
 
+# Per-controller JSON Schemas, derived from the shapes shown in FEW_SHOT_EXAMPLES above.
+# Ryu/Floodlight are flat dicts; ONOS nests selector.criteria/treatment.instructions;
+# ODL nests under "flow-node-inventory:flow". Only the structurally load-bearing fields
+# are required — match/criteria contents vary per intent (TCP vs UDP vs port-forward).
+FLOW_SCHEMAS: dict[str, dict] = {
+    "Ryu": {
+        "type": "object",
+        "properties": {
+            "dpid": {"type": "integer"},
+            "table_id": {"type": "integer"},
+            "priority": {"type": "integer"},
+            "match": {"type": "object"},
+            "actions": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {"type": {"type": "string"}},
+                    "required": ["type"],
+                },
+            },
+        },
+        "required": ["dpid", "priority", "match", "actions"],
+    },
+    "ONOS": {
+        "type": "object",
+        "properties": {
+            "flows": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "priority": {"type": "integer"},
+                        "deviceId": {"type": "string"},
+                        "treatment": {
+                            "type": "object",
+                            "properties": {"instructions": {"type": "array"}},
+                            "required": ["instructions"],
+                        },
+                        "selector": {
+                            "type": "object",
+                            "properties": {"criteria": {"type": "array"}},
+                            "required": ["criteria"],
+                        },
+                    },
+                    "required": ["priority", "deviceId", "treatment", "selector"],
+                },
+            },
+        },
+        "required": ["flows"],
+    },
+    "ODL": {
+        "type": "object",
+        "properties": {
+            "flow-node-inventory:flow": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "priority": {"type": "integer"},
+                        "table_id": {"type": "integer"},
+                        "match": {"type": "object"},
+                        "instructions": {
+                            "type": "object",
+                            "properties": {"instruction": {"type": "array"}},
+                            "required": ["instruction"],
+                        },
+                    },
+                    "required": ["priority", "table_id", "match", "instructions"],
+                },
+            },
+        },
+        "required": ["flow-node-inventory:flow"],
+    },
+    "Floodlight": {
+        "type": "object",
+        "properties": {
+            "switch": {"type": "string"},
+            "priority": {"type": "string"},
+            "actions": {"type": "string"},
+        },
+        "required": ["switch", "priority", "actions"],
+    },
+}
+
+_JSON_SCHEMA_TYPES = {
+    "object": dict,
+    "array": list,
+    "string": str,
+    "integer": int,
+    "number": (int, float),
+    "boolean": bool,
+    "null": type(None),
+}
+
+
+def _validate_schema(data, schema: dict, path: str = "$") -> None:
+    """Minimal recursive JSON Schema (subset) validator: type/properties/required/items.
+
+    No `jsonschema` dependency is declared in pyproject.toml, and this project only
+    needs the small subset of JSON Schema used in FLOW_SCHEMAS above, so a hand-rolled
+    check avoids adding a dependency for a handful of type/required/items rules.
+    """
+    expected_type = schema.get("type")
+    if expected_type:
+        py_type = _JSON_SCHEMA_TYPES.get(expected_type)
+        if py_type is not None:
+            # bool is a subclass of int in Python; don't let it satisfy "integer"/"number".
+            if expected_type in ("integer", "number") and isinstance(data, bool):
+                raise ValueError(f"{path}: expected {expected_type}, got bool")
+            if not isinstance(data, py_type):
+                raise ValueError(
+                    f"{path}: expected {expected_type}, got {type(data).__name__}"
+                )
+
+    if expected_type == "object" and isinstance(data, dict):
+        for key in schema.get("required", []):
+            if key not in data:
+                raise ValueError(f"{path}: missing required field {key!r}")
+        for key, sub_schema in schema.get("properties", {}).items():
+            if key in data:
+                _validate_schema(data[key], sub_schema, f"{path}.{key}")
+
+    if expected_type == "array" and isinstance(data, list):
+        item_schema = schema.get("items")
+        if item_schema:
+            for i, item in enumerate(data):
+                _validate_schema(item, item_schema, f"{path}[{i}]")
+
+
 def _build_few_shot_text(controller: str) -> str:
     examples = FEW_SHOT_EXAMPLES.get(controller)
     if not examples:
@@ -198,6 +327,12 @@ def translate_intent(intent: str, controller: str = "Ryu") -> dict:
     few_shot = _build_few_shot_text(controller)
     user_message = f"{few_shot}Intent: {intent}\nController: {controller}\nFlow rule:"
 
+    # response_format mode: OpenRouter's strict `json_schema` structured-output mode
+    # is an OpenAI-endpoint feature whose support is translated per upstream provider;
+    # for an Anthropic-backed route (anthropic/claude-haiku-4.5) that translation isn't
+    # reliably available. We use the widely-supported `json_object` mode (guarantees
+    # syntactically valid JSON, not schema-conformant) and enforce the schema ourselves
+    # below via `_validate_schema`, so malformed/off-schema output is still caught.
     response = client.chat.completions.create(
         model=OPENROUTER_MODEL,
         max_tokens=512,
@@ -205,6 +340,7 @@ def translate_intent(intent: str, controller: str = "Ryu") -> dict:
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_message},
         ],
+        response_format={"type": "json_object"},
     )
 
     raw = response.choices[0].message.content.strip()
@@ -214,6 +350,18 @@ def translate_intent(intent: str, controller: str = "Ryu") -> dict:
     raw = re.sub(r"\n?```$", "", raw)
 
     try:
-        return json.loads(raw)
+        parsed = json.loads(raw)
     except json.JSONDecodeError as e:
         raise ValueError(f"LLM returned non-JSON output: {raw!r}") from e
+
+    schema = FLOW_SCHEMAS.get(controller)
+    if schema is not None:
+        try:
+            _validate_schema(parsed, schema)
+        except ValueError as e:
+            raise ValueError(
+                f"LLM output for controller {controller!r} failed schema validation: {e}. "
+                f"Raw output: {raw!r}"
+            ) from e
+
+    return parsed
