@@ -4,8 +4,11 @@ Usage:
     python src/evaluate_conflict.py --controller ODL [--limit 20] [--llm-fallback]
 
 Unlike evaluate_intent2flow.py (which defaults to Ryu), this defaults to ODL
-since it is the largest labeled FlowConflict set (~1763 pairs) and therefore
-the most statistically meaningful controller for this evaluation.
+as the reference FlowConflict controller. Real per-controller pair counts
+(confirmed via pandas, not raw line-count): Ryu 50, ONOS 74, ODL 60,
+Floodlight 50 -- ONOS is actually the largest, not ODL; an earlier "~1763"
+estimate for ODL was a wc -l line-count artifact of multi-line quoted CSV
+fields (see DIRECTION.md).
 """
 
 import argparse
