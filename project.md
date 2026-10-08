@@ -229,7 +229,7 @@ All required software is open-source and freely available. IBNBench carries an M
 | 2 | Audit and expand evaluation | Row-level audit, fixed scoring policies, uncertainty estimates, ablations, edge cases, and rule-set tests are reproducible | **Done (2026-10-08)** — Delivered in `docs/dataset_audit.md`, `src/audit_dataset.py`, `src/evaluate_conflict.py`, and `tests/test_benchmark_audit.py` |
 | 3 | Repair translation evaluation | Complete frozen protocol and semantic/safety-critical metrics are reported; no metric masks unsafe fields | **Done (2026-10-08)** — Delivered in `docs/translation_methodology.md`, `src/parser/semantic_evaluator.py`, `src/evaluate_intent2flow.py`, and `tests/test_translation_semantics.py` |
 | 4 | Validate operational path | A supported controller demonstrates the complete workflow, or deployment claims are removed | **Done (2026-10-08)** — Delivered in `src/controller/runtime.py`, `src/controller/live_pipeline.py`, `scripts/run_operational_validation.py`, `data/operational_validation_audit.json`, and `tests/test_operational_validation.py` |
-| 5 | Rewrite and submit | Claims, related work, figures, and conclusions match the evidence; choose a venue only then | Pending |
+| 5 | Rewrite and submit | Claims, related work, figures, and conclusions match the evidence; choose a venue only then | **Done (2026-10-08)** — Delivered in `docs/ieee-submission/main.tex` aligned with formal predicates, benchmark audit, overhauled translation matrix, and live operational validation |
 
 ### Historical pre-review plan (superseded)
 
