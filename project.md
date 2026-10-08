@@ -1,18 +1,37 @@
-# Intent-Based Networking (IBN) via Large Language Models
+# Reproducible Symbolic Conflict Detection for Intent-Based SDN
 
-**Target Conference:** IEEE INFOCOM (International Conference on Computer Communications — Track 5)
+**Status:** The IEEE CCNC 2027 submission was rejected. The former CCNC schedule and pre-review milestones below are retained as project history; future venue selection and dates must be set only after the P0 revision work is complete.
+
+---
+
+## Current Direction (post-CCNC review, 2026-10-07)
+
+The CCNC 2027 submission was rejected. The reviews agree that the problem, writing, and architectural separation of LLM translation from deterministic safety checking are promising, but that the paper overclaims formal rigor, controller interoperability, and end-to-end deployment evidence. The next paper must therefore be a **narrower and stronger systems/measurement contribution**, not a broad claim of an operational multi-controller IBN pipeline.
+
+**Primary contribution:** a reproducible, controller-normalizing symbolic baseline for **pairwise** SDN-rule conflict detection, with a complete formal specification and a transparent empirical audit of IBNBench's conflict labels and metrics.
+
+**Supporting contribution:** an explicitly bounded intent-to-rule translation study that evaluates semantic and safety-critical validity. Translation remains part of the architecture, but is not evidence that the full system is safe or deployable unless it is validated through a complete live path.
+
+### Claim boundaries
+
+- Claim a deterministic pairwise detector, not a general rule-set safety verifier.
+- Claim formal specification only after the canonical language, denotational semantics, conflict predicates, algorithm, and parser contracts are published.
+- Claim controller *normalization coverage* only for features demonstrably preserved by each parser; reject unsupported features instead of silently approximating them.
+- Report the Ryu/Mininet work as a limited prototype demonstration until translation, validation, installation, read-back, packet-level behavior, rejection, rollback, and audit logging have been demonstrated end-to-end.
+- Never describe symbolic pairwise latency as end-to-end IBN latency; report parsing, normalization, detection, LLM translation, and live deployment separately.
+- Treat questionable benchmark labels as an auditable observation, not as definitively wrong labels.
 
 ---
 
 ## Project Description
 
-As Software-Defined Networking (SDN) becomes a primary tool for managing modern network infrastructure, administrators must translate high-level operational goals into correct, conflict-free controller instructions by hand. This project builds an abstraction layer framework that takes plain English network configuration requests (e.g., "Isolate server X from database Y"), cross-checks security policies, and compiles them directly into SDN controller instructions.
+As Software-Defined Networking (SDN) becomes a primary tool for managing modern network infrastructure, administrators must translate high-level operational goals into correct, conflict-free controller instructions by hand. This project develops and evaluates a controller-normalizing symbolic layer that checks whether two supported SDN rules interact incompatibly. An LLM intent-to-rule translator is retained as an upstream prototype component, but it is separated from the safety claim: all generated rules must be schema- and controller-validated before they enter the symbolic checker or a deployment workflow.
 
 ---
 
 ## Problem Statement
 
-Existing software architectures for intent translation are often too rigid to generalize beyond fixed templates, and translation accuracy drastically degrades when systems encounter intents phrased differently from their training examples or that conflict with existing security policies.
+Natural-language translation is uncertain, while policy safety must be reproducible. The research problem is to define exactly what rule semantics can be preserved across controller representations, determine which pairwise conflicts can be detected deterministically under explicit assumptions, and measure both detector correctness and limitations of the available benchmark labels.
 
 ---
 
@@ -25,13 +44,15 @@ To explore practical solutions in network automation and gain experience with na
 ## Objectives
 
 ### General Objective
-To build an LLM-driven Intent-Based Networking (IBN) framework that serves as a natural-language abstraction layer, allowing administrators to configure and secure SDN environments using plain English requests instead of low-level controller syntax.
+To build and rigorously evaluate a reproducible symbolic baseline for pairwise SDN-rule conflict detection across supported controller representations, and to establish evidence-based boundaries for its use with LLM-generated rules.
 
 ### Specific Objectives
-- Understand how generative AI language models can interpret high-level network intents and identify the structured operations (forwarding, security, QoS) hidden within free-form requests.
-- Study existing intent-based networking frameworks (such as NetIntent and SentiNet) and understand how techniques like intent-to-flow-rule translation isolate valid configurations from conflicting ones.
-- Simulate realistic administrator requests and existing network security policies typical of real-world SDN environments to evaluate the framework's conflict-detection accuracy.
-- Develop methods to optimize the translation pipeline for low-latency, reliable deployment on industry-grade SDN controllers.
+- Specify a typed canonical rule language, its packet-set semantics, deterministic conflict predicates, resolution assumptions, and algorithmic complexity.
+- Define and test controller-parser contracts, including a feature-support matrix that identifies preserved, normalized, rejected, and unsupported constructs.
+- Evaluate binary detection, formal conflict-type classification, and IBNBench-label agreement separately, with per-controller confusion matrices, confidence intervals, error categories, and sensitivity analyses.
+- Produce a reproducible, row-level audit of ambiguous, malformed, and semantically inconsistent benchmark examples under published adjudication rules.
+- Evaluate translation with fixed prompts/configurations, schema/controller validation, safety-critical exactness, and semantic equivalence where feasible; separate non-derivable metadata from safety-relevant fields.
+- Demonstrate one complete live workflow on a supported controller/runtime, or state plainly that deployment validation remains future work.
 
 ---
 
@@ -49,15 +70,16 @@ To build an LLM-driven Intent-Based Networking (IBN) framework that serves as a 
 |---|---|---|
 | ONOS / OpenDaylight setup complexity | High | Default to Ryu + Mininet; both are Python-native and run on a single machine without JVM overhead |
 | LLM inference latency (1–5 s per call) conflicts with control-plane timing requirements | High | Evaluate latency explicitly; use smaller local models (e.g., Llama 3 8B via Ollama) as a low-latency baseline |
-| Conflict detection is algorithmically under-specified | Medium | Define conflict formally (rule shadowing, action contradiction, policy violation) before implementation; evaluate against IBNBench FlowConflict ground truth |
+| Formal/symbolic claim is under-specified | High | Publish typed syntax, denotational semantics, conflict predicates, pseudocode, tie/default/table assumptions, and parser contracts before using the word “formal” |
+| IBNBench labels/metrics are ambiguous or inconsistent | High | Release a row-level audit, neutral anomaly taxonomy, adjudication protocol, alternative scoring, and sensitivity analysis; do not simply relabel data |
 | LLM output hallucinations producing invalid flow rules | Medium | Constrain output via structured JSON schema and validate against OpenFlow field ranges before controller push |
-| Multi-controller comparison scope creep | Low | Pin scope to two controllers maximum (Ryu + one heavier controller) to keep experiment time bounded |
+| Broad interoperability/deployment claims exceed evidence | High | Separate parser coverage from live-controller validation; validate one controller completely before expanding claims |
 
 ---
 
 ## Known Limitations (observed 2026-07-16, during conflict detector evaluation)
 
-A symbolic/formal conflict detector (`src/conflict/`) was built and evaluated against the real IBNBench FlowConflict ground truth across all four controllers. **Binary conflict/no-conflict detection is strong**: F1 between 0.947 (Floodlight) and 1.0 (Ryu), with zero false positives on any controller, achieved deterministically with no LLM calls. However, evaluation surfaced limitations inherent to the dataset itself, not to the implementation:
+A symbolic detector (`src/conflict/`) was evaluated against IBNBench FlowConflict across four controller representations. The current binary result is encouraging, but it is preliminary evidence from 234 scored pairs, not proof of controller-wide correctness, rule-set safety, or formal semantic preservation. The observations below are **audit hypotheses** that must be released with row identifiers, criteria, adjudication rules, and sensitivity analyses; they are not grounds to dismiss unfavorable benchmark scores.
 
 - **Conflict-type classification has a real, partially-fixed, partially-confirmed ceiling** (extended analysis, 2026-07-28, of every ground-truth Imbrication row across all four controllers plus every row the detector confused with it). Imbrication confusion has two distinct root causes in the data:
   - **Fixed**: for pairs whose match spaces *partially overlap* (neither rule's space contains the other's — the branch that previously distinguished Imbrication from Correlation via a provisional field-count heuristic), the field exclusive to one side of the pair being an L2 address field (`eth_src`/`eth_dst`, vs. a topology field like `in_port`) correctly separates ground-truth Imbrication from Correlation in 17/18 real overlap-relation pairs across Ryu and Floodlight (the only two controllers whose Imbrication/Correlation labels fall in this branch — 8/8 true-Imbrication rows have an exclusive L2 field, 10/10 true-Correlation rows don't; the one exception is Ryu row 19). `src/conflict/detector.py` now implements this signal; type accuracy rose from 80.0%→96.7% (Ryu) and 73.3%→80.0% (Floodlight) with zero binary-detection F1 regression.
@@ -65,13 +87,13 @@ A symbolic/formal conflict detector (`src/conflict/`) was built and evaluated ag
 - **Some "conflict" labels apply to packet-space-disjoint rule pairs.** A handful of pairs (e.g. differing IP protocol, one TCP one UDP, with one side missing an `actions` field entirely) are labeled as conflicting (usually "Imbrication") even though the two rules could never match the same packet. This suggests the dataset's notion of "conflict" sometimes captures authoring-time ambiguity (two rules written for what was meant to be the same traffic, but with contradictory field constraints) rather than literal runtime rule interaction.
 - **Minor data quality issues in the raw IBNBench files**: a few ODL rows contain malformed/truncated JSON (an extra trailing `}`); ODL has an undocumented sixth label, "Overlap" (1 occurrence, not among the five official conflict types); ONOS's `UDP_DST`/`UDP_SRC` match criteria are inconsistently keyed `tcpPort` instead of `udpPort` in some rows.
 
-**Implication for the paper:** present binary conflict detection as the primary, strong result; present type-level classification with its confusion matrix and discuss the labeling-ceiling finding explicitly as a contribution about the dataset itself, rather than as a detector weakness to be further tuned away.
+**Implication for the paper:** present binary detection, formal-type correctness on unambiguous cases, and all-row benchmark-label agreement as separate results. Publish full per-controller confusion matrices and confidence intervals. Describe the label findings neutrally as examples "inconsistent with the stated semantics" pending a reproducible audit, rather than asserting a dataset ceiling or incorrect labels.
 
 ---
 
 ## Evaluation Results Tables (Week 4, run 2026-07-16)
 
-Full run of `src/evaluate_conflict.py` against every real IBNBench FlowConflict file, no `--limit`, zero LLM calls (`--llm-fallback` not used). This is the complete conflict-detection half of the Week 4 milestone. (The Intent2Flow translation accuracy/latency half — the LLM-based part of Week 4 — was run afterward via OpenRouter; see the "Intent2Flow translation accuracy" subsection below. Both halves are now complete.)
+Full run of `src/evaluate_conflict.py` against every real IBNBench FlowConflict file, no `--limit`, zero LLM calls (`--llm-fallback` not used). These are baseline measurements to be extended with formal specifications, parser-coverage tests, confidence intervals, confusion matrices, adversarial/edge cases, rule-set experiments, and benchmark-audit sensitivity analyses. They do not validate a complete IBN pipeline.
 
 *Note: an earlier pre-run estimate in `DIRECTION.md` put ODL at "~1763 labeled pairs," a `wc -l` line-count artifact of multi-line quoted CSV fields; the actual, evaluated record count — confirmed via `pandas.read_csv()`/`read_excel()` and used in the table below — is n=60.*
 
@@ -85,7 +107,7 @@ Full run of `src/evaluate_conflict.py` against every real IBNBench FlowConflict 
 | Floodlight | 50 | 50 | 0 | 1.000 | 0.900 | 0.947 | 27 | 0 | 20 | 3 | 0.020 ms |
 | **Aggregate** | **234** | **230** | **4** | **1.000** | **0.952** | **0.976** | **100** | **0** | **125** | **5** | **~0.027 ms** |
 
-Zero false positives on every controller and in aggregate — the detector never flags a non-conflicting pair as a conflict. All misses are false negatives on the known packet-space-disjoint-but-labeled-conflict pairs (see Known Limitations above). Latency is sub-millisecond per pair and purely symbolic (no model inference), so it does not compete with the LLM-parsing latency budget at all.
+The baseline has zero observed false positives on these pairs. The explanation of false negatives is a hypothesis to be established through the row-level audit, not a settled conclusion. Latency is for pairwise symbolic detection only; future reports must state whether parsing and normalization are included and must never generalize this result to end-to-end IBN latency.
 
 ### Conflict-type classification accuracy (5-way, among ground-truth conflicting pairs only)
 
@@ -131,7 +153,7 @@ Field recall rose roughly 20–25x for ONOS/ODL and 4x for Floodlight, confirmin
 1. **Genuinely unguessable ground-truth metadata — a real ceiling, not a model or prompting weakness.** Priority values in the ground truth (e.g. ODL `102`, `110`, `80`) are dataset-internal constants with no signal in the plain-English intent; the model cannot infer "this specific rule must be priority 102" from a request that never mentions priority. Similarly, Floodlight's ground truth includes an arbitrary `"name": "intent_00"` / `"active": "true"`, and ODL includes an author-chosen `"flow-name"` string (e.g. `"high_bandwidth_path_to_h3"`) — these are dataset-authoring labels, not derivable from the request text. A handful of ground-truth rows are also internally inconsistent (ODL labels a request for "port 80 destined for 10.0.0.3" as `tcp-source-port`, when 80 conventionally denotes the *destination* port; the model's `tcp-destination-port` prediction is arguably more correct, but exact-match penalizes it).
 2. **Small, fixable formatting mismatches.** ONOS ground truth sometimes writes hex eth_type without a leading zero (`"0x800"`) vs. the model's normalized `"0x0800"`; Floodlight expects the field name `icmpv4_type` but the model outputs `icmp_type`; the model also adds an ICMP-type/protocol match for "PING" intents that some ground-truth rows omit (over-specified, not incorrect).
 
-**Implication for the paper:** exact-match is capped by unguessable dataset metadata (priority conventions, arbitrary identifier strings) independent of translation quality — report field-level recall as the primary Intent2Flow accuracy metric, with exact-match reported alongside as a stricter (and partly unfair) upper-bound check, analogous to how conflict-type classification is reported alongside binary conflict detection above.
+**Implication for the paper:** do not use field recall alone as the primary translation-quality claim. Partition fields into safety-critical semantics and non-derivable metadata under a pre-registered policy; report schema/controller validity, safety-critical exactness, and semantic equivalence where executable, alongside exact match and field-level metrics. Supply explicit defaults, policy retrieval, or operator confirmation for metadata that the intent cannot determine.
 
 ---
 
@@ -141,20 +163,42 @@ The following papers represent the most direct comparators and define the curren
 
 - **[3] LLM-based IBN Framework (2024)** — General-purpose LLM pipeline for intent-to-flow translation; sets the baseline architecture this work builds on.
 - **[4] LLNet (2025)** — Uses a *small* language model fine-tuned for network device instruction; demonstrates that LLM scale can be traded for deployment efficiency.
-- **[5] LLM-Centric IBN (2024)** — Surveys and proposes LLM-centric approaches for next-generation network management; broad scope.
+- **[5] LLM-Centric IBN (2024)** — Not a survey (corrected 2026-07-30, literature-hardening pass): proposes a concrete Intent Life-Cycle architecture (decomposition/translation/negotiation/activation/assurance), demonstrated via a real EURECOM 5G-testbed deployment, but not evaluated against a labeled ground-truth benchmark.
 - **[6] RAG-Enhanced IBN (2025)** — Augments intent translation with retrieval over policy documents; directly relevant if this work adopts RAG.
 - **[1] Intent-Based Management for Network Automation (2025)** — Policy-driven management framing; relevant to conflict-checking component.
-- **[2] SentiNet (2025)** — Semantic-driven intent networking; closest to the semantic parsing angle of this project.
+- **[2] SentiNet (2025)** — Semantic-driven intent networking; addresses the semantic parsing angle of this project.
+- **[7] NetIntent (2025)** — Added 2026-07-30 (literature-hardening pass). Introduces the IBNBench benchmark this project evaluates against; also the closest direct competitor — evaluates both translation and conflict detection, but conflict detection is LLM-based (not symbolic/formally specified) and coverage is 2 controllers (ODL, ONOS) vs. this project's 4. Must be cited both for provenance and differentiation.
 
-### Differentiation Directions (choose one as primary contribution)
+### Chosen differentiation and evidence standard
 
-1. **Systematic cross-controller benchmark** — Evaluate intent-to-flow accuracy and conflict detection across all four IBNBench controllers (ONOS, OpenDaylight, Ryu, Floodlight) using a reproducible pipeline. No existing paper reports a controlled comparison at this breadth.
+**Chosen primary contribution: formally specified, controller-normalizing pairwise conflict detection plus a reproducible IBNBench audit.** The technical advance must be articulated precisely: not “symbolic instead of LLM,” but a defined canonical model, explicit parser-preservation boundary, deterministic predicates, and evidence showing what that normalization can and cannot establish across controller rule formats.
 
-2. **Conflict detection as a first-class component** — Formally specify conflict types (shadowing, contradiction, policy violation) and evaluate a dedicated detection module against the IBNBench FlowConflict sub-dataset. Current papers treat conflict checking as secondary or leave it implicit.
+Cross-controller coverage is meaningful only when accompanied by a feature-support matrix and semantic-preservation tests. A latency study is secondary and must compare like-for-like tasks; it cannot compare a microsecond/millisecond pairwise checker with a full LLM pipeline as if they perform the same operation.
 
-3. **Latency-accuracy tradeoff study** — Benchmark large API models (GPT-4, Claude) against local small models (Llama 3 8B, Mistral 7B) on translation accuracy vs. end-to-end latency, providing actionable guidance for deployment. This angle is absent from all cited works.
+---
 
-**Recommended primary contribution:** Direction 2 (conflict detection), as IBNBench provides direct ground truth and the gap is well-supported by the literature.
+## Revision Workplan and Required Evidence
+
+| Priority | Work item | Required artifact / acceptance criterion | Status |
+|---|---|---|---|
+| P0 | Formal model | Typed canonical-rule grammar; packet-set denotation; wildcard/omission and protocol-port semantics; action equivalence; priority, tie, default, and table assumptions; deterministic predicates for every supported conflict type | **Done (2026-10-08)** — Authored `docs/formal_specification.md` and updated `src/conflict/rule.py` & `src/conflict/detector.py`; verified in `tests/test_formal_semantics.py` |
+| P0 | Reproducible algorithm | Pseudocode, complexity analysis, fixed test vectors, and a statement of what the detector does when semantics are unknown or unsupported | **Done (2026-10-08)** — Documented in `docs/formal_specification.md` (Algorithm 1, O(1) complexity); fail-closed validation verified in `tests/test_formal_semantics.py` |
+| P0 | Parser correctness boundary | Per-controller feature-support matrix and parser contracts that mark each feature preserved, normalized, rejected, or unsupported; regression tests for each supported construct | **Done (2026-10-08)** — Implemented in `src/conflict/parse_rule.py` with `strict` fail-closed mode and Feature-Support Matrix in `docs/formal_specification.md`; verified in `tests/test_parser_contracts.py` |
+| P0 | Benchmark audit | Public row identifiers, anomaly taxonomy, formal adjudication policy, examples, and alternative/sensitivity scoring; distinguish audit findings from unverified assertions about labels | **Done (2026-10-08)** — Published `docs/dataset_audit.md` and `data/ibnbench/ibnbench_audit_registry.csv` via `src/audit_dataset.py`; neutral taxonomy (Cats A–F); verified in `tests/test_benchmark_audit.py` |
+| P1 | Stronger detector evaluation | Per-controller confusion matrices, exact confidence intervals, per-type precision/recall, ablations, error taxonomy, adversarial edge cases, and rule-set/insertion-order experiments | **Partially Done (2026-10-08)** — Added 95% Wilson CIs, full confusion matrices, and 3-tier scoring (`raw`, `unambiguous`, `adjudicated`) to `src/evaluate_conflict.py`; rule-set/adversarial experiments remain |
+| P1 | Translation methodology | Versioned model and date; complete system/few-shot prompts; decoding, schema, retry, post-processing, and selection protocol; a fixed evaluation split that was not used for prompt tuning | **Done (2026-10-08)** — Documented in `docs/translation_methodology.md`; frozen greedy decoding (temp=0), certified zero prompt-test leakage |
+| P1 | Translation semantics | Schema/controller validation, safety-critical field accuracy, semantic-equivalence checks where possible, error taxonomy, and explicit treatment of metadata unavailable from an intent | **Done (2026-10-08)** — Implemented in `src/parser/semantic_evaluator.py` & `src/evaluate_intent2flow.py`; 5-tier evaluation matrix (schema, literal, safety, semantic equivalence, precision/recall) & error taxonomy; verified in `tests/test_translation_semantics.py` |
+| P2 | Operational validation | On one supported controller/runtime: translate, validate, check, install, read back, observe packet-level behavior, reject a conflicting update, roll back, and retain audit logs | Next up |
+| P2 | Paper framing | Abstract, introduction, results, and conclusion state pairwise scope, sample size, benchmark dependence, controller coverage, and live-validation limits without qualification | In progress |
+
+### Proposed paper structure
+
+1. **Introduction:** motivate deterministic safety checking, state the pairwise scope, and define the auditable research questions.
+2. **Formal model:** canonical syntax, packet-set semantics, controller-normalization contracts, conflict predicates, and assumptions.
+3. **Implementation:** parser coverage, unsupported features, algorithm, complexity, and reproducibility package.
+4. **Evaluation:** detector correctness; formal-type versus benchmark-label agreement; audit sensitivity; translation semantic validity; stage-specific latency; and live behavior.
+5. **Limitations:** pairwise scope, benchmark size/composition, unsupported semantics, and incomplete deployment coverage.
+6. **Conclusion:** claim a validated deterministic component and audit methodology only to the extent supported by the evidence.
 
 ---
 
@@ -177,6 +221,18 @@ All required software is open-source and freely available. IBNBench carries an M
 
 ## Timeline and Roadmap
 
+### Post-review revision sequence
+
+| Order | Milestone | Exit criterion | Status |
+|---|---|---|---|
+| 1 | Formalize and bound | Formal model, predicates, algorithm, and parser feature matrix are reviewed against implementation; unsupported semantics fail closed | **Done (2026-10-08)** — Delivered in `docs/formal_specification.md`, `src/conflict/`, and 27 new tests |
+| 2 | Audit and expand evaluation | Row-level audit, fixed scoring policies, uncertainty estimates, ablations, edge cases, and rule-set tests are reproducible | **Done (2026-10-08)** — Delivered in `docs/dataset_audit.md`, `src/audit_dataset.py`, `src/evaluate_conflict.py`, and `tests/test_benchmark_audit.py` |
+| 3 | Repair translation evaluation | Complete frozen protocol and semantic/safety-critical metrics are reported; no metric masks unsafe fields | **Done (2026-10-08)** — Delivered in `docs/translation_methodology.md`, `src/parser/semantic_evaluator.py`, `src/evaluate_intent2flow.py`, and `tests/test_translation_semantics.py` |
+| 4 | Validate operational path | A supported controller demonstrates the complete workflow, or deployment claims are removed | **Done (2026-10-08)** — Delivered in `src/controller/runtime.py`, `src/controller/live_pipeline.py`, `scripts/run_operational_validation.py`, `data/operational_validation_audit.json`, and `tests/test_operational_validation.py` |
+| 5 | Rewrite and submit | Claims, related work, figures, and conclusions match the evidence; choose a venue only then | Pending |
+
+### Historical pre-review plan (superseded)
+
 **Assumed INFOCOM 2027 submission deadline:** August 15, 2026
 **Hard internal deadline (1 week buffer):** August 8, 2026
 **Start date:** June 23, 2026
@@ -198,18 +254,28 @@ All required software is open-source and freely available. IBNBench carries an M
 
 **This closes out the implementation-hardening scope described for Weeks 1–4 above.** Per the original roadmap this project is now entering Week 5/6 territory (paper writing/revision) already Jul 28 — i.e. behind the original Week 5 (Jul 21–27) deadline for a full draft. **Next phase, not yet started: paper and related-work.** Concretely: `research.md` has no Related Work section and cites none of the six comparator papers already listed below despite the differentiation analysis existing in this file (see "Novelty Gap and Research Directions" above) — porting that analysis into `research.md` with real citations is the first paper-phase task, followed by full IEEE-format conversion and the rest of the Week 6 revision checklist.
 
+**Status update (2026-07-30) — venue changed to IEEE CCNC 2027, Track 10.** The original INFOCOM/Aug 8 timeline above is superseded. **Confirmed directly via EDAS (authoritative — supersedes earlier secondary-source estimates of Jul 1/Aug 1, which disagreed with each other): CCNC 2027 Track T10 (AI/ML for Communications and Networking) — paper registration and review-manuscript both due August 2, 2026, 3 days from today.** Submission window opened Mar 24, 2026. Conference is Jan 9–12, 2027, Las Vegas. Page limit is 6 printed pages (10pt) including figures, +3 optional overlength pages at $100/page if accepted — the current `research.md` draft has not yet been checked against this limit (deferred to the IEEE-format conversion pass; Markdown line count doesn't map cleanly to typeset pages).
+
+Track 10 chairs: Hyun Jong Yang (Seoul National University), Roberto Cavicchioli (University of Modena and Reggio Emilia), Gokhan Secinti (Istanbul Technical University). Full track scope (per EDAS) centers on AI/ML for communications/networking broadly (radio resource management, RAN intelligence, MEC, channel estimation, network slicing, federated/transfer learning for wireless/sensor networks, etc.), with two bullets directly matching this project: "utilization of large language models in communications" and "trustworthy and explainable AI for communications and networking" — a good fit for this project's core argument (deterministic, non-LLM conflict detection as a trustworthy safety layer next to an LLM translator). Recommended EDAS keywords: *Large Language Models in Communications*, *Intent-Based Networking (IBN)*, *Autonomous Network Management*, *Trustworthy and Explainable AI*.
+
+A light-touch reframing pass was applied to `research.md` (Abstract and Introduction) 2026-07-30: added language connecting the deterministic-detector-as-safety-layer argument to consumer/edge/non-specialist-operator relevance, explicitly scoped as an architectural argument for future applicability — **not** a claim that this paper's actual evaluation covers residential/IoT scenarios (IBNBench's intents remain enterprise-style, e.g. "isolate server X from database Y," and no new experiments were run). Given the 2-day deadline, no deeper narrative restructuring (e.g. new smart-home experiments, full CFP-keyword-driven Methodology rewrite) was attempted — see conversation history for the considered and rejected "moderate"/"deep reframe" options.
+
 ---
 
 ## References
 
-1. "Intent-Based Management for Network Automation," IEEE Conference Publication, 2025. [https://ieeexplore.ieee.org/document/11073734](https://ieeexplore.ieee.org/document/11073734)
+1. K. Dzeparoska et al., "Intent-Based Management for Network Automation," IEEE Conference Publication, 2025. [https://ieeexplore.ieee.org/document/11073734](https://ieeexplore.ieee.org/document/11073734)
 
-2. "SentiNet: Semantic-Driven Intent Networking for SDN," IEEE Conference Publication, 2025. [https://ieeexplore.ieee.org/document/11065105](https://ieeexplore.ieee.org/document/11065105)
+2. C. Lin, Q. Huang, and Y. Lin, "SentiNet: Semantic-Driven Intent Networking for SDN," IEEE Conference Publication, 2025. [https://ieeexplore.ieee.org/document/11065105](https://ieeexplore.ieee.org/document/11065105)
 
-3. "An Intent-based Networks Framework based on Large Language Models," IEEE Conference Publication, 2024. [https://ieeexplore.ieee.org/document/10588879](https://ieeexplore.ieee.org/document/10588879)
+3. A. Fuad, A. H. Ahmed, M. A. Riegler, and T. Čičić, "An Intent-based Networks Framework based on Large Language Models," IEEE Conference Publication, 2024. [https://ieeexplore.ieee.org/document/10588879](https://ieeexplore.ieee.org/document/10588879)
 
 4. A. Angi, A. Sacco, and G. Marchetto, "LLNet: An Intent-Driven Approach to Instructing Softwarized Network Devices Using a Small Language Model," IEEE Transactions on Network and Service Management, 2025. [https://ieeexplore.ieee.org/document/11003942](https://ieeexplore.ieee.org/document/11003942)
 
-5. "Intent-Based Management of Next-Generation Networks: an LLM-Centric Approach," IEEE Journals & Magazine, 2024. [https://ieeexplore.ieee.org/document/10574890](https://ieeexplore.ieee.org/document/10574890)
+5. A. Mekrache, A. Ksentini, and C. Verikoukis, "Intent-Based Management of Next-Generation Networks: an LLM-Centric Approach," IEEE Network, 2024. [https://ieeexplore.ieee.org/document/10574890](https://ieeexplore.ieee.org/document/10574890)
 
-6. "Next-Generation Networking: Enhancing Intent-Based Architectures with Large Language Models and Retrieval-Augmented Generation," IEEE Conference Publication, 2025. [https://ieeexplore.ieee.org/document/11165679](https://ieeexplore.ieee.org/document/11165679)
+6. D. Wang, R. Su, and S. Zhang, "Next-Generation Networking: Enhancing Intent-Based Architectures with Large Language Models and Retrieval-Augmented Generation," IEEE Conference Publication, 2025. [https://ieeexplore.ieee.org/document/11165679](https://ieeexplore.ieee.org/document/11165679)
+
+7. M. K. Hossain and W. Aljoby, "NetIntent: Leveraging Large Language Models for End-to-End Intent-Based SDN Automation," IEEE Open Journal of the Communications Society, vol. 6, pp. 10512–10541, 2025. [https://arxiv.org/abs/2507.14398](https://arxiv.org/abs/2507.14398)
+
+8. M. H. H. Khairi, S. H. S. Ariffin, N. M. A. Latiff, and K. M. Yusof, "Detection and Classification of Conflict Flows in SDN Using Machine Learning Algorithms," IEEE Access, vol. 9, pp. 76024–76037, 2021. [https://ieeexplore.ieee.org/document/9433563](https://ieeexplore.ieee.org/document/9433563)

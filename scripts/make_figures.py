@@ -1,7 +1,8 @@
 """Generate result figures for the IBN-LLM slide deck.
 
-All numbers below are copied verbatim from research.md (paper draft, section 5)
-and project.md (evaluation results tables, run 2026-07-16). Nothing here is
+All numbers below are copied verbatim from research.md (paper draft, section 6)
+and project.md (evaluation results tables, run 2026-07-16, with the 2026-07-28
+Imbrication-calibration update to Ryu/Floodlight type accuracy). Nothing here is
 recomputed from raw data -- these are the finalized, reported experiment results.
 """
 
@@ -113,7 +114,7 @@ def fig2_confusion_breakdown():
 
 # --- Fig 3: Conflict-type classification accuracy --------------------------
 def fig3_type_classification():
-    acc = [80.0, 40.7, 44.4, 73.3]
+    acc = [96.7, 40.7, 44.4, 80.0]
     x = np.arange(len(CONTROLLERS))
 
     fig, ax = plt.subplots(figsize=FIGSIZE)
