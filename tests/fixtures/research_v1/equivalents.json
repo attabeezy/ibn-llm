@@ -1,0 +1,1033 @@
+[
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [],
+        "id": "encoding:in_port:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"in_port\": \"0xffff\"}, \"actions\": [], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:in_port:ONOS",
+        "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"IN_PORT\", \"port\": \"0xffff\"}]}, \"treatment\": {\"instructions\": []}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch"
+        ],
+        "id": "encoding:in_port:ODL",
+        "raw": "{\"match\": {\"in-port\": \"0xffff\"}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:in_port:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"in_port\": \"0xffff\", \"actions\": \"\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 65535
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:in_port",
+    "tags": [
+      "in_port",
+      "explicit_context"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [],
+        "id": "encoding:eth_src:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"eth_src\": \"AA:BB:CC:DD:EE:FF\"}, \"actions\": [{\"type\": \"OUTPUT\", \"port\": \"65535\"}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:eth_src:ONOS",
+        "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"ETH_SRC\", \"mac\": \"AA:BB:CC:DD:EE:FF\"}]}, \"treatment\": {\"instructions\": [{\"type\": \"OUTPUT\", \"port\": \"65535\"}]}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch"
+        ],
+        "id": "encoding:eth_src:ODL",
+        "raw": "{\"match\": {\"ethernet-match\": {\"ethernet-source\": {\"address\": \"AA:BB:CC:DD:EE:FF\"}}}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": [{\"order\": 0, \"output-action\": {\"output-node-connector\": \"65535\"}}]}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:eth_src:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"eth_src\": \"AA:BB:CC:DD:EE:FF\", \"actions\": \"output=65535\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "OUTPUT:65535"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_src": "aa:bb:cc:dd:ee:ff"
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:eth_src",
+    "tags": [
+      "eth_src",
+      "explicit_context"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [],
+        "id": "encoding:eth_dst:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"eth_dst\": \"00:00:00:00:00:01\"}, \"actions\": [{\"type\": \"SET_QUEUE\", \"queue_id\": \"4294967295\"}, {\"type\": \"OUTPUT\", \"port\": \"2\"}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:eth_dst:ONOS",
+        "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"ETH_DST\", \"mac\": \"00:00:00:00:00:01\"}]}, \"treatment\": {\"instructions\": [{\"type\": \"QUEUE\", \"queueId\": \"4294967295\"}, {\"type\": \"OUTPUT\", \"port\": \"2\"}]}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch"
+        ],
+        "id": "encoding:eth_dst:ODL",
+        "raw": "{\"match\": {\"ethernet-match\": {\"ethernet-destination\": {\"address\": \"00:00:00:00:00:01\"}}}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": [{\"order\": 0, \"set-queue-action\": {\"queue-id\": \"4294967295\"}}, {\"order\": 1, \"output-action\": {\"output-node-connector\": \"2\"}}]}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:eth_dst:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"eth_dst\": \"00:00:00:00:00:01\", \"actions\": \"set_queue=4294967295,output=2\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "QUEUE:4294967295",
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_dst": "00:00:00:00:00:01"
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:eth_dst",
+    "tags": [
+      "eth_dst",
+      "explicit_context"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [],
+        "id": "encoding:eth_type:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"eth_type\": \"0x800\"}, \"actions\": [], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:eth_type:ONOS",
+        "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"ETH_TYPE\", \"ethType\": \"0x800\"}]}, \"treatment\": {\"instructions\": []}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch"
+        ],
+        "id": "encoding:eth_type:ODL",
+        "raw": "{\"match\": {\"ethernet-match\": {\"ethernet-type\": {\"type\": \"0x800\"}}}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:eth_type:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"eth_type\": \"0x800\", \"actions\": \"\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:eth_type",
+    "tags": [
+      "eth_type",
+      "explicit_context"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048"
+        ],
+        "id": "encoding:ipv4_src:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"ipv4_src\": \"10.0.0.129/24\"}, \"actions\": [{\"type\": \"OUTPUT\", \"port\": \"65535\"}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:ipv4_src:ONOS",
+        "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"IPV4_SRC\", \"ip\": \"10.0.0.129/24\"}]}, \"treatment\": {\"instructions\": [{\"type\": \"OUTPUT\", \"port\": \"65535\"}]}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch",
+          "prerequisite:eth_type=2048"
+        ],
+        "id": "encoding:ipv4_src:ODL",
+        "raw": "{\"match\": {\"ipv4-source\": \"10.0.0.129/24\"}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": [{\"order\": 0, \"output-action\": {\"output-node-connector\": \"65535\"}}]}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:ipv4_src:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"ipv4_src\": \"10.0.0.129/24\", \"actions\": \"output=65535\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "OUTPUT:65535"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_src": "10.0.0.0/24"
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:ipv4_src",
+    "tags": [
+      "ipv4_src",
+      "explicit_context"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048"
+        ],
+        "id": "encoding:ipv4_dst:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"ipv4_dst\": \"10.0.0.1\"}, \"actions\": [{\"type\": \"SET_QUEUE\", \"queue_id\": \"4294967295\"}, {\"type\": \"OUTPUT\", \"port\": \"2\"}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:ipv4_dst:ONOS",
+        "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"IPV4_DST\", \"ip\": \"10.0.0.1\"}]}, \"treatment\": {\"instructions\": [{\"type\": \"QUEUE\", \"queueId\": \"4294967295\"}, {\"type\": \"OUTPUT\", \"port\": \"2\"}]}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch",
+          "prerequisite:eth_type=2048"
+        ],
+        "id": "encoding:ipv4_dst:ODL",
+        "raw": "{\"match\": {\"ipv4-destination\": \"10.0.0.1\"}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": [{\"order\": 0, \"set-queue-action\": {\"queue-id\": \"4294967295\"}}, {\"order\": 1, \"output-action\": {\"output-node-connector\": \"2\"}}]}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:ipv4_dst:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"ipv4_dst\": \"10.0.0.1\", \"actions\": \"set_queue=4294967295,output=2\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "QUEUE:4294967295",
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.1/32"
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:ipv4_dst",
+    "tags": [
+      "ipv4_dst",
+      "explicit_context"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048"
+        ],
+        "id": "encoding:ip_proto:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"ip_proto\": \"0x6\"}, \"actions\": [], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:ip_proto:ONOS",
+        "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"IP_PROTO\", \"protocol\": \"0x6\"}]}, \"treatment\": {\"instructions\": []}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch",
+          "prerequisite:eth_type=2048"
+        ],
+        "id": "encoding:ip_proto:ODL",
+        "raw": "{\"match\": {\"ip-match\": {\"ip-protocol\": \"0x6\"}}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:ip_proto:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"ip_proto\": \"0x6\", \"actions\": \"\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:ip_proto",
+    "tags": [
+      "ip_proto",
+      "explicit_context"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=6"
+        ],
+        "id": "encoding:tcp_src:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"tcp_src\": \"0\"}, \"actions\": [{\"type\": \"OUTPUT\", \"port\": \"65535\"}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=6",
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:tcp_src:ONOS",
+        "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"TCP_SRC\", \"tcpPort\": \"0\"}]}, \"treatment\": {\"instructions\": [{\"type\": \"OUTPUT\", \"port\": \"65535\"}]}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch",
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=6"
+        ],
+        "id": "encoding:tcp_src:ODL",
+        "raw": "{\"match\": {\"tcp-source-port\": \"0\"}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": [{\"order\": 0, \"output-action\": {\"output-node-connector\": \"65535\"}}]}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=6",
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:tcp_src:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"tcp_src\": \"0\", \"actions\": \"output=65535\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "OUTPUT:65535"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "tcp_src": 0
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:tcp_src",
+    "tags": [
+      "tcp_src",
+      "explicit_context"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=6"
+        ],
+        "id": "encoding:tcp_dst:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"tcp_dst\": \"65535\"}, \"actions\": [{\"type\": \"SET_QUEUE\", \"queue_id\": \"4294967295\"}, {\"type\": \"OUTPUT\", \"port\": \"2\"}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=6",
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:tcp_dst:ONOS",
+        "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"TCP_DST\", \"tcpPort\": \"65535\"}]}, \"treatment\": {\"instructions\": [{\"type\": \"QUEUE\", \"queueId\": \"4294967295\"}, {\"type\": \"OUTPUT\", \"port\": \"2\"}]}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch",
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=6"
+        ],
+        "id": "encoding:tcp_dst:ODL",
+        "raw": "{\"match\": {\"tcp-destination-port\": \"65535\"}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": [{\"order\": 0, \"set-queue-action\": {\"queue-id\": \"4294967295\"}}, {\"order\": 1, \"output-action\": {\"output-node-connector\": \"2\"}}]}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=6",
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:tcp_dst:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"tcp_dst\": \"65535\", \"actions\": \"set_queue=4294967295,output=2\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "QUEUE:4294967295",
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "tcp_dst": 65535
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:tcp_dst",
+    "tags": [
+      "tcp_dst",
+      "explicit_context"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=17"
+        ],
+        "id": "encoding:udp_src:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"udp_src\": \"53\"}, \"actions\": [], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=17",
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:udp_src:ONOS",
+        "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"UDP_SRC\", \"udpPort\": \"53\"}]}, \"treatment\": {\"instructions\": []}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch",
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=17"
+        ],
+        "id": "encoding:udp_src:ODL",
+        "raw": "{\"match\": {\"udp-source-port\": \"53\"}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=17",
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:udp_src:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"udp_src\": \"53\", \"actions\": \"\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "udp_src": 53
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:udp_src",
+    "tags": [
+      "udp_src",
+      "explicit_context"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=17"
+        ],
+        "id": "encoding:udp_dst:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"udp_dst\": \"80\"}, \"actions\": [{\"type\": \"OUTPUT\", \"port\": \"65535\"}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=17",
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:udp_dst:ONOS",
+        "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"UDP_DST\", \"udpPort\": \"80\"}]}, \"treatment\": {\"instructions\": [{\"type\": \"OUTPUT\", \"port\": \"65535\"}]}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch",
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=17"
+        ],
+        "id": "encoding:udp_dst:ODL",
+        "raw": "{\"match\": {\"udp-destination-port\": \"80\"}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": [{\"order\": 0, \"output-action\": {\"output-node-connector\": \"65535\"}}]}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=17",
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:udp_dst:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"udp_dst\": \"80\", \"actions\": \"output=65535\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "OUTPUT:65535"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "udp_dst": 80
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:udp_dst",
+    "tags": [
+      "udp_dst",
+      "explicit_context"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=1"
+        ],
+        "id": "encoding:icmpv4_type:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"icmpv4_type\": \"8\"}, \"actions\": [{\"type\": \"SET_QUEUE\", \"queue_id\": \"4294967295\"}, {\"type\": \"OUTPUT\", \"port\": \"2\"}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=1",
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:icmpv4_type:ONOS",
+        "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"ICMPV4_TYPE\", \"icmpType\": \"8\"}]}, \"treatment\": {\"instructions\": [{\"type\": \"QUEUE\", \"queueId\": \"4294967295\"}, {\"type\": \"OUTPUT\", \"port\": \"2\"}]}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch",
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=1"
+        ],
+        "id": "encoding:icmpv4_type:ODL",
+        "raw": "{\"match\": {\"icmpv4-match\": {\"icmpv4-type\": \"8\"}}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": [{\"order\": 0, \"set-queue-action\": {\"queue-id\": \"4294967295\"}}, {\"order\": 1, \"output-action\": {\"output-node-connector\": \"2\"}}]}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=1",
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:icmpv4_type:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"icmpv4_type\": \"8\", \"actions\": \"set_queue=4294967295,output=2\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "QUEUE:4294967295",
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "icmpv4_type": 8,
+        "ip_proto": 1
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:icmpv4_type",
+    "tags": [
+      "icmpv4_type",
+      "explicit_context"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [
+          "default:priority=0",
+          "default:table_id=0",
+          "normalization:Ryu:omitted_actions=DROP"
+        ],
+        "id": "encoding:wildcard_defaults:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {}}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "default:priority=0",
+          "default:table_id=0",
+          "normalization:ONOS:omitted_treatment=DROP",
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:wildcard_defaults:ONOS",
+        "raw": "{\"deviceId\": \"of:0000000000000001\"}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch",
+          "default:priority=0",
+          "default:table_id=0"
+        ],
+        "id": "encoding:wildcard_defaults:ODL",
+        "raw": "{\"match\": {}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "default:priority=0",
+          "default:table_id=0",
+          "normalization:Floodlight:omitted_actions=DROP",
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:wildcard_defaults:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 0,
+      "table_id": 0
+    },
+    "id": "equivalent:wildcard_defaults",
+    "tags": [
+      "defaults"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048"
+        ],
+        "id": "encoding:cidr_zero:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"ipv4_dst\": \"123.45.67.89/0\", \"in_port\": \"1\"}, \"actions\": [{\"type\": \"OUTPUT\", \"port\": \"1\"}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:cidr_zero:ONOS",
+        "raw": "{\"flows\": [{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"IPV4_DST\", \"ip\": \"123.45.67.89/0\"}, {\"type\": \"IN_PORT\", \"port\": \"1\"}]}, \"treatment\": {\"instructions\": [{\"type\": \"OUTPUT\", \"port\": \"1\"}]}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}]}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch",
+          "prerequisite:eth_type=2048"
+        ],
+        "id": "encoding:cidr_zero:ODL",
+        "raw": "{\"flow-node-inventory:flow\": [{\"match\": {\"ipv4-destination\": \"123.45.67.89/0\", \"in-port\": \"1\"}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": [{\"order\": 0, \"output-action\": {\"output-node-connector\": \"1\"}}]}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}]}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:cidr_zero:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"ipv4_dst\": \"123.45.67.89/0\", \"in_port\": \"1\", \"actions\": \"output=1\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 1,
+        "ipv4_dst": "0.0.0.0/0"
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:cidr_zero",
+    "tags": [
+      "ipv4_dst",
+      "in_port",
+      "explicit_context"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [],
+        "id": "encoding:explicit_prerequisites:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"eth_type\": \"0x800\", \"ip_proto\": \"17\", \"udp_src\": \"0\", \"udp_dst\": \"65535\"}, \"actions\": [{\"type\": \"SET_QUEUE\", \"queue_id\": \"0\"}, {\"type\": \"OUTPUT\", \"port\": \"65535\"}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:explicit_prerequisites:ONOS",
+        "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"ETH_TYPE\", \"ethType\": \"0x800\"}, {\"type\": \"IP_PROTO\", \"protocol\": \"17\"}, {\"type\": \"UDP_SRC\", \"udpPort\": \"0\"}, {\"type\": \"UDP_DST\", \"udpPort\": \"65535\"}]}, \"treatment\": {\"instructions\": [{\"type\": \"QUEUE\", \"queueId\": \"0\"}, {\"type\": \"OUTPUT\", \"port\": \"65535\"}]}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch"
+        ],
+        "id": "encoding:explicit_prerequisites:ODL",
+        "raw": "{\"match\": {\"ethernet-match\": {\"ethernet-type\": {\"type\": \"0x800\"}}, \"ip-match\": {\"ip-protocol\": \"17\"}, \"udp-source-port\": \"0\", \"udp-destination-port\": \"65535\"}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": [{\"order\": 0, \"set-queue-action\": {\"queue-id\": \"0\"}}, {\"order\": 1, \"output-action\": {\"output-node-connector\": \"65535\"}}]}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:explicit_prerequisites:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"eth_type\": \"0x800\", \"ip_proto\": \"17\", \"udp_src\": \"0\", \"udp_dst\": \"65535\", \"actions\": \"set_queue=0,output=65535\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:65535"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "udp_dst": 65535,
+        "udp_src": 0
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:explicit_prerequisites",
+    "tags": [
+      "eth_type",
+      "ip_proto",
+      "udp_src",
+      "udp_dst",
+      "explicit_context"
+    ]
+  },
+  {
+    "encodings": [
+      {
+        "context": null,
+        "controller": "Ryu",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=6"
+        ],
+        "id": "encoding:combined_tcp:Ryu",
+        "raw": "{\"dpid\": \"0x1\", \"match\": {\"in_port\": \"1\", \"eth_src\": \"AA:BB:CC:DD:EE:FF\", \"ipv4_src\": \"10.0.0.1\", \"tcp_dst\": \"80\"}, \"actions\": [{\"type\": \"SET_QUEUE\", \"queue_id\": \"3\"}, {\"type\": \"OUTPUT\", \"port\": \"2\"}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "ONOS",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=6",
+          "profile:isPermanent=true (omitted)"
+        ],
+        "id": "encoding:combined_tcp:ONOS",
+        "raw": "{'deviceId': 'of:0000000000000001', 'selector': {'criteria': [{'type': 'IN_PORT', 'port': '1'}, {'type': 'ETH_SRC', 'mac': 'AA:BB:CC:DD:EE:FF'}, {'type': 'IPV4_SRC', 'ip': '10.0.0.1'}, {'type': 'TCP_DST', 'tcpPort': '80'}]}, 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': '3'}, {'type': 'OUTPUT', 'port': '2'}]}, 'tableId': '0xfe', 'priority': '0xffff'}"
+      },
+      {
+        "context": {
+          "reason": "G2 explicit fixture switch",
+          "switch": 1
+        },
+        "controller": "ODL",
+        "expected_assumptions": [
+          "context:G2 explicit fixture switch",
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=6"
+        ],
+        "id": "encoding:combined_tcp:ODL",
+        "raw": "{\"match\": {\"in-port\": \"1\", \"ethernet-match\": {\"ethernet-source\": {\"address\": \"AA:BB:CC:DD:EE:FF\"}}, \"ipv4-source\": \"10.0.0.1\", \"tcp-destination-port\": \"80\"}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": [{\"order\": 1, \"output-action\": {\"output-node-connector\": \"2\"}}, {\"order\": 0, \"set-queue-action\": {\"queue-id\": \"3\"}}]}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}"
+      },
+      {
+        "context": null,
+        "controller": "Floodlight",
+        "expected_assumptions": [
+          "prerequisite:eth_type=2048",
+          "prerequisite:ip_proto=6",
+          "profile:active=true (omitted)"
+        ],
+        "id": "encoding:combined_tcp:Floodlight",
+        "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"in_port\": \"1\", \"eth_src\": \"AA:BB:CC:DD:EE:FF\", \"ipv4_src\": \"10.0.0.1\", \"tcp_dst\": \"80\", \"actions\": \"set_queue=3,output=2\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}"
+      }
+    ],
+    "expected": {
+      "actions": [
+        "QUEUE:3",
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_src": "aa:bb:cc:dd:ee:ff",
+        "eth_type": 2048,
+        "in_port": 1,
+        "ip_proto": 6,
+        "ipv4_src": "10.0.0.1/32",
+        "tcp_dst": 80
+      },
+      "priority": 65535,
+      "table_id": 254
+    },
+    "id": "equivalent:combined_tcp",
+    "tags": [
+      "in_port",
+      "eth_src",
+      "ipv4_src",
+      "tcp_dst",
+      "explicit_context"
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "counts": {
+    "encodings": 64,
+    "equivalent_rules": 16,
+    "reference_pairs": 16384,
+    "reference_rules": 128,
+    "rejections": 64,
+    "vectors": 64
+  },
+  "expectation_policy": "Authored from written definitions; never copied from production output or benchmark annotations.",
+  "families": [
+    "match_relations",
+    "wildcard_cidr",
+    "prerequisites",
+    "actions",
+    "priority",
+    "context",
+    "invalid_domains",
+    "unsupported"
+  ],
+  "files": {
+    "equivalents.json": "12f4d8deef9420786189249d95a56b763d0e4cdae157efc6048ff237b1a9dbca",
+    "reference_rules.json": "f1c58e6f8ae5886b42aec943c60345959c3da4c428afcbb65c619f5f0fcfd671",
+    "rejections.json": "a37681e18bd7f790e91b8ab14819e10f67c5feb94ba87a92c1345b524533ff15",
+    "universe.json": "830c708326a4a815bf1d871404f2295b5355012efe6e329a68958abbd06bba19",
+    "vectors.json": "57cc1090f597425b129cb2fbc0e1859d6180e8a8a03c1600684e32508f237b7a"
+  },
+  "mapping_contract": "docs/formal_specification.md section 4: includes action/schema sources and documented defaults",
+  "mapping_sources": {
+    "Floodlight": "https://floodlight.atlassian.net/wiki/spaces/floodlightcontroller/pages/1343518/static%2B",
+    "ODL": "https://docs.opendaylight.org/projects/openflowplugin/en/latest/users/flow-examples.html",
+    "ONOS": "https://github.com/opennetworkinglab/onos/blob/master/core/common/src/main/java/org/onosproject/codec/impl/EncodeCriterionCodecHelper.java",
+    "Ryu": "https://ryu.readthedocs.io/en/latest/app/ofctl_rest.html"
+  },
+  "specification": "docs/formal_specification.md v2.0.0",
+  "version": "research_v1.g2.1"
+}

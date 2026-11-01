@@ -1,0 +1,45 @@
+{
+  "available": true,
+  "methodology": "Warm-up: 1 pass over all 224 accepted pairs. Measurement: 5 passes x 100 repeats per accepted pair. Exclusions: file loading, console output.",
+  "provenance": {
+    "machine": "x86_64",
+    "os": "Linux 6.6.114.1-microsoft-standard-WSL2",
+    "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+    "source_revision": "8eb5e62789cce4719ea1a879415b77845a27b606",
+    "uv_version": "uv 0.11.28 (x86_64-unknown-linux-gnu)",
+    "uv_lock_sha256": "d6b5968a31e0ff174bcfa751da508a6ed9460f713fcba4624fdaa2a94653c662",
+    "input_sha256": {
+      "FlowConflict-Ryu.xlsx": "b77f654bd83d605ab723e647621cedd60403297bf4310812293e4e04d056f661",
+      "FlowConflict-ONOS.csv": "1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637",
+      "FlowConflict-ODL.csv": "9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44",
+      "FlowConflict-Floodlight.xlsx": "05f3f9ec99429e35b594dd0e2905d6936223427966a4aae80632e1bc329949d7"
+    },
+    "timer": "time.perf_counter"
+  },
+  "timer": "time.perf_counter",
+  "pairs_timed": 224,
+  "passes": 5,
+  "repeats_per_pair": 100,
+  "parse_normalization_ms": {
+    "n": 112000,
+    "mean_ms": 0.72436,
+    "median_ms": 0.5256,
+    "p95_ms": 1.6433,
+    "repetitions": 112000
+  },
+  "pairwise_detection_ms": {
+    "n": 112000,
+    "mean_ms": 0.047152,
+    "median_ms": 0.0417,
+    "p95_ms": 0.0864,
+    "repetitions": 112000
+  },
+  "combined_ms": {
+    "n": 112000,
+    "mean_ms": 0.771511,
+    "median_ms": 0.578,
+    "p95_ms": 1.699099,
+    "repetitions": 112000
+  }
+}

@@ -15,6 +15,7 @@ from conflict.rule import (
     ContractViolationError,
     MatchField,
     Rule,
+    UnsupportedFeatureError,
     _normalize_match_value,
     rule_from_dict,
 )
@@ -68,10 +69,9 @@ class TestDenotationalRelations:
         assert match_space_relation(r1, r2) == "superset"
         assert match_space_relation(r2, r1) == "subset"
 
-    def test_partial_range_overlap(self):
-        r1 = make_rule(match={"tcp_dst": (1, 100)})
-        r2 = make_rule(match={"tcp_dst": (50, 150)})
-        assert match_space_relation(r1, r2) == "overlap"
+    def test_ranges_rejected(self):
+        with pytest.raises(UnsupportedFeatureError):
+            make_rule(match={"tcp_dst": (1, 100)})
 
     def test_cross_dimensional_overlap(self):
         # r1 narrower on IP, r2 narrower on port -> overlap
@@ -81,12 +81,13 @@ class TestDenotationalRelations:
 
 
 class TestActionEquivalence:
-    """Verifies action equivalence multiset semantics A1 ≡_A A2."""
+    """Verifies ordered effective-action equality."""
 
-    def test_multiset_ordering_invariance(self):
-        r1 = make_rule(actions=["OUTPUT:1", "QUEUE:2"])
+    def test_queue_must_precede_output(self):
+        with pytest.raises(UnsupportedFeatureError):
+            make_rule(actions=["OUTPUT:1", "QUEUE:2"])
         r2 = make_rule(actions=["QUEUE:2", "OUTPUT:1"])
-        assert same_action(r1, r2) is True
+        assert same_action(r2, r2) is True
 
     def test_different_actions(self):
         r1 = make_rule(actions=["OUTPUT:1"])
@@ -136,8 +137,8 @@ class TestConflictPredicates:
 
     def test_correlation_predicate_l3_l4(self):
         # Overlapping match on L3/L4 with different actions
-        r1 = make_rule(priority=100, match={"tcp_dst": (1, 100)}, actions=["OUTPUT:1"])
-        r2 = make_rule(priority=100, match={"tcp_dst": (50, 150)}, actions=["OUTPUT:2"])
+        r1 = make_rule(priority=200, match={"tcp_dst": 80}, actions=["OUTPUT:1"])
+        r2 = make_rule(priority=100, match={"ipv4_dst": "10.0.0.1"}, actions=["OUTPUT:2"])
         
         is_conf, c_type = detect_conflict(r1, r2)
         assert is_conf is True
@@ -145,7 +146,7 @@ class TestConflictPredicates:
 
     def test_imbrication_predicate_l2_boundary(self):
         # Overlapping match involving an exclusive L2 address constraint
-        r1 = make_rule(priority=100, match={"eth_type": 2048, "ipv4_dst": "10.0.0.1/32"}, actions=["OUTPUT:1"])
+        r1 = make_rule(priority=200, match={"eth_type": 2048, "ipv4_dst": "10.0.0.1/32"}, actions=["OUTPUT:1"])
         r2 = make_rule(priority=100, match={"eth_type": 2048, "eth_src": "aa:bb:cc:dd:ee:ff"}, actions=["DROP"])
         
         is_conf, c_type = detect_conflict(r1, r2)
@@ -166,9 +167,7 @@ class TestPipelineAndDatapathAssumptions:
         r2 = make_rule(table_id=1, match={"ipv4_dst": "10.0.0.1/32"}, actions=["DROP"])
         assert detect_conflict(r1, r2) == (False, None)
 
-    def test_tie_breaking_incumbent_precedence(self):
+    def test_ties_have_no_assumed_precedence(self):
         r1 = make_rule(priority=100)
         r2 = make_rule(priority=100)
-        high, low = priority_order(r1, r2)
-        assert high is r1
-        assert low is r2
+        assert priority_order(r1, r2) is None

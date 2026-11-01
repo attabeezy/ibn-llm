@@ -1,9 +1,9 @@
 """Generate result figures for the IBN-LLM slide deck.
 
-All numbers below are copied verbatim from research.md (paper draft, section 6)
-and project.md (evaluation results tables, run 2026-07-16, with the 2026-07-28
-Imbrication-calibration update to Ryu/Floodlight type accuracy). Nothing here is
-recomputed from raw data -- these are the finalized, reported experiment results.
+The hard-coded numbers are historical measurements from 2026-07-16, with the
+2026-07-28 Imbrication-calibration update to Ryu/Floodlight type accuracy.
+Nothing here is recomputed from raw data. The current scope and evidence gates
+are in docs/PROJECT.md and docs/RESEARCH.md; these plots are historical assets.
 """
 
 import matplotlib.pyplot as plt

@@ -4,23 +4,25 @@ version = "0.1.0"
 description = "Intent-based networking LLM experiments"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "anthropic",
-    "eventlet==0.33.3",
-    "matplotlib>=3.11.1",
-    "openai",
     "openpyxl",
     "pandas",
-    "python-dotenv",
-    "python-pptx>=1.0.2",
-    "requests",
-    "ryu",
 ]
 
+[project.optional-dependencies]
+# Experimental LLM translation/access code; not required for offline reproduction.
+llm = ["anthropic", "openai", "python-dotenv", "requests"]
+# Live Ryu/Mininet prototypes; not required for offline reproduction.
+controller = ["eventlet==0.33.3", "ryu"]
+# Figure/slide generation; G5 packaging only.
+presentation = ["matplotlib>=3.11.1", "python-pptx>=1.0.2"]
+
 [dependency-groups]
-dev = ["jupyterlab", "pytest"]
+# Full test suite includes experimental translation/controller integration tests.
+dev = ["jupyterlab", "openai", "pytest", "python-dotenv"]
 
 [tool.uv]
 package = false
+default-groups = []
 build-constraint-dependencies = ["setuptools==67.8.0"]
 
 [tool.pytest.ini_options]

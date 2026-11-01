@@ -89,6 +89,6 @@ class TestMetadataStripping:
         assert "active" not in rule.match
 
     def test_odl_flow_name_stripped(self):
-        raw = '{"flow-node-inventory:flow": [{"flow-name": "block_host", "priority": 100, "match": {"ipv4-destination": "10.0.0.1/32"}, "instructions": {}}]}'
+        raw = '{"flow-node-inventory:flow": [{"flow-name": "block_host", "priority": 100, "match": {"ipv4-destination": "10.0.0.1/32"}, "instructions": {"instruction": []}}]}'
         rule, _ = parse_rule(raw, controller="ODL")
         assert "flow-name" not in rule.match

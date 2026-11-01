@@ -1,0 +1,2030 @@
+[
+  {
+    "id": "reference:00:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:00:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:00:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:00:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:01:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 1
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:01:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:01:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:01:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 1
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:02:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 2
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:02:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 2
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:02:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 2
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:02:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 2
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:03:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 3
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:03:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 3
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:03:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 3
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:03:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 3
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:04:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "0.0.0.0/0"
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:04:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "0.0.0.0/0"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:04:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "0.0.0.0/0"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:04:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "0.0.0.0/0"
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:05:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/29"
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:05:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/29"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:05:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/29"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:05:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/29"
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:06:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/30"
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:06:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/30"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:06:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/30"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:06:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/30"
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:07:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/31"
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:07:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/31"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:07:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/31"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:07:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/31"
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:08:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.2/31"
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:08:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.2/31"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:08:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.2/31"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:08:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.2/31"
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:09:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/32"
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:09:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/32"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:09:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/32"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:09:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.0/32"
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:10:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.1/32"
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:10:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.1/32"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:10:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.1/32"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:10:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "10.0.0.1/32"
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:11:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "192.0.2.1/32"
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:11:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "192.0.2.1/32"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:11:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "192.0.2.1/32"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:11:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_dst": "192.0.2.1/32"
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:12:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 1
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:12:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:12:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:12:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 1
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:13:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:13:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:13:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:13:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:14:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:14:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:14:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:14:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:15:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 253
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:15:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 253
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:15:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 253
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:15:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 253
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:16:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "tcp_dst": 0
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:16:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "tcp_dst": 0
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:16:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "tcp_dst": 0
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:16:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "tcp_dst": 0
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:17:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "tcp_dst": 80
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:17:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "tcp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:17:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "tcp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:17:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "tcp_dst": 80
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:18:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "udp_dst": 0
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:18:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "udp_dst": 0
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:18:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "udp_dst": 0
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:18:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "udp_dst": 0
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:19:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "udp_dst": 80
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:19:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "udp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:19:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "udp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:19:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "udp_dst": 80
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:20:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 1,
+        "ipv4_dst": "10.0.0.0/30"
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:20:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 1,
+        "ipv4_dst": "10.0.0.0/30"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:20:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 1,
+        "ipv4_dst": "10.0.0.0/30"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:20:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 1,
+        "ipv4_dst": "10.0.0.0/30"
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:21:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 2,
+        "ipv4_dst": "10.0.0.0/31"
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:21:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 2,
+        "ipv4_dst": "10.0.0.0/31"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:21:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 2,
+        "ipv4_dst": "10.0.0.0/31"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:21:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 2,
+        "ipv4_dst": "10.0.0.0/31"
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:22:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 1,
+        "ip_proto": 6,
+        "tcp_dst": 80
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:22:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 1,
+        "ip_proto": 6,
+        "tcp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:22:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 1,
+        "ip_proto": 6,
+        "tcp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:22:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 1,
+        "ip_proto": 6,
+        "tcp_dst": 80
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:23:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 2,
+        "ip_proto": 6,
+        "tcp_dst": 80
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:23:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 2,
+        "ip_proto": 6,
+        "tcp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:23:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 2,
+        "ip_proto": 6,
+        "tcp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:23:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 2,
+        "ip_proto": 6,
+        "tcp_dst": 80
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:24:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 1,
+        "ip_proto": 17,
+        "udp_dst": 80
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:24:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 1,
+        "ip_proto": 17,
+        "udp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:24:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 1,
+        "ip_proto": 17,
+        "udp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:24:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 1,
+        "ip_proto": 17,
+        "udp_dst": 80
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:25:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 2,
+        "ip_proto": 17,
+        "udp_dst": 80
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:25:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 2,
+        "ip_proto": 17,
+        "udp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:25:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 2,
+        "ip_proto": 17,
+        "udp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:25:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 2,
+        "ip_proto": 17,
+        "udp_dst": 80
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:26:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "ipv4_dst": "10.0.0.0/30",
+        "tcp_dst": 80
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:26:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "ipv4_dst": "10.0.0.0/30",
+        "tcp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:26:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "ipv4_dst": "10.0.0.0/30",
+        "tcp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:26:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "ipv4_dst": "10.0.0.0/30",
+        "tcp_dst": 80
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:27:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "ipv4_dst": "10.0.0.0/31",
+        "tcp_dst": 443
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:27:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "ipv4_dst": "10.0.0.0/31",
+        "tcp_dst": 443
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:27:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "ipv4_dst": "10.0.0.0/31",
+        "tcp_dst": 443
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:27:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "ipv4_dst": "10.0.0.0/31",
+        "tcp_dst": 443
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:28:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "ipv4_dst": "10.0.0.2/31",
+        "udp_dst": 80
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:28:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "ipv4_dst": "10.0.0.2/31",
+        "udp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:28:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "ipv4_dst": "10.0.0.2/31",
+        "udp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:28:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "ipv4_dst": "10.0.0.2/31",
+        "udp_dst": 80
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:29:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "ipv4_dst": "10.0.0.0/32",
+        "udp_dst": 65535
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:29:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "ipv4_dst": "10.0.0.0/32",
+        "udp_dst": 65535
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:29:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "ipv4_dst": "10.0.0.0/32",
+        "udp_dst": 65535
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:29:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "ipv4_dst": "10.0.0.0/32",
+        "udp_dst": 65535
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:30:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 3,
+        "ip_proto": 1
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:30:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 3,
+        "ip_proto": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:30:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 3,
+        "ip_proto": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:30:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 3,
+        "ip_proto": 1
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:31:0",
+    "rule": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 3,
+        "ip_proto": 253,
+        "ipv4_dst": "192.0.2.1/32"
+      },
+      "priority": 0,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:31:1",
+    "rule": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 3,
+        "ip_proto": 253,
+        "ipv4_dst": "192.0.2.1/32"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:31:2",
+    "rule": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 3,
+        "ip_proto": 253,
+        "ipv4_dst": "192.0.2.1/32"
+      },
+      "priority": 10,
+      "table_id": 0
+    }
+  },
+  {
+    "id": "reference:31:3",
+    "rule": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "in_port": 3,
+        "ip_proto": 253,
+        "ipv4_dst": "192.0.2.1/32"
+      },
+      "priority": 20,
+      "table_id": 0
+    }
+  }
+]

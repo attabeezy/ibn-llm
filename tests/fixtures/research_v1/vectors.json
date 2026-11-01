@@ -1,0 +1,2263 @@
+[
+  {
+    "description": "Equal exact ingress",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "match_relations",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:match_relations:01",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Disjoint ingress",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "disjoint",
+      "interaction": false,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "disjoint"
+    },
+    "family": "match_relations",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:match_relations:02",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 2
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Ingress subset wildcard",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "subset"
+    },
+    "family": "match_relations",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:match_relations:03",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Wildcard superset ingress",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "superset"
+    },
+    "family": "match_relations",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:match_relations:04",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Cross-dimensional overlap same action",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "partial_overlap_same_action",
+      "interaction": false,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "overlap"
+    },
+    "family": "match_relations",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:match_relations:05",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_src": "00:00:00:00:00:01"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "One disjoint dimension dominates",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "disjoint",
+      "interaction": false,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "disjoint"
+    },
+    "family": "match_relations",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 1,
+        "tcp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:match_relations:06",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 2
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "MAC case normalization",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "match_relations",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_dst": "AA:BB:CC:DD:EE:FF"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:match_relations:07",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_dst": "aa:bb:cc:dd:ee:ff"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Cross-dimensional overlap different actions",
+    "expected": {
+      "action_equal": false,
+      "context": "same_known",
+      "explanation": "partial_overlap_different_actions",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "first_higher",
+      "relation": "overlap"
+    },
+    "family": "match_relations",
+    "first": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 1
+      },
+      "priority": 20,
+      "table_id": 0
+    },
+    "id": "vector:match_relations:08",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_dst": "00:00:00:00:00:01"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "IPv4 /0 is IPv4 wildcard",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "wildcard_cidr",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "123.45.67.89/0"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:wildcard_cidr:01",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "IPv4 /0 is narrower than Ethernet wildcard",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "subset"
+    },
+    "family": "wildcard_cidr",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "0.0.0.0/0"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:wildcard_cidr:02",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Host spelling equals /32",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "wildcard_cidr",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.1"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:wildcard_cidr:03",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.1/32"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Host bits cleared",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "wildcard_cidr",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_src": "10.0.0.129/24"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:wildcard_cidr:04",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_src": "10.0.0.0/24"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Nested prefix",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "subset"
+    },
+    "family": "wildcard_cidr",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.0/25"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:wildcard_cidr:05",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.0/24"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Adjacent prefixes disjoint",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "disjoint",
+      "interaction": false,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "disjoint"
+    },
+    "family": "wildcard_cidr",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.0/25"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:wildcard_cidr:06",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.128/25"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Crossed source/destination containment",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "partial_overlap_same_action",
+      "interaction": false,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "overlap"
+    },
+    "family": "wildcard_cidr",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.0/24",
+        "ipv4_src": "10.0.0.1"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:wildcard_cidr:07",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.1",
+        "ipv4_src": "10.0.0.0/24"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "IPv4 /0 excludes ARP",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "disjoint",
+      "interaction": false,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "disjoint"
+    },
+    "family": "wildcard_cidr",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_src": "0.0.0.0/0"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:wildcard_cidr:08",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2054
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "tcp_dst implies headers",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "prerequisites",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "tcp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "first_assumptions": [
+      "prerequisite:eth_type=2048",
+      "prerequisite:ip_proto=6"
+    ],
+    "id": "vector:prerequisites:01",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 6,
+        "tcp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": [
+      "recorded_prerequisites"
+    ]
+  },
+  {
+    "description": "udp_src implies headers",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "prerequisites",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "udp_src": 53
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "first_assumptions": [
+      "prerequisite:eth_type=2048",
+      "prerequisite:ip_proto=17"
+    ],
+    "id": "vector:prerequisites:02",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ip_proto": 17,
+        "udp_src": 53
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": [
+      "recorded_prerequisites"
+    ]
+  },
+  {
+    "description": "icmpv4_type implies headers",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "prerequisites",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "icmpv4_type": 8
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "first_assumptions": [
+      "prerequisite:eth_type=2048",
+      "prerequisite:ip_proto=1"
+    ],
+    "id": "vector:prerequisites:03",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "icmpv4_type": 8,
+        "ip_proto": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": [
+      "recorded_prerequisites"
+    ]
+  },
+  {
+    "description": "IPv4 implies EtherType",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "prerequisites",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_src": "10.0.0.1"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:prerequisites:04",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2048,
+        "ipv4_src": "10.0.0.1/32"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "TCP and UDP disjoint",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "disjoint",
+      "interaction": false,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "disjoint"
+    },
+    "family": "prerequisites",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "tcp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:prerequisites:05",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "udp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "TCP conflicts with UDP protocol",
+    "expected": {
+      "interaction": null,
+      "outcome": "invalid_semantics",
+      "parse_statuses": [
+        "invalid_semantics",
+        "accepted"
+      ]
+    },
+    "family": "prerequisites",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ip_proto": 17,
+        "tcp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:prerequisites:06",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "IPv4 conflicts with ARP EtherType",
+    "expected": {
+      "interaction": null,
+      "outcome": "invalid_semantics",
+      "parse_statuses": [
+        "invalid_semantics",
+        "accepted"
+      ]
+    },
+    "family": "prerequisites",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 2054,
+        "ipv4_dst": "10.0.0.1"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:prerequisites:07",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Transport fields conflict",
+    "expected": {
+      "interaction": null,
+      "outcome": "invalid_semantics",
+      "parse_statuses": [
+        "invalid_semantics",
+        "accepted"
+      ]
+    },
+    "family": "prerequisites",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "tcp_src": 0,
+        "udp_dst": 0
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:prerequisites:08",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Empty actions equal explicit DROP",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "actions",
+    "first": {
+      "actions": [],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:actions:01",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Output scalar/hex normalization",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "actions",
+    "first": {
+      "actions": [
+        {
+          "port": "0x2",
+          "type": "OUTPUT"
+        }
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:actions:02",
+    "second": {
+      "actions": [
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Queue/output normalization",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "actions",
+    "first": {
+      "actions": [
+        {
+          "queue_id": "0xffffffff",
+          "type": "SET_QUEUE"
+        },
+        {
+          "port": 65535,
+          "type": "OUTPUT"
+        }
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:actions:03",
+    "second": {
+      "actions": [
+        "QUEUE:4294967295",
+        "OUTPUT:65535"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Queue selection changes effective action",
+    "expected": {
+      "action_equal": false,
+      "context": "same_known",
+      "explanation": "ambiguous_precedence",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "actions",
+    "first": {
+      "actions": [
+        "QUEUE:0",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:actions:04",
+    "second": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Queue only",
+    "expected": {
+      "interaction": null,
+      "outcome": "unsupported",
+      "parse_statuses": [
+        "unsupported",
+        "accepted"
+      ]
+    },
+    "family": "actions",
+    "first": {
+      "actions": [
+        "QUEUE:0"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:actions:05",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Output before queue",
+    "expected": {
+      "interaction": null,
+      "outcome": "unsupported",
+      "parse_statuses": [
+        "unsupported",
+        "accepted"
+      ]
+    },
+    "family": "actions",
+    "first": {
+      "actions": [
+        "OUTPUT:1",
+        "QUEUE:0"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:actions:06",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Repeated output",
+    "expected": {
+      "interaction": null,
+      "outcome": "unsupported",
+      "parse_statuses": [
+        "unsupported",
+        "accepted"
+      ]
+    },
+    "family": "actions",
+    "first": {
+      "actions": [
+        "OUTPUT:1",
+        "OUTPUT:2"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:actions:07",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Mixed DROP/output",
+    "expected": {
+      "interaction": null,
+      "outcome": "unsupported",
+      "parse_statuses": [
+        "unsupported",
+        "accepted"
+      ]
+    },
+    "family": "actions",
+    "first": {
+      "actions": [
+        "DROP",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:actions:08",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Equal matches first higher shadow",
+    "expected": {
+      "action_equal": false,
+      "context": "same_known",
+      "explanation": "complete_shadowing",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "first_higher",
+      "relation": "equal"
+    },
+    "family": "priority",
+    "first": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 20,
+      "table_id": 0
+    },
+    "id": "vector:priority:01",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Equal matches second higher shadow",
+    "expected": {
+      "action_equal": false,
+      "context": "same_known",
+      "explanation": "complete_shadowing",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "second_higher",
+      "relation": "equal"
+    },
+    "family": "priority",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:priority:02",
+    "second": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 20,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Specific higher exception",
+    "expected": {
+      "action_equal": false,
+      "context": "same_known",
+      "explanation": "higher_priority_exception",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "first_higher",
+      "relation": "subset"
+    },
+    "family": "priority",
+    "first": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.1"
+      },
+      "priority": 20,
+      "table_id": 0
+    },
+    "id": "vector:priority:03",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.0/24"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Broader higher shadow",
+    "expected": {
+      "action_equal": false,
+      "context": "same_known",
+      "explanation": "complete_shadowing",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "first_higher",
+      "relation": "superset"
+    },
+    "family": "priority",
+    "first": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.0/24"
+      },
+      "priority": 20,
+      "table_id": 0
+    },
+    "id": "vector:priority:04",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.1"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Tie on equal spaces",
+    "expected": {
+      "action_equal": false,
+      "context": "same_known",
+      "explanation": "ambiguous_precedence",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "priority",
+    "first": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:priority:05",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Tie on nested spaces",
+    "expected": {
+      "action_equal": false,
+      "context": "same_known",
+      "explanation": "ambiguous_precedence",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "subset"
+    },
+    "family": "priority",
+    "first": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.1"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:priority:06",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.0/24"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Tie on overlapping spaces",
+    "expected": {
+      "action_equal": false,
+      "context": "same_known",
+      "explanation": "ambiguous_precedence",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "overlap"
+    },
+    "family": "priority",
+    "first": {
+      "actions": [
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:priority:07",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "tcp_dst": 80
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Equal actions remain redundant at priority bounds",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "first_higher",
+      "relation": "equal"
+    },
+    "family": "priority",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 65535,
+      "table_id": 0
+    },
+    "id": "vector:priority:08",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 0,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Equivalent normalized switch identities",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "context",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": "of:0000000000000001",
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:context:01",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": "00:00:00:00:00:00:00:01",
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Separate switches",
+    "expected": {
+      "action_equal": true,
+      "context": "separate",
+      "explanation": "separate_processing_contexts",
+      "interaction": false,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "context",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:context:02",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 2,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Separate tables",
+    "expected": {
+      "action_equal": true,
+      "context": "separate",
+      "explanation": "separate_processing_contexts",
+      "interaction": false,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "context",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:context:03",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 254
+    },
+    "tags": []
+  },
+  {
+    "description": "One unknown switch",
+    "expected": {
+      "action_equal": true,
+      "context": "unknown",
+      "explanation": null,
+      "interaction": null,
+      "outcome": "unknown_context",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "context",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": null,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:context:04",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Both unknown switches",
+    "expected": {
+      "action_equal": true,
+      "context": "unknown",
+      "explanation": null,
+      "interaction": null,
+      "outcome": "unknown_context",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "context",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": null,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:context:05",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": null,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Separate tables with unknown switches",
+    "expected": {
+      "action_equal": true,
+      "context": "separate",
+      "explanation": "separate_processing_contexts",
+      "interaction": false,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "context",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": null,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:context:06",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": null,
+      "match": {},
+      "priority": 10,
+      "table_id": 1
+    },
+    "tags": []
+  },
+  {
+    "description": "Omitted table/priority defaults",
+    "expected": {
+      "action_equal": true,
+      "context": "same_known",
+      "explanation": "redundancy",
+      "interaction": true,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "context",
+    "first": {
+      "actions": [],
+      "dpid": 1,
+      "match": {}
+    },
+    "first_assumptions": [
+      "default:table_id=0",
+      "default:priority=0"
+    ],
+    "id": "vector:context:07",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 0,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Opaque switch identities case sensitive",
+    "expected": {
+      "action_equal": true,
+      "context": "separate",
+      "explanation": "separate_processing_contexts",
+      "interaction": false,
+      "outcome": "analyzed",
+      "priority": "equal",
+      "relation": "equal"
+    },
+    "family": "context",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": "switch:A",
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:context:08",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": "switch:a",
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Ingress zero",
+    "expected": {
+      "interaction": null,
+      "outcome": "invalid_semantics",
+      "parse_statuses": [
+        "invalid_semantics",
+        "accepted"
+      ]
+    },
+    "family": "invalid_domains",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "in_port": 0
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:invalid_domains:01",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "EtherType overflow",
+    "expected": {
+      "interaction": null,
+      "outcome": "invalid_semantics",
+      "parse_statuses": [
+        "invalid_semantics",
+        "accepted"
+      ]
+    },
+    "family": "invalid_domains",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_type": 65536
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:invalid_domains:02",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Protocol overflow",
+    "expected": {
+      "interaction": null,
+      "outcome": "invalid_semantics",
+      "parse_statuses": [
+        "invalid_semantics",
+        "accepted"
+      ]
+    },
+    "family": "invalid_domains",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ip_proto": 256
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:invalid_domains:03",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Transport negative",
+    "expected": {
+      "interaction": null,
+      "outcome": "invalid_semantics",
+      "parse_statuses": [
+        "invalid_semantics",
+        "accepted"
+      ]
+    },
+    "family": "invalid_domains",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "tcp_dst": -1
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:invalid_domains:04",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "ICMP boolean",
+    "expected": {
+      "interaction": null,
+      "outcome": "invalid_semantics",
+      "parse_statuses": [
+        "invalid_semantics",
+        "accepted"
+      ]
+    },
+    "family": "invalid_domains",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "icmpv4_type": true
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:invalid_domains:05",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Queue overflow",
+    "expected": {
+      "interaction": null,
+      "outcome": "invalid_semantics",
+      "parse_statuses": [
+        "invalid_semantics",
+        "accepted"
+      ]
+    },
+    "family": "invalid_domains",
+    "first": {
+      "actions": [
+        "QUEUE:4294967296",
+        "OUTPUT:1"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:invalid_domains:06",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Priority overflow",
+    "expected": {
+      "interaction": null,
+      "outcome": "invalid_semantics",
+      "parse_statuses": [
+        "invalid_semantics",
+        "accepted"
+      ]
+    },
+    "family": "invalid_domains",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 65536,
+      "table_id": 0
+    },
+    "id": "vector:invalid_domains:07",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Table reserved",
+    "expected": {
+      "interaction": null,
+      "outcome": "invalid_semantics",
+      "parse_statuses": [
+        "invalid_semantics",
+        "accepted"
+      ]
+    },
+    "family": "invalid_domains",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 255
+    },
+    "id": "vector:invalid_domains:08",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "IPv6 field",
+    "expected": {
+      "interaction": null,
+      "outcome": "unsupported",
+      "parse_statuses": [
+        "unsupported",
+        "accepted"
+      ]
+    },
+    "family": "unsupported",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv6_dst": "::1"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:unsupported:01",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "VLAN",
+    "expected": {
+      "interaction": null,
+      "outcome": "unsupported",
+      "parse_statuses": [
+        "unsupported",
+        "accepted"
+      ]
+    },
+    "family": "unsupported",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "vlan_vid": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:unsupported:02",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "MPLS",
+    "expected": {
+      "interaction": null,
+      "outcome": "unsupported",
+      "parse_statuses": [
+        "unsupported",
+        "accepted"
+      ]
+    },
+    "family": "unsupported",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "mpls_label": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:unsupported:03",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Tunnel",
+    "expected": {
+      "interaction": null,
+      "outcome": "unsupported",
+      "parse_statuses": [
+        "unsupported",
+        "accepted"
+      ]
+    },
+    "family": "unsupported",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "tunnel_id": 1
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:unsupported:04",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Numeric range",
+    "expected": {
+      "interaction": null,
+      "outcome": "unsupported",
+      "parse_statuses": [
+        "unsupported",
+        "accepted"
+      ]
+    },
+    "family": "unsupported",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "tcp_dst": [
+          1,
+          2
+        ]
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:unsupported:05",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "MAC mask",
+    "expected": {
+      "interaction": null,
+      "outcome": "unsupported",
+      "parse_statuses": [
+        "unsupported",
+        "accepted"
+      ]
+    },
+    "family": "unsupported",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "eth_src": "00:00:00:00:00:01/ff:ff:ff:ff:ff:ff"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:unsupported:06",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Dotted netmask",
+    "expected": {
+      "interaction": null,
+      "outcome": "unsupported",
+      "parse_statuses": [
+        "unsupported",
+        "accepted"
+      ]
+    },
+    "family": "unsupported",
+    "first": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {
+        "ipv4_dst": "10.0.0.1/255.255.255.0"
+      },
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:unsupported:07",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  },
+  {
+    "description": "Packet transformation",
+    "expected": {
+      "interaction": null,
+      "outcome": "unsupported",
+      "parse_statuses": [
+        "unsupported",
+        "accepted"
+      ]
+    },
+    "family": "unsupported",
+    "first": {
+      "actions": [
+        "SET_FIELD:abc"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "id": "vector:unsupported:08",
+    "second": {
+      "actions": [
+        "DROP"
+      ],
+      "dpid": 1,
+      "match": {},
+      "priority": 10,
+      "table_id": 0
+    },
+    "tags": []
+  }
+]

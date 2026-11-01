@@ -3,7 +3,7 @@
 These are schematic diagrams (boxes + arrows), not data plots -- they let the
 "diagram left / short bullets right" slide layout replace dense bullet-only
 text. Aggregate numbers used in the discussion diagram are simple averages of
-the per-controller figures already reported in research.md / project.md.
+the historical per-controller measurements summarized in docs/PROJECT.md.
 """
 
 import matplotlib.pyplot as plt

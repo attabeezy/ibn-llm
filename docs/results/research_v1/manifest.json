@@ -1,0 +1,41 @@
+{
+  "schema_version": "g3.3",
+  "environment": {
+    "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+    "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "os": "Linux 6.6.114.1-microsoft-standard-WSL2",
+    "source_revision": "8eb5e62789cce4719ea1a879415b77845a27b606",
+    "uv_version": "uv 0.11.28 (x86_64-unknown-linux-gnu)",
+    "uv_lock_sha256": "d6b5968a31e0ff174bcfa751da508a6ed9460f713fcba4624fdaa2a94653c662",
+    "timer": "time.perf_counter"
+  },
+  "source_file_sha256": {
+    "conflict/rule.py": "2a138dd0c55983a94019c98bead3ecfc2e51bac865bb59ae2eb47aacc0778026",
+    "conflict/detector.py": "5b9a59557b273bf7707eb807bdbb3ac5d0e64834a2db47119f2f0bb30af1e323",
+    "conflict/parse_rule.py": "9047a9051161b8ddc518eb53ef8b652034827c0eaea12f18606fb6f47e6293a7",
+    "conflict/results.py": "7af65cb2b1c7b9b393e9ea873f52dd6ec3f21a4ecc9c7d5b3f77d02d768812a6",
+    "dataset.py": "644cbed4f03873a6982186c8fb15ca33757a96c5151f019d4a647a38ab4f5f42",
+    "research_validation/validation.py": "72b741766d1a651142cf753ae370273495653499e5624670c17397adfe9e90fa",
+    "research_validation/reference.py": "d0b68f224037969ca06985fdea2102d9ac1ab6385d3c246a594aa5fe970735df",
+    "scripts/run_g3.py": "b1cb1a5ef4d2521bbbe1313f6a363790f9ce081f300963a9e0c1024e51f789eb",
+    "scripts/run_research_validation.py": "1874d1d1b4258facb15432de8aa2a4546abaad5cc3ec2bc8c4b56ced9b54d1ce"
+  },
+  "input_sha256": {
+    "FlowConflict-Ryu.xlsx": "b77f654bd83d605ab723e647621cedd60403297bf4310812293e4e04d056f661",
+    "FlowConflict-ONOS.csv": "1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637",
+    "FlowConflict-ODL.csv": "9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44",
+    "FlowConflict-Floodlight.xlsx": "05f3f9ec99429e35b594dd0e2905d6936223427966a4aae80632e1bc329949d7"
+  },
+  "output_dir": "docs/results/research_v1",
+  "g3_deliverables": [
+    "manifest.json",
+    "pairs.csv",
+    "metrics.json",
+    "audit.csv",
+    "variants.json",
+    "timing.json"
+  ],
+  "input_manifest_sha256": "737fe7518dc312d70397b6145c2b70d2f3b44456b6e9dc63b5e9f9fbf563d9e0",
+  "input_manifest": "docs/results/research_v1/inputs.json"
+}

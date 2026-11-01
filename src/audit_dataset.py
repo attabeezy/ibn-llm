@@ -1,4 +1,4 @@
-"""Reproducible audit and anomaly taxonomy engine for IBNBench FlowConflict dataset.
+"""Historical audit prototype; not the research-v1 evidence pipeline.
 
 Implements the formal benchmark audit demanded by the CCNC 2027 technical review:
 1. Classifies every row into neutral anomaly categories (Categories A-F).
@@ -21,15 +21,15 @@ import pandas as pd
 # Add src to path if needed
 sys.path.insert(0, str(Path(__file__).parent.resolve()))
 
-from conflict.detector import (
+from conflict.legacy.detector import (
     CONFLICT_TYPES,
     detect_conflict,
     match_space_relation,
     priority_order,
     same_action,
 )
-from conflict.parse_rule import UnparseableRuleError, parse_rule
-from conflict.rule import Rule
+from conflict.legacy.parse_rule import UnparseableRuleError, parse_rule
+from conflict.legacy.rule import Rule
 from dataset import CONTROLLERS, DATA_DIR, load_flow_conflict
 
 AnomalyCategory = Literal[
@@ -334,7 +334,7 @@ def generate_markdown_report(audit_rows: list[AuditRow], output_path: Path) -> N
 
     md = []
     md.append("# IBNBench FlowConflict Formal Dataset Audit & Sensitivity Analysis\n")
-    md.append("**Status:** Official Empirical Audit Artifact  ")
+    md.append("**Status:** Historical prototype output; not research-v1 evidence  ")
     md.append("**Total Scored Pairs:** 234 across 4 controllers (Ryu: 50, ONOS: 74, ODL: 60, Floodlight: 50)  ")
     md.append("**Evaluation Scope:** Pairwise conflict detection and 5-way classification\n")
     md.append("---\n")
@@ -406,7 +406,7 @@ def generate_markdown_report(audit_rows: list[AuditRow], output_path: Path) -> N
 
 
 def main() -> None:
-    print("Running reproducible FlowConflict benchmark audit...")
+    print("Running historical FlowConflict audit prototype (not research-v1 evidence)...")
     audit_rows = run_full_audit()
 
     # Save CSV registry

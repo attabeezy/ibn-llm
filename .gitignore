@@ -20,8 +20,19 @@ data/ibnbench/
 .DS_Store
 Thumbs.db
 
-# Draft research writeup (not for the public repo yet)
-research.md
+# Track current documentation and research evidence; keep local manuscripts and archives ignored
+docs/*
+!docs/*.md
+!docs/results/
+docs/results/*
+!docs/results/research_v1/
+tmp/*
 
-# Local docs (slides, etc.) not for the public repo
-docs/
+# Release figures are paper figures; keep local like the manuscript
+figures/fig_release_*.png
+
+# LaTeX build intermediates
+*.aux
+*.log
+*.out
+*.synctex.gz

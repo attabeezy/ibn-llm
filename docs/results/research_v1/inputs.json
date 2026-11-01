@@ -1,0 +1,43 @@
+{
+  "schema_version": "research_v1.inputs.1",
+  "source": {
+    "repository": "https://github.com/Muhammadkamrul/NetIntent",
+    "revision": "5d5a2377673893dc8a6585346e64272da43a54fc",
+    "dataset_directory": "GitHub NetIntent/Datasets",
+    "raw_base_url": "https://raw.githubusercontent.com/Muhammadkamrul/NetIntent/5d5a2377673893dc8a6585346e64272da43a54fc/GitHub%20NetIntent/Datasets/",
+    "retrieval": "Download the four selected files from raw_base_url into data/ibnbench/ and verify each SHA-256 below before running the reproduction command."
+  },
+  "selection_policy": "Use the exact filenames recorded here. CSV is the selected format for ONOS and ODL; XLSX is selected for Ryu and Floodlight. Alternate CSV/XLSX copies are not interchangeable without a new equivalence check.",
+  "local_directory": "data/ibnbench",
+  "files": [
+    {
+      "controller": "Ryu",
+      "filename": "FlowConflict-Ryu.xlsx",
+      "rows": 50,
+      "sha256": "b77f654bd83d605ab723e647621cedd60403297bf4310812293e4e04d056f661",
+      "source_path": "GitHub NetIntent/Datasets/FlowConflict-Ryu.xlsx"
+    },
+    {
+      "controller": "ONOS",
+      "filename": "FlowConflict-ONOS.csv",
+      "rows": 74,
+      "sha256": "1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637",
+      "source_path": "GitHub NetIntent/Datasets/FlowConflict-ONOS.csv"
+    },
+    {
+      "controller": "ODL",
+      "filename": "FlowConflict-ODL.csv",
+      "rows": 60,
+      "sha256": "9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44",
+      "source_path": "GitHub NetIntent/Datasets/FlowConflict-ODL.csv"
+    },
+    {
+      "controller": "Floodlight",
+      "filename": "FlowConflict-Floodlight.xlsx",
+      "rows": 50,
+      "sha256": "05f3f9ec99429e35b594dd0e2905d6936223427966a4aae80632e1bc329949d7",
+      "source_path": "GitHub NetIntent/Datasets/FlowConflict-Floodlight.xlsx"
+    }
+  ],
+  "verification": "The four SHA-256 values above were verified against the pinned upstream revision and the local snapshot on 2026-10-30. The runner checks them again before analysis."
+}

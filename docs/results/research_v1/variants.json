@@ -1,0 +1,74 @@
+{
+  "variant_1_strict_vs_legacy": {
+    "description": "Strict normalized baseline vs legacy permissive parsing (diagnostic only; permissive output is not safe input).",
+    "strict_accepted": 224,
+    "strict_rejected": 10,
+    "legacy_accepted": 230,
+    "legacy_rejected": 4,
+    "rows_with_changed_prediction": 6,
+    "changed_rows_sample": [
+      {
+        "controller": "Ryu",
+        "row_index": 39,
+        "strict_outcome": "unsupported",
+        "strict_interaction": null,
+        "legacy_outcome": "analyzed",
+        "legacy_interaction": false
+      },
+      {
+        "controller": "Ryu",
+        "row_index": 45,
+        "strict_outcome": "invalid_semantics",
+        "strict_interaction": null,
+        "legacy_outcome": "analyzed",
+        "legacy_interaction": false
+      },
+      {
+        "controller": "Ryu",
+        "row_index": 47,
+        "strict_outcome": "unsupported",
+        "strict_interaction": null,
+        "legacy_outcome": "analyzed",
+        "legacy_interaction": false
+      },
+      {
+        "controller": "ODL",
+        "row_index": 56,
+        "strict_outcome": "malformed",
+        "strict_interaction": null,
+        "legacy_outcome": "analyzed",
+        "legacy_interaction": true
+      },
+      {
+        "controller": "Floodlight",
+        "row_index": 39,
+        "strict_outcome": "unsupported",
+        "strict_interaction": null,
+        "legacy_outcome": "analyzed",
+        "legacy_interaction": false
+      },
+      {
+        "controller": "Floodlight",
+        "row_index": 47,
+        "strict_outcome": "unsupported",
+        "strict_interaction": null,
+        "legacy_outcome": "analyzed",
+        "legacy_interaction": false
+      }
+    ]
+  },
+  "variant_2_prereq_aware_vs_omitted": {
+    "description": "Prerequisite-aware baseline versus omitted prerequisite completion. Omitted mode uses complete_prerequisites=False (diagnostic ablation only).",
+    "prereq_aware_accepted": 224,
+    "prereq_aware_rejected": 10,
+    "omitted_accepted": 224,
+    "omitted_rejected": 10,
+    "rows_with_prerequisite_inserted": 3,
+    "both_accepted": 224,
+    "relation_changed_among_both_accepted": 0,
+    "binary_agree_among_both_accepted": 224,
+    "binary_disagree_among_both_accepted": 0,
+    "binary_agreement_rate": 1.0,
+    "changed_relation_sample": []
+  }
+}

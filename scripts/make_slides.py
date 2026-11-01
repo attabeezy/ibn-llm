@@ -14,7 +14,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 
 ROOT = Path(__file__).resolve().parent.parent
 FIGDIR = ROOT / "figures"
-OUT = ROOT / "IBN-LLM-slides.pptx"
+OUT = ROOT / "docs" / "archive" / "IBN-LLM-slides.pptx"
 
 SLIDE_W = Inches(13.333)
 SLIDE_H = Inches(7.5)
@@ -277,6 +277,7 @@ def build():
         b("Complements, rather than competes with, general LLM-IBN and RAG approaches"),
     ])
 
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT)
     print(f"wrote {OUT} ({len(prs.slides)} slides)")
 

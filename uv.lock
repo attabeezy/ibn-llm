@@ -463,42 +463,55 @@ name = "ibn-llm"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "anthropic" },
-    { name = "eventlet" },
-    { name = "matplotlib" },
-    { name = "openai" },
     { name = "openpyxl" },
     { name = "pandas" },
-    { name = "python-dotenv" },
-    { name = "python-pptx" },
-    { name = "requests" },
+]
+
+[package.optional-dependencies]
+controller = [
+    { name = "eventlet" },
     { name = "ryu" },
+]
+llm = [
+    { name = "anthropic" },
+    { name = "openai" },
+    { name = "python-dotenv" },
+    { name = "requests" },
+]
+presentation = [
+    { name = "matplotlib" },
+    { name = "python-pptx" },
 ]
 
 [package.dev-dependencies]
 dev = [
     { name = "jupyterlab" },
+    { name = "openai" },
     { name = "pytest" },
+    { name = "python-dotenv" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "anthropic" },
-    { name = "eventlet", specifier = "==0.33.3" },
-    { name = "matplotlib", specifier = ">=3.11.1" },
-    { name = "openai" },
+    { name = "anthropic", marker = "extra == 'llm'" },
+    { name = "eventlet", marker = "extra == 'controller'", specifier = "==0.33.3" },
+    { name = "matplotlib", marker = "extra == 'presentation'", specifier = ">=3.11.1" },
+    { name = "openai", marker = "extra == 'llm'" },
     { name = "openpyxl" },
     { name = "pandas" },
-    { name = "python-dotenv" },
-    { name = "python-pptx", specifier = ">=1.0.2" },
-    { name = "requests" },
-    { name = "ryu" },
+    { name = "python-dotenv", marker = "extra == 'llm'" },
+    { name = "python-pptx", marker = "extra == 'presentation'", specifier = ">=1.0.2" },
+    { name = "requests", marker = "extra == 'llm'" },
+    { name = "ryu", marker = "extra == 'controller'" },
 ]
+provides-extras = ["llm", "controller", "presentation"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "jupyterlab" },
+    { name = "openai" },
     { name = "pytest" },
+    { name = "python-dotenv" },
 ]
 
 [[package]]

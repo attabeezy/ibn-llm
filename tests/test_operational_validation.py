@@ -103,11 +103,11 @@ def test_packet_cidr_subnet_matching():
     }
     switch.install_flow(rule_dict)
 
-    res_in = switch.process_packet({"ipv4_dst": "10.0.0.42"})
+    res_in = switch.process_packet({"eth_type": 2048, "ipv4_dst": "10.0.0.42"})
     assert res_in.matched is True
     assert res_in.forwarded_ports == [1]
 
-    res_out = switch.process_packet({"ipv4_dst": "10.0.1.42"})
+    res_out = switch.process_packet({"eth_type": 2048, "ipv4_dst": "10.0.1.42"})
     assert res_out.matched is False
     assert res_out.dropped is True
 

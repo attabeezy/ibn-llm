@@ -1,0 +1,578 @@
+[
+  {
+    "controller": "Ryu",
+    "expected_status": "malformed",
+    "id": "rejection:Ryu:syntax",
+    "raw": "{broken",
+    "tags": [
+      "syntax"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "malformed",
+    "id": "rejection:Ryu:duplicate_key",
+    "raw": "{\"actions\": [], \"actions\": []}",
+    "tags": [
+      "duplicate_key"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "malformed",
+    "id": "rejection:Ryu:container",
+    "raw": "{\"dpid\": \"0x1\", \"match\": {}, \"actions\": null, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "incomplete_container"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "malformed",
+    "id": "rejection:Ryu:multiple_entries",
+    "raw": "[{\"dpid\": \"0x1\", \"match\": {}, \"actions\": [], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}, {\"dpid\": \"0x1\", \"match\": {}, \"actions\": [], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}]",
+    "tags": [
+      "multiple_entry_wrapper"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:Ryu:table_bound",
+    "raw": "{\"dpid\": \"0x1\", \"match\": {}, \"actions\": [], \"table_id\": 255, \"priority\": \"0xffff\"}",
+    "tags": [
+      "invalid_bounds"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:Ryu:priority_bound",
+    "raw": "{\"dpid\": \"0x1\", \"match\": {}, \"actions\": [], \"table_id\": \"0xfe\", \"priority\": 65536}",
+    "tags": [
+      "invalid_bounds"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:Ryu:transport_bound",
+    "raw": "{\"dpid\": \"0x1\", \"match\": {\"tcp_dst\": \"65536\"}, \"actions\": [], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "invalid_bounds"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:Ryu:prerequisite",
+    "raw": "{\"dpid\": \"0x1\", \"match\": {\"tcp_dst\": \"80\", \"ip_proto\": \"17\"}, \"actions\": [], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "contradictory_prerequisites"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "unsupported",
+    "id": "rejection:Ryu:unknown_top",
+    "raw": "{\"dpid\": \"0x1\", \"match\": {}, \"actions\": [], \"table_id\": \"0xfe\", \"priority\": \"0xffff\", \"experimenter\": {\"hidden\": 1}}",
+    "tags": [
+      "unknown_field"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "unsupported",
+    "id": "rejection:Ryu:unknown_match",
+    "raw": "{\"dpid\": \"0x1\", \"match\": {\"ipv6_dst\": \"::1\"}, \"actions\": [], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "unsupported_match"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "unsupported",
+    "id": "rejection:Ryu:unknown_action",
+    "raw": "{\"dpid\": \"0x1\", \"match\": {}, \"actions\": [{\"type\": \"GROUP\", \"group_id\": 1}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "unsupported_action_or_instruction"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "unsupported",
+    "id": "rejection:Ryu:nested_semantics",
+    "raw": "{\"dpid\": \"0x1\", \"match\": {}, \"actions\": [{\"type\": \"OUTPUT\", \"port\": \"1\", \"unknown\": 1}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "nested_semantics"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "unsupported",
+    "id": "rejection:Ryu:behavior_flag",
+    "raw": "{\"dpid\": \"0x1\", \"match\": {}, \"actions\": [], \"table_id\": \"0xfe\", \"priority\": \"0xffff\", \"flags\": 1}",
+    "tags": [
+      "behavior_flag"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "unsupported",
+    "id": "rejection:Ryu:mask",
+    "raw": "{\"dpid\": \"0x1\", \"match\": {\"ipv4_dst\": \"10.0.0.1/255.255.255.0\"}, \"actions\": [], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "mask"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "unsupported",
+    "id": "rejection:Ryu:queue_only",
+    "raw": "{\"dpid\": \"0x1\", \"match\": {}, \"actions\": [{\"type\": \"SET_QUEUE\", \"queue_id\": \"1\"}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "action_program"
+    ]
+  },
+  {
+    "controller": "Ryu",
+    "expected_status": "unsupported",
+    "id": "rejection:Ryu:output_before_queue",
+    "raw": "{\"dpid\": \"0x1\", \"match\": {}, \"actions\": [{\"type\": \"OUTPUT\", \"port\": \"1\"}, {\"type\": \"SET_QUEUE\", \"queue_id\": \"1\"}], \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "action_order"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "malformed",
+    "id": "rejection:ONOS:syntax",
+    "raw": "{broken",
+    "tags": [
+      "syntax"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "malformed",
+    "id": "rejection:ONOS:duplicate_key",
+    "raw": "{\"actions\": [], \"actions\": []}",
+    "tags": [
+      "duplicate_key"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "malformed",
+    "id": "rejection:ONOS:container",
+    "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": []}, \"treatment\": {}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "incomplete_container"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "malformed",
+    "id": "rejection:ONOS:multiple_entries",
+    "raw": "{\"flows\": [{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": []}, \"treatment\": {\"instructions\": []}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}, {\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": []}, \"treatment\": {\"instructions\": []}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}]}",
+    "tags": [
+      "multiple_entry_wrapper"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:ONOS:table_bound",
+    "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": []}, \"treatment\": {\"instructions\": []}, \"tableId\": 255, \"priority\": \"0xffff\"}",
+    "tags": [
+      "invalid_bounds"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:ONOS:priority_bound",
+    "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": []}, \"treatment\": {\"instructions\": []}, \"tableId\": \"0xfe\", \"priority\": 65536}",
+    "tags": [
+      "invalid_bounds"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:ONOS:transport_bound",
+    "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"TCP_DST\", \"tcpPort\": \"65536\"}]}, \"treatment\": {\"instructions\": []}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "invalid_bounds"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:ONOS:prerequisite",
+    "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"TCP_DST\", \"tcpPort\": \"80\"}, {\"type\": \"IP_PROTO\", \"protocol\": \"17\"}]}, \"treatment\": {\"instructions\": []}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "contradictory_prerequisites"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "unsupported",
+    "id": "rejection:ONOS:unknown_top",
+    "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": []}, \"treatment\": {\"instructions\": []}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\", \"experimenter\": {\"hidden\": 1}}",
+    "tags": [
+      "unknown_field"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "unsupported",
+    "id": "rejection:ONOS:unknown_match",
+    "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"IPV6_DST\", \"ip\": \"::1/128\"}]}, \"treatment\": {\"instructions\": []}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "unsupported_match"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "unsupported",
+    "id": "rejection:ONOS:unknown_action",
+    "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": []}, \"treatment\": {\"instructions\": [{\"type\": \"GROUP\", \"groupId\": 1}]}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "unsupported_action_or_instruction"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "unsupported",
+    "id": "rejection:ONOS:nested_semantics",
+    "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": []}, \"treatment\": {\"instructions\": [{\"type\": \"OUTPUT\", \"port\": \"1\", \"unknown\": 1}]}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "nested_semantics"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "unsupported",
+    "id": "rejection:ONOS:behavior_flag",
+    "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": []}, \"treatment\": {\"instructions\": []}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\", \"isPermanent\": false}",
+    "tags": [
+      "behavior_flag"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "unsupported",
+    "id": "rejection:ONOS:mask",
+    "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": [{\"type\": \"IPV4_DST\", \"ip\": \"10.0.0.1/255.255.255.0\"}]}, \"treatment\": {\"instructions\": []}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "mask"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "unsupported",
+    "id": "rejection:ONOS:queue_only",
+    "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": []}, \"treatment\": {\"instructions\": [{\"type\": \"QUEUE\", \"queueId\": \"1\"}]}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "action_program"
+    ]
+  },
+  {
+    "controller": "ONOS",
+    "expected_status": "unsupported",
+    "id": "rejection:ONOS:output_before_queue",
+    "raw": "{\"deviceId\": \"of:0000000000000001\", \"selector\": {\"criteria\": []}, \"treatment\": {\"instructions\": [{\"type\": \"OUTPUT\", \"port\": \"1\"}, {\"type\": \"QUEUE\", \"queueId\": \"1\"}]}, \"tableId\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "action_order"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "malformed",
+    "id": "rejection:ODL:syntax",
+    "raw": "{broken",
+    "tags": [
+      "syntax"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "malformed",
+    "id": "rejection:ODL:duplicate_key",
+    "raw": "{\"actions\": [], \"actions\": []}",
+    "tags": [
+      "duplicate_key"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "malformed",
+    "id": "rejection:ODL:container",
+    "raw": "{\"match\": {}, \"instructions\": {}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "incomplete_container"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "malformed",
+    "id": "rejection:ODL:multiple_entries",
+    "raw": "{\"flow-node-inventory:flow\": [{\"match\": {}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}, {\"match\": {}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}]}",
+    "tags": [
+      "multiple_entry_wrapper"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:ODL:table_bound",
+    "raw": "{\"match\": {}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}, \"table_id\": 255, \"priority\": \"0xffff\"}",
+    "tags": [
+      "invalid_bounds"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:ODL:priority_bound",
+    "raw": "{\"match\": {}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}, \"table_id\": \"0xfe\", \"priority\": 65536}",
+    "tags": [
+      "invalid_bounds"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:ODL:transport_bound",
+    "raw": "{\"match\": {\"tcp-destination-port\": \"65536\"}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "invalid_bounds"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:ODL:prerequisite",
+    "raw": "{\"match\": {\"tcp-destination-port\": \"80\", \"ip-match\": {\"ip-protocol\": \"17\"}}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "contradictory_prerequisites"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "unsupported",
+    "id": "rejection:ODL:unknown_top",
+    "raw": "{\"match\": {}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\", \"experimenter\": {\"hidden\": 1}}",
+    "tags": [
+      "unknown_field"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "unsupported",
+    "id": "rejection:ODL:unknown_match",
+    "raw": "{\"match\": {\"ipv6-destination\": \"::1/128\"}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "unsupported_match"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "unsupported",
+    "id": "rejection:ODL:unknown_action",
+    "raw": "{\"match\": {}, \"instructions\": {\"instruction\": [{\"order\": 0, \"goto-table\": {\"table_id\": 1}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "unsupported_action_or_instruction"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "unsupported",
+    "id": "rejection:ODL:nested_semantics",
+    "raw": "{\"match\": {}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": [{\"order\": 0, \"output-action\": {\"output-node-connector\": \"1\", \"unknown\": 1}}]}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "nested_semantics"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "unsupported",
+    "id": "rejection:ODL:behavior_flag",
+    "raw": "{\"match\": {}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\", \"hard-timeout\": 1}",
+    "tags": [
+      "behavior_flag"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "unsupported",
+    "id": "rejection:ODL:mask",
+    "raw": "{\"match\": {\"ipv4-destination\": \"10.0.0.1/255.255.255.0\"}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": []}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "mask"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "unsupported",
+    "id": "rejection:ODL:queue_only",
+    "raw": "{\"match\": {}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": [{\"order\": 0, \"set-queue-action\": {\"queue-id\": \"1\"}}]}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "action_program"
+    ]
+  },
+  {
+    "controller": "ODL",
+    "expected_status": "unsupported",
+    "id": "rejection:ODL:output_before_queue",
+    "raw": "{\"match\": {}, \"instructions\": {\"instruction\": [{\"order\": 0, \"apply-actions\": {\"action\": [{\"order\": 0, \"output-action\": {\"output-node-connector\": \"1\"}}, {\"order\": 1, \"set-queue-action\": {\"queue-id\": \"1\"}}]}}]}, \"table_id\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "action_order"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "malformed",
+    "id": "rejection:Floodlight:syntax",
+    "raw": "{broken",
+    "tags": [
+      "syntax"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "malformed",
+    "id": "rejection:Floodlight:duplicate_key",
+    "raw": "{\"actions\": [], \"actions\": []}",
+    "tags": [
+      "duplicate_key"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "malformed",
+    "id": "rejection:Floodlight:container",
+    "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"actions\": null, \"table\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "incomplete_container"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "malformed",
+    "id": "rejection:Floodlight:multiple_entries",
+    "raw": "[{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"actions\": \"\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}, {\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"actions\": \"\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}]",
+    "tags": [
+      "multiple_entry_wrapper"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:Floodlight:table_bound",
+    "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"actions\": \"\", \"table\": 255, \"priority\": \"0xffff\"}",
+    "tags": [
+      "invalid_bounds"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:Floodlight:priority_bound",
+    "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"actions\": \"\", \"table\": \"0xfe\", \"priority\": 65536}",
+    "tags": [
+      "invalid_bounds"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:Floodlight:transport_bound",
+    "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"tcp_dst\": \"65536\", \"actions\": \"\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "invalid_bounds"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "invalid_semantics",
+    "id": "rejection:Floodlight:prerequisite",
+    "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"tcp_dst\": \"80\", \"ip_proto\": \"17\", \"actions\": \"\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "contradictory_prerequisites"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "unsupported",
+    "id": "rejection:Floodlight:unknown_top",
+    "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"actions\": \"\", \"table\": \"0xfe\", \"priority\": \"0xffff\", \"experimenter\": {\"hidden\": 1}}",
+    "tags": [
+      "unknown_field"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "unsupported",
+    "id": "rejection:Floodlight:unknown_match",
+    "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"actions\": \"\", \"table\": \"0xfe\", \"priority\": \"0xffff\", \"ipv6_dst\": \"::1\"}",
+    "tags": [
+      "unsupported_match"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "unsupported",
+    "id": "rejection:Floodlight:unknown_action",
+    "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"actions\": \"group=1\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "unsupported_action_or_instruction"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "unsupported",
+    "id": "rejection:Floodlight:nested_semantics",
+    "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"actions\": \"set_field=abc\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "nested_semantics"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "unsupported",
+    "id": "rejection:Floodlight:behavior_flag",
+    "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"actions\": \"\", \"table\": \"0xfe\", \"priority\": \"0xffff\", \"active\": false}",
+    "tags": [
+      "behavior_flag"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "unsupported",
+    "id": "rejection:Floodlight:mask",
+    "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"ipv4_dst\": \"10.0.0.1/255.255.255.0\", \"actions\": \"\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "mask"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "unsupported",
+    "id": "rejection:Floodlight:queue_only",
+    "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"actions\": \"set_queue=1\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "action_program"
+    ]
+  },
+  {
+    "controller": "Floodlight",
+    "expected_status": "unsupported",
+    "id": "rejection:Floodlight:output_before_queue",
+    "raw": "{\"switch\": \"00:00:00:00:00:00:00:01\", \"name\": \"g2_fixture\", \"actions\": \"output=1,set_queue=1\", \"table\": \"0xfe\", \"priority\": \"0xffff\"}",
+    "tags": [
+      "action_order"
+    ]
+  }
+]

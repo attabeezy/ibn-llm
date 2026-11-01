@@ -17,9 +17,9 @@ import math
 import time
 from typing import Literal
 
-from conflict.detector import CONFLICT_TYPES, detect_conflict
+from conflict.detector import CONFLICT_TYPES, analyze_pair
 from conflict.parse_rule import UnparseableRuleError, parse_rule
-from dataset import CONTROLLERS, load_flow_conflict
+from dataset import CONTROLLERS, load_flow_conflict, flow_conflict_context
 
 
 def wilson_score_interval(successes: int, total: int, confidence: float = 0.95) -> tuple[float, float]:
@@ -42,6 +42,10 @@ def evaluate(
     llm_fallback: bool = False,
 ) -> dict:
     df = load_flow_conflict(controller)
+    if llm_fallback:
+        raise ValueError("LLM fallback is excluded from the offline analysis profile")
+    if mode != "raw":
+        print("Historical exploratory sensitivity mode; not research-v1 audit evidence.")
     if limit:
         df = df.head(limit)
 
@@ -83,8 +87,9 @@ def evaluate(
                 continue
 
         try:
-            r1, used_fallback1 = parse_rule(row["rule1"], controller=controller, llm_fallback=llm_fallback)
-            r2, used_fallback2 = parse_rule(row["rule2"], controller=controller, llm_fallback=llm_fallback)
+            context = flow_conflict_context(controller, df.attrs["source_sha256"], int(i))
+            r1, used_fallback1 = parse_rule(row["rule1"], controller=controller, llm_fallback=llm_fallback, context=context)
+            r2, used_fallback2 = parse_rule(row["rule2"], controller=controller, llm_fallback=llm_fallback, context=context)
         except UnparseableRuleError as e:
             unparseable += 1
             print(f"[{i + 1:4d}/{len(df)}] UNPARSEABLE | {e}")
@@ -93,7 +98,12 @@ def evaluate(
             llm_fallback_used += 1
 
         t0 = time.perf_counter()
-        pred_conflict, pred_type = detect_conflict(r1, r2)
+        result = analyze_pair(r1, r2)
+        if result.interaction is None:
+            unparseable += 1
+            print(f"[{i + 1:4d}/{len(df)}] {result.outcome.upper()} | {result.reasons}")
+            continue
+        pred_conflict, pred_type = result.interaction, result.legacy_type
         latencies.append(time.perf_counter() - t0)
 
         if mode == "adjudicated":
@@ -164,6 +174,8 @@ def evaluate(
         "mode": mode,
         "n": len(df),
         "scored": n_scored,
+        "unparseable_pairs": unparseable,
+        "excluded_ambiguous": excluded_ambiguous,
         "tp": tp,
         "fp": fp,
         "tn": tn,

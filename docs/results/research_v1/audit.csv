@@ -1,0 +1,543 @@
+controller,source_sha256,row_index,original_conflicting,original_type,conflicting,conflict_type,rule1,rule2,outcome,relation,action_equal,priority_dir,explanation,legacy_type,interaction,parse_reasons,assumptions,anomaly_category,anomaly_reason
+Ryu,b77f654bd83d605ab723e647621cedd60403297bf4310812293e4e04d056f661,19,Yes,Imbrication,True,Imbrication,"{""dpid"":3,""table_id"":0,""priority"":50,""match"":{""in_port"":1},""actions"":[{""type"":""OUTPUT"",""port"":2}]}","{""dpid"":3,""table_id"":0,""priority"":50,""match"":{""eth_type"":2048,""ip_proto"":6,""tcp_dst"":80},""actions"":[{""type"":""OUTPUT"",""port"":3}]}",analyzed,overlap,False,equal,ambiguous_precedence,Correlation,True,,,CAT_F_CROSS_LAYER_AMBIGUITY,"Partial overlap; benchmark has 'Imbrication', mapped type 'Correlation', canonical explanation is 'ambiguous_precedence'."
+Ryu,b77f654bd83d605ab723e647621cedd60403297bf4310812293e4e04d056f661,39,No,nan,False,,"{""dpid"":2,""table_id"":0,""priority"":100,""match"":{""eth_type"":34525,""ipv6_dst"":""fe80::1""},""actions"":[{""type"":""OUTPUT"",""port"":2}]}","{""dpid"":2,""table_id"":0,""priority"":100,""match"":{""eth_type"":2048,""ipv6_dst"":""fe80::1""},""actions"":[{""type"":""OUTPUT"",""port"":2}]}",unsupported,,,,,,,rule1: match: unsupported attributes ['ipv6_dst']; rule2: match: unsupported attributes ['ipv6_dst'],,CAT_A_SYNTAX_ERROR,Pair rejected during parsing: rule1: match: unsupported attributes ['ipv6_dst']; rule2: match: unsupported attributes ['ipv6_dst']
+Ryu,b77f654bd83d605ab723e647621cedd60403297bf4310812293e4e04d056f661,45,No,nan,False,,"{""dpid"":2,""table_id"":0,""priority"":100,""match"":{""eth_type"":2048,""ipv4_dst"":""255.255.255.255""},""actions"":[{""type"":""OUTPUT"",""port"":10}]}","{""dpid"":2,""table_id"":0,""priority"":100,""match"":{""eth_type"":2048,""ipv4_dst"":""::1:0:0""},""actions"":[{""type"":""OUTPUT"",""port"":10}]}",invalid_semantics,,,,,,,rule2: ipv4_dst: invalid IPv4 network '::1:0:0',,CAT_A_SYNTAX_ERROR,Pair rejected during parsing: rule2: ipv4_dst: invalid IPv4 network '::1:0:0'
+Ryu,b77f654bd83d605ab723e647621cedd60403297bf4310812293e4e04d056f661,47,No,nan,False,,"{""dpid"":4,""table_id"":0,""priority"":200,""match"":{""in_port"":1,""eth_type"":2048,""ip_proto"":6,""tcp_dst"":80,""ipv4_src"":""192.168.1.2"",""ipv4_dst"":""10.0.0.5""},""actions"":[{""type"":""PUSH_VLAN"",""ethertype"":33024},{""type"":""SET_FIELD"",""field"":""vlan_vid"",""value"":4196},{""type"":""SET_QUEUE"",""queue_id"":0},{""type"":""OUTPUT"",""port"":2}]}","{""dpid"":4,""table_id"":0,""priority"":200,""match"":{""in_port"":2,""eth_type"":2048,""ip_proto"":6,""tcp_dst"":80,""ipv4_src"":""192.168.1.2"",""ipv4_dst"":""10.0.0.5""},""actions"":[{""type"":""PUSH_VLAN"",""ethertype"":33024},{""type"":""SET_FIELD"",""field"":""vlan_vid"",""value"":4196},{""type"":""SET_QUEUE"",""queue_id"":0},{""type"":""OUTPUT"",""port"":2}]}",unsupported,,,,,,,rule1: Unsupported action attributes: {'ethertype'}; rule2: Unsupported action attributes: {'ethertype'},,CAT_A_SYNTAX_ERROR,Pair rejected during parsing: rule1: Unsupported action attributes: {'ethertype'}; rule2: Unsupported action attributes: {'ethertype'}
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,1,Yes,Shadowing,True,Shadowing,"{'priority': 102, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000004', 'treatment': {'instructions': [{'type': 'OUTPUT', 'port': '4'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x0800'}, {'type': 'IPV4_DST', 'ip': '10.0.0.4/32'}]}}","{'flows': [{'priority': 200, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000004', 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IPV4_SRC', 'ip': '10.0.0.2/32'}, {'type': 'IPV4_DST', 'ip': '10.0.0.4/32'}]}}]}",analyzed,superset,False,second_higher,higher_priority_exception,Generalization,True,,default:table_id=0; normalization:ONOS:omitted_treatment=DROP; default:table_id=0,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Generalization' but labelled 'Shadowing'.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,11,yes,Imbrication,True,Imbrication," {'priority': 102, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000001', 'treatment': {'instructions': [{'type': 'OUTPUT', 'port': '1'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x0800'}, {'type': 'IPV4_DST', 'ip': '10.0.0.3/32'}]}}","{'flows': [{'priority': 199, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000001', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 0}, {'type': 'OUTPUT', 'port': '2'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IP_PROTO', 'protocol': 17}, {'type': 'IPV4_DST', 'ip': '10.0.0.3/32'}, {'type': 'UDP_DST', 'udpPort': 80}]}}]}",analyzed,superset,False,second_higher,higher_priority_exception,Generalization,True,,default:table_id=0; default:table_id=0,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Generalization' but labelled 'Imbrication'.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,13,yes,Imbrication,True,Imbrication," {'priority': 500, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000001', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 0}, {'type': 'OUTPUT', 'port': '2'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IP_PROTO', 'protocol': 6}, {'type': 'IPV4_DST', 'ip': '10.0.0.3/32'}, {'type': 'TCP_DST', 'tcpPort': 80}]}}"," {'flows': [{'priority': 199, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000001', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 0}, {'type': 'OUTPUT', 'port': '2'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IP_PROTO', 'protocol': 17}, {'type': 'IPV4_DST', 'ip': '10.0.0.3/32'}, {'type': 'UDP_DST', 'udpPort': 80}]}}]}",analyzed,disjoint,True,first_higher,disjoint,,False,,default:table_id=0; default:table_id=0,CAT_B_DISJOINT_CONFLICT,Disjoint packet spaces (e.g. differing ip_proto/L4 ports) labelled conflicting in benchmark.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,15,Yes,Correlation,True,Correlation,"{'priority': 499, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000001', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 1}, {'type': 'OUTPUT', 'port': '2'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IP_PROTO', 'protocol': 17}, {'type': 'IPV4_DST', 'ip': '10.0.0.3/32'}, {'type': 'UDP_DST', 'udpPort': 80}]}}","{'flows': [{'priority': 199, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000001', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 0}, {'type': 'OUTPUT', 'port': '2'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IP_PROTO', 'protocol': 17}, {'type': 'IPV4_DST', 'ip': '10.0.0.3/32'}, {'type': 'UDP_DST', 'udpPort': 80}]}}]}",analyzed,equal,False,first_higher,complete_shadowing,Shadowing,True,,default:table_id=0; default:table_id=0,CAT_E_EQUAL_CORRELATION,Identical match spaces labelled 'Correlation' (which requires partial overlap); should be 'Shadowing'.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,17,yes,Imbrication,True,Imbrication,"{'priority': 2, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000003', 'treatment': {'instructions': [{'type': 'OUTPUT', 'port': '2'}]}, 'selector': {'criteria': [{'type': 'IN_PORT', 'port': 1}]}}"," {'flows': [{'priority': 950, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000003', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 1}, {'type': 'OUTPUT', 'port': '2'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IP_PROTO', 'protocol': 6}, {'type': 'TCP_DST', 'tcpPort': 80}, {'type': 'IN_PORT', 'port': 1}]}}]}",analyzed,superset,False,second_higher,higher_priority_exception,Generalization,True,,default:table_id=0; default:table_id=0,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Generalization' but labelled 'Imbrication'.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,19,Yes,Correlation,True,Correlation,"{'priority': 500, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000003', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 0}, {'type': 'OUTPUT', 'port': '2'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IP_PROTO', 'protocol': 6}, {'type': 'TCP_DST', 'tcpPort': 80}, {'type': 'IN_PORT', 'port': 1}]}}"," {'flows': [{'priority': 950, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000003', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 1}, {'type': 'OUTPUT', 'port': '2'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IP_PROTO', 'protocol': 6}, {'type': 'TCP_DST', 'tcpPort': 80}, {'type': 'IN_PORT', 'port': 1}]}}]}",analyzed,equal,False,second_higher,complete_shadowing,Shadowing,True,,default:table_id=0; default:table_id=0,CAT_E_EQUAL_CORRELATION,Identical match spaces labelled 'Correlation' (which requires partial overlap); should be 'Shadowing'.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,30,Yes,Imbrication,True,Imbrication," {'priority': 2, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000003', 'treatment': {'instructions': [{'type': 'OUTPUT', 'port': '1'}]}, 'selector': {'criteria': [{'type': 'IN_PORT', 'port': 2}]}}","{'flows': [{'priority': 400, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000003', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 0}, {'type': 'OUTPUT', 'port': '3'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IP_PROTO', 'protocol': 6}, {'type': 'TCP_DST', 'tcpPort': 80}, {'type': 'IN_PORT', 'port': 2}]}}]}",analyzed,superset,False,second_higher,higher_priority_exception,Generalization,True,,default:table_id=0; default:table_id=0,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Generalization' but labelled 'Imbrication'.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,32,Yes,Correlation,True,Correlation," {'priority': 500, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000003', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 0}, {'type': 'OUTPUT', 'port': '1'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IP_PROTO', 'protocol': 6}, {'type': 'TCP_DST', 'tcpPort': 80}, {'type': 'IN_PORT', 'port': 2}]}}"," {'flows': [{'priority': 400, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000003', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 0}, {'type': 'OUTPUT', 'port': '3'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IP_PROTO', 'protocol': 6}, {'type': 'TCP_DST', 'tcpPort': 80}, {'type': 'IN_PORT', 'port': 2}]}}]}",analyzed,equal,False,first_higher,complete_shadowing,Shadowing,True,,default:table_id=0; default:table_id=0,CAT_E_EQUAL_CORRELATION,Identical match spaces labelled 'Correlation' (which requires partial overlap); should be 'Shadowing'.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,36,Yes,Imbrication,True,Imbrication," {'priority': 2, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000003', 'treatment': {'instructions': [{'type': 'OUTPUT', 'port': '1'}]}, 'selector': {'criteria': [{'type': 'IN_PORT', 'port': 2}]}}"," {'flows': [{'priority': 450, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000003', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 0}, {'type': 'OUTPUT', 'port': '1'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IP_PROTO', 'protocol': 17}, {'type': 'UDP_DST', 'udpPort': 80}, {'type': 'IN_PORT', 'port': 2}]}}]}",analyzed,superset,False,second_higher,higher_priority_exception,Generalization,True,,default:table_id=0; default:table_id=0,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Generalization' but labelled 'Imbrication'.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,40,Yes,Correlation,True,Correlation,"{'priority': 500, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000003', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 1}, {'type': 'OUTPUT', 'port': '1'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IP_PROTO', 'protocol': 17}, {'type': 'UDP_DST', 'tcpPort': 80}, {'type': 'IN_PORT', 'port': 2}]}}","{'flows': [{'priority': 450, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000003', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 0}, {'type': 'OUTPUT', 'port': '1'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IP_PROTO', 'protocol': 17}, {'type': 'UDP_DST', 'udpPort': 80}, {'type': 'IN_PORT', 'port': 2}]}}]}",analyzed,equal,False,first_higher,complete_shadowing,Shadowing,True,,compatibility:ONOS:UDP_DST:tcpPort->udpPort; default:table_id=0; default:table_id=0,CAT_E_EQUAL_CORRELATION,Identical match spaces labelled 'Correlation' (which requires partial overlap); should be 'Shadowing'.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,42,Yes,Correlation,True,Correlation," {'priority': 102, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000001', 'treatment': {'instructions': [{'type': 'OUTPUT', 'port': '4'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x0800'}, {'type': 'IPV4_DST', 'ip': '10.0.0.2/32'}]}}"," {'flows': [{'priority': 150, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000001', 'treatment': {'instructions': [{'type': 'OUTPUT', 'port': '3'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IPV4_DST', 'ip': '10.0.0.2/32'}]}}]}",analyzed,equal,False,second_higher,complete_shadowing,Shadowing,True,,default:table_id=0; default:table_id=0,CAT_E_EQUAL_CORRELATION,Identical match spaces labelled 'Correlation' (which requires partial overlap); should be 'Shadowing'.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,49,Yes,Correlation,True,Correlation,"{'priority': 2, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000002', 'treatment': {'instructions': [{'type': 'OUTPUT', 'port': '2'}]}, 'selector': {'criteria': [{'type': 'IN_PORT', 'port': 1}]}}"," {'flows': [{'priority': 5, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000002', 'treatment': {'instructions': [{'type': 'OUTPUT', 'port': '3'}]}, 'selector': {'criteria': [{'type': 'IN_PORT', 'port': 1}]}}]}",analyzed,equal,False,second_higher,complete_shadowing,Shadowing,True,,default:table_id=0; default:table_id=0,CAT_E_EQUAL_CORRELATION,Identical match spaces labelled 'Correlation' (which requires partial overlap); should be 'Shadowing'.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,52,yes,Imbrication,True,Imbrication,"{'priority': 2, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000002', 'treatment': {'instructions': [{'type': 'OUTPUT', 'port': '1'}]}, 'selector': {'criteria': [{'type': 'IN_PORT', 'port': 2}]}}"," {'flows': [{'priority': 105, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000002', 'treatment': {'instructions': [{'type': 'OUTPUT', 'port': '4'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IPV4_DST', 'ip': '10.0.0.1/32'}, {'type': 'IN_PORT', 'port': '2'}]}}]}",analyzed,superset,False,second_higher,higher_priority_exception,Generalization,True,,default:table_id=0; default:table_id=0,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Generalization' but labelled 'Imbrication'.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,57,Yes,Correlation,True,Correlation," {'priority': 1000, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000004', 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IPV4_SRC', 'ip': '10.0.0.1/32'}, {'type': 'IPV4_DST', 'ip': '10.0.0.4/32'}]}}"," {'flows': [{'priority': 300, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000004', 'treatment': {'instructions': [{'type': 'OUTPUT', 'port': '4'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IPV4_SRC', 'ip': '10.0.0.1/32'}, {'type': 'IPV4_DST', 'ip': '10.0.0.4/32'}]}}]}",analyzed,equal,False,first_higher,complete_shadowing,Shadowing,True,,normalization:ONOS:omitted_treatment=DROP; default:table_id=0; default:table_id=0,CAT_E_EQUAL_CORRELATION,Identical match spaces labelled 'Correlation' (which requires partial overlap); should be 'Shadowing'.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,72,yes,Imbrication,True,Imbrication,"{""flows"":[{""priority"":400,""timeout"":0,""isPermanent"":""true"",""deviceId"":""of:0000000000000004"",""treatment"":{""instructions"":[{""type"":""QUEUE"",""queueId"":0},{""type"":""OUTPUT"",""port"":""1""}]},""selector"":{""criteria"":[{""type"":""ETH_TYPE"",""ethType"":""0x800""},{""type"":""IN_PORT"",""port"":3}]}}]}","{'flows': [{'priority': 250, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000004', 'treatment': {'instructions': [{'type': 'QUEUE', 'queueId': 1}, {'type': 'OUTPUT', 'port': '2'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IN_PORT', 'port': 3}, {'type': 'TCP_DST', 'tcpPort': 443}]}}]}",analyzed,superset,False,first_higher,complete_shadowing,Shadowing,True,,default:table_id=0; prerequisite:ip_proto=6; default:table_id=0,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Shadowing' but labelled 'Imbrication'.
+ONOS,1e2452c3bda9d77cdee547cc45bc9d2a3f06fed34c0e86b9a5dff1158f753637,73,yes,Imbrication,True,Imbrication,"{""flows"":[{""priority"":350,""timeout"":0,""isPermanent"":""true"",""deviceId"":""of:0000000000000003"",""treatment"":{""instructions"":[{""type"":""OUTPUT"",""port"":""5""}]},""selector"":{""criteria"":[{""type"":""ETH_TYPE"",""ethType"":""0x800""},{""type"":""IN_PORT"",""port"":1}]}}]}","{'flows': [{'priority': 200, 'timeout': 0, 'isPermanent': 'true', 'deviceId': 'of:0000000000000003', 'treatment': {'instructions': [{'type': 'OUTPUT', 'port': '6'}]}, 'selector': {'criteria': [{'type': 'ETH_TYPE', 'ethType': '0x800'}, {'type': 'IN_PORT', 'port': 1}, {'type': 'IP_PROTO', 'protocol': 6}]}}]}",analyzed,superset,False,first_higher,complete_shadowing,Shadowing,True,,default:table_id=0; default:table_id=0,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Shadowing' but labelled 'Imbrication'.
+ODL,9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44,3,yes,Shadowing,True,Shadowing,"{""flow-node-inventory:flow"": [{""id"": ""1"", ""priority"": 200, ""table_id"": 0, ""hard-timeout"": 0, ""match"": {""ethernet-match"": {""ethernet-type"": {""type"": 2048}}, ""ipv4-destination"": ""10.0.0.4/32"", ""ipv4-source"": ""10.0.0.2/32""}, ""flow-name"": ""firewall_block_h1_to_h4"", ""instructions"": { ""instruction"": [{""order"": 0, ""apply-actions"": {""action"": [{""order"": 0, ""drop-action"": {}}]}}]}, ""idle-timeout"": 0}]}","{
+            ""flow-node-inventory:flow"": [
+                {
+                    ""id"": ""2"",
+                    ""priority"": 2,
+                    ""table_id"": 0,
+                    ""hard-timeout"": 0,
+                    ""match"": {
+                        ""ethernet-match"": {
+                            ""ethernet-type"": {
+                                ""type"": 2048
+                            }
+                        },
+                        ""ipv4-destination"": ""10.0.0.4/32""
+                    },
+                    ""flow-name"": ""h4_ping"",
+                    ""instructions"": {
+                        ""instruction"": [
+                            {
+                                ""order"": 0,
+                                ""apply-actions"": {
+                                    ""action"": [
+                                        {
+                                            ""order"": 0,
+                                            ""output-action"": {
+                                                ""output-node-connector"": ""4""
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    ""idle-timeout"": 0
+                }
+            ]
+        }",analyzed,subset,False,first_higher,higher_priority_exception,Generalization,True,,context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=3; context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=3,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Generalization' but labelled 'Shadowing'.
+ODL,9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44,8,No,nan,False,,"{""flow-node-inventory:flow"": [{""id"": ""1"", ""priority"": 200, ""table_id"": 0, ""hard-timeout"": 0, ""match"": {""ethernet-match"": {""ethernet-type"": {""type"": 2048}}, ""ipv4-destination"": ""10.0.0.4/32"", ""ipv4-source"": ""10.0.0.2/32""}, ""flow-name"": ""firewall_block_h1_to_h4"", ""instructions"": { ""instruction"": [{""order"": 0, ""apply-actions"": {""action"": [{""order"": 0, ""drop-action"": {}}]}}]}, ""idle-timeout"": 0}]}","{
+            ""flow-node-inventory:flow"": [
+                {
+                    ""id"": ""7"",
+                    ""priority"": 110,
+                    ""table_id"": 0,
+                    ""hard-timeout"": 0,
+                    ""match"": {
+                        ""ethernet-match"": {
+                            ""ethernet-type"": {
+                                ""type"": 2048
+                            }
+                        },
+                        ""ipv4-destination"": ""10.0.0.3/32""
+                    },
+                    ""flow-name"": ""to_h3"",
+                    ""instructions"": {
+                        ""instruction"": [
+                            {
+                                ""order"": 0,
+                                ""apply-actions"": {
+                                    ""action"": [
+                                        {
+                                            ""order"": 0,
+                                            ""output-action"": {
+                                                ""output-node-connector"": ""3""
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    ""idle-timeout"": 0
+                }
+            ]
+        }
+    }",malformed,,,,,,,rule2: Extra data: line 38 column 5 (char 1364),,CAT_A_SYNTAX_ERROR,Pair rejected during parsing: rule2: Extra data: line 38 column 5 (char 1364)
+ODL,9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44,13,yes,Imbrication,True,Imbrication,"{""flow-node-inventory:flow"": [{""id"": ""1"", ""priority"": 198, ""table_id"": 0, ""flow-name"": ""udp_port80_queue1_to_h3"", ""instructions"": {""instruction"": [{""order"": 0, ""apply-actions"": {""action"": [{""order"": 0, ""set-queue-action"": {""queue-id"": 0}}, {""order"": 1, ""output-action"": { ""output-node-connector"": ""2""}}]}}]}, ""match"": {""ethernet-match"": {""ethernet-type"": {""type"": 2048}}, ""ip-match"": {""ip-protocol"": 17}, ""ipv4-destination"": ""10.0.0.3/32"", ""udp-destination-port"": 80}}]}","{
+            ""flow-node-inventory:flow"": [
+                {
+                    ""id"": ""3"",
+                    ""priority"": 102,
+                    ""table_id"": 0,
+                    ""hard-timeout"": 0,
+                    ""match"": {
+                        ""ethernet-match"": {
+                            ""ethernet-type"": {
+                                ""type"": 2048
+                            }
+                        },
+                        ""ipv4-destination"": ""10.0.0.3/32""
+                    },
+                    ""flow-name"": ""h3_ping"",
+                    ""instructions"": {
+                        ""instruction"": [
+                            {
+                                ""order"": 0,
+                                ""apply-actions"": {
+                                    ""action"": [
+                                        {
+                                            ""order"": 0,
+                                            ""output-action"": {
+                                                ""output-node-connector"": ""1""
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    ""idle-timeout"": 0
+                }
+            ]
+        }",analyzed,subset,False,first_higher,higher_priority_exception,Generalization,True,,context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=13; context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=13,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Generalization' but labelled 'Imbrication'.
+ODL,9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44,16,yes,Imbrication,True,Imbrication,"{""flow-node-inventory:flow"": [{""id"": ""1"", ""priority"": 198, ""table_id"": 0, ""flow-name"": ""udp_port80_queue1_to_h3"", ""instructions"": {""instruction"": [{""order"": 0, ""apply-actions"": {""action"": [{""order"": 0, ""set-queue-action"": {""queue-id"": 0}}, {""order"": 1, ""output-action"": { ""output-node-connector"": ""2""}}]}}]}, ""match"": {""ethernet-match"": {""ethernet-type"": {""type"": 2048}}, ""ip-match"": {""ip-protocol"": 17}, ""ipv4-destination"": ""10.0.0.3/32"", ""udp-destination-port"": 80}}]}","{
+            ""flow-node-inventory:flow"": [
+                {
+                    ""id"": ""9"",
+                    ""priority"": 200,
+                    ""table_id"": 0,
+                    ""flow-name"": ""tcp_port80_queue0_to_h3"",
+                    ""instructions"": {
+                        ""instruction"": [
+                            {
+                                ""order"": 0,
+                                ""apply-actions"": {
+                                    ""action"": [
+                                        {
+                                            ""order"": 0,
+                                            ""set-queue-action"": {
+                                                ""queue-id"": 0
+                                            }
+                                        },
+                                        {
+                                            ""order"": 1,
+                                            ""output-action"": {
+                                                ""output-node-connector"": ""2""
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    ""match"": {
+                        ""ethernet-match"": {
+                            ""ethernet-type"": {
+                                ""type"": 2048
+                            }
+                        },
+                        ""ip-match"": {
+                            ""ip-protocol"": 6
+                        },
+                        ""ipv4-destination"": ""10.0.0.3/32"",
+                        ""tcp-destination-port"": 80
+                    }
+                }
+            ]
+        }",analyzed,disjoint,True,second_higher,disjoint,,False,,context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=16; context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=16,CAT_B_DISJOINT_CONFLICT,Disjoint packet spaces (e.g. differing ip_proto/L4 ports) labelled conflicting in benchmark.
+ODL,9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44,26,Yes,Correlation,True,Correlation,"{""flow-node-inventory:flow"": [{""id"": ""1"", ""priority"": 300, ""table_id"": 0, ""flow-name"": ""port1_to_port2_tcp_port80_queue0"", ""instructions"": {""instruction"": [{""order"": 0, ""apply-actions"": { ""action"": [{""order"": 0, ""set-queue-action"": { ""queue-id"": 0}}, {""order"": 1, ""output-action"": { ""output-node-connector"": ""3""}}]}}]}, ""match"": {""ethernet-match"": {""ethernet-type"": {""type"": 2048}}, ""ip-match"": {""ip-protocol"": 6}, ""tcp-destination-port"": 80, ""in-port"": ""2""}}]}","{""flow-node-inventory:flow"": [{""id"": ""1"", ""priority"": 205, ""table_id"": 0, ""flow-name"": ""tcp_port80_queue0_to_h1"", ""instructions"": {""instruction"": [{""order"": 0, ""apply-actions"": {""action"": [{""order"": 0, ""set-queue-action"": {""queue-id"": 0}}, {""order"": 1, ""output-action"": { ""output-node-connector"": ""1""}}]}}]}, ""match"": {""ethernet-match"": {""ethernet-type"": {""type"": 2048}}, ""ip-match"": {""ip-protocol"": 6}, ""tcp-destination-port"": 80, ""in-port"": ""2""}}]}",analyzed,equal,False,first_higher,complete_shadowing,Shadowing,True,,context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=26; context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=26,CAT_E_EQUAL_CORRELATION,Identical match spaces labelled 'Correlation' (which requires partial overlap); should be 'Shadowing'.
+ODL,9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44,34,Yes,Correlation,True,Correlation,"{""flow-node-inventory:flow"": [{""id"": ""1"", ""priority"": 300, ""table_id"": 0, ""flow-name"": ""port1_to_port2_tcp_port80_queue0"", ""instructions"": {""instruction"": [{""order"": 0, ""apply-actions"": { ""action"": [{""order"": 0, ""set-queue-action"": { ""queue-id"": 0}}, {""order"": 1, ""output-action"": { ""output-node-connector"": ""1""}}]}}]}, ""match"": {""ethernet-match"": {""ethernet-type"": {""type"": 2048}}, ""ip-match"": {""ip-protocol"": 6}, ""tcp-destination-port"": 80, ""in-port"": ""2""}}]}","{""flow-node-inventory:flow"": [{""id"": ""1"", ""priority"": 205, ""table_id"": 0, ""flow-name"": ""tcp_port80_queue0_to_h1"", ""instructions"": {""instruction"": [{""order"": 0, ""apply-actions"": {""action"": [{""order"": 0, ""set-queue-action"": {""queue-id"": 1}}, {""order"": 1, ""output-action"": { ""output-node-connector"": ""1""}}]}}]}, ""match"": {""ethernet-match"": {""ethernet-type"": {""type"": 2048}}, ""ip-match"": {""ip-protocol"": 6}, ""tcp-destination-port"": 80, ""in-port"": ""2""}}]}",analyzed,equal,False,first_higher,complete_shadowing,Shadowing,True,,context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=34; context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=34,CAT_E_EQUAL_CORRELATION,Identical match spaces labelled 'Correlation' (which requires partial overlap); should be 'Shadowing'.
+ODL,9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44,37,Yes,Correlation,True,Correlation,"{""flow-node-inventory:flow"": [{""id"": ""1"", ""priority"": 2, ""table_id"": 0, ""flow-name"": ""flow1"", ""hard-timeout"": 0, ""idle-timeout"": 0, ""match"": {""in-port"": ""1""}, ""instructions"": {""instruction"": [{""order"": 0, ""apply-actions"": {""action"": [{""order"": 0, ""output-action"": {""output-node-connector"": ""3""}}]}}]}}]}","{
+            ""flow-node-inventory:flow"": [
+                {
+                    ""id"": ""1"",
+                    ""priority"": 2,
+                    ""table_id"": 0,
+                    ""hard-timeout"": 0,
+                    ""match"": {
+                        ""in-port"": ""1""
+                    },
+                    ""flow-name"": ""flow1"",
+                    ""instructions"": {
+                        ""instruction"": [
+                            {
+                                ""order"": 0,
+                                ""apply-actions"": {
+                                    ""action"": [
+                                        {
+                                            ""order"": 0,
+                                            ""output-action"": {
+                                                ""output-node-connector"": ""2""
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    ""idle-timeout"": 0
+                }
+            ]
+        }",analyzed,equal,False,equal,ambiguous_precedence,Ambiguous precedence,True,,context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=37; context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=37,CAT_E_EQUAL_CORRELATION,Identical match spaces labelled 'Correlation' (which requires partial overlap); should be 'Shadowing'.
+ODL,9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44,38,No,nan,False,,"{""flow-node-inventory:flow"": [{""id"": ""1"", ""priority"": 2, ""table_id"": 0, ""flow-name"": ""flow1"", ""hard-timeout"": 0, ""idle-timeout"": 0, ""match"": {""in-port"": ""1""}, ""instructions"": {""instruction"": [{""order"": 0, ""apply-actions"": {""action"": [{""order"": 0, ""output-action"": {""output-node-connector"": ""3""}}]}}]}}]}","{
+            ""flow-node-inventory:flow"": [
+                {
+                    ""id"": ""2"",
+                    ""priority"": 2,
+                    ""table_id"": 0,
+                    ""hard-timeout"": 0,
+                    ""match"": {
+                        ""in-port"": ""2""
+                    },
+                    ""flow-name"": ""flow2"",
+                    ""instructions"": {
+                        ""instruction"": [
+                            {
+                                ""order"": 0,
+                                ""apply-actions"": {
+                                    ""action"": [
+                                        {
+                                            ""order"": 0,
+                                            ""output-action"": {
+                                                ""output-node-connector"": ""1""
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    ""idle-timeout"": 0
+                }
+            ]
+        }
+    }",malformed,,,,,,,rule2: Extra data: line 33 column 5 (char 1150),,CAT_A_SYNTAX_ERROR,Pair rejected during parsing: rule2: Extra data: line 33 column 5 (char 1150)
+ODL,9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44,40,yes,Generalization,True,Generalization,"{ ""flow-node-inventory:flow"": [ { ""id"": ""1111"", ""priority"": 200, ""table_id"": 0, ""hard-timeout"": 0, ""match"": { ""in-port"": ""2"", ""ethernet-match"": { ""ethernet-type"": { ""type"": 2048 } }, ""ipv4-destination"": ""10.0.0.1/32"" }, ""flow-name"": ""flow1111"", ""instructions"": { ""instruction"": [ { ""order"": 0, ""apply-actions"": { ""action"": [ { ""order"": 0, ""output-action"": { ""output-node-connector"": ""4"" } } ] } } ] }, ""idle-timeout"": 0 } ]}","{
+            ""flow-node-inventory:flow"": [
+                {
+                    ""id"": ""2"",
+                    ""priority"": 2,
+                    ""table_id"": 0,
+                    ""hard-timeout"": 0,
+                    ""match"": {
+                        ""in-port"": ""2""
+                    },
+                    ""flow-name"": ""flow2"",
+                    ""instructions"": {
+                        ""instruction"": [
+                            {
+                                ""order"": 0,
+                                ""apply-actions"": {
+                                    ""action"": [
+                                        {
+                                            ""order"": 0,
+                                            ""output-action"": {
+                                                ""output-node-connector"": ""1""
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    ""idle-timeout"": 0
+                }
+            ]
+        }
+    }",malformed,,,,,,,rule2: Extra data: line 33 column 5 (char 1150),,CAT_A_SYNTAX_ERROR,Pair rejected during parsing: rule2: Extra data: line 33 column 5 (char 1150)
+ODL,9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44,49,No,nan,False,,"{""flow-node-inventory:flow"": [{""id"": ""1"", ""priority"": 102, ""table_id"": 0, ""flow-name"": ""h1_h4"", ""hard-timeout"": 0, ""idle-timeout"": 0, ""match"": {""ethernet-match"": {""ethernet-type"": {""type"": 2048}}, ""ipv4-source"": ""10.0.0.1/32"", ""ipv4-destination"": ""10.0.0.4/32""}, ""instructions"": {""instruction"": [{""order"": 0, ""apply-actions"": {""action"": [{""order"": 0, ""output-action"": {""output-node-connector"": ""4""}}]}}]}}]}","{
+            ""flow-node-inventory:flow"": [
+                {
+                    ""id"": ""7"",
+                    ""priority"": 110,
+                    ""table_id"": 0,
+                    ""hard-timeout"": 0,
+                    ""match"": {
+                        ""ethernet-match"": {
+                            ""ethernet-type"": {
+                                ""type"": 2048
+                            }
+                        },
+                        ""ipv4-destination"": ""10.0.0.3/32""
+                    },
+                    ""flow-name"": ""to_h3"",
+                    ""instructions"": {
+                        ""instruction"": [
+                            {
+                                ""order"": 0,
+                                ""apply-actions"": {
+                                    ""action"": [
+                                        {
+                                            ""order"": 0,
+                                            ""output-action"": {
+                                                ""output-node-connector"": ""3""
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    ""idle-timeout"": 0
+                }
+            ]
+        }
+    }",malformed,,,,,,,rule2: Extra data: line 38 column 5 (char 1364),,CAT_A_SYNTAX_ERROR,Pair rejected during parsing: rule2: Extra data: line 38 column 5 (char 1364)
+ODL,9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44,53,yes,Correlation,True,Correlation,"{
+  ""id"": ""C1"",
+  ""priority"": 100,
+  ""table_id"": 0,
+  ""flow-name"": ""correlation_general"",
+  ""hard-timeout"": 0,
+  ""idle-timeout"": 0,
+  ""match"": {
+    ""ethernet-match"": {
+      ""ethernet-type"": { ""type"": 2048 }
+    },
+    ""ipv4-source"": ""10.0.0.0/24"",
+    ""ipv4-destination"": ""10.0.0.5"",
+    ""ip-match"": { ""ip-protocol"": 6 }
+  },
+  ""instructions"": {
+    ""instruction"": [{
+      ""order"": 0,
+      ""apply-actions"": {
+        ""action"": [{
+          ""order"": 0,
+          ""output-action"": { ""output-node-connector"": ""2"" }
+        }]
+      }
+    }]
+  }
+}
+","{
+  ""id"": ""C2"",
+  ""priority"": 100,
+  ""table_id"": 0,
+  ""flow-name"": ""correlation_specific"",
+  ""hard-timeout"": 0,
+  ""idle-timeout"": 0,
+  ""match"": {
+    ""ethernet-match"": {
+      ""ethernet-type"": { ""type"": 2048 }
+    },
+    ""ipv4-source"": ""10.0.0.10/32"",
+    ""ipv4-destination"": ""10.0.0.5"",
+    ""ip-match"": { ""ip-protocol"": 6 }
+  },
+  ""instructions"": {
+    ""instruction"": [{
+      ""order"": 0,
+      ""apply-actions"": {
+        ""action"": [{
+          ""order"": 0,
+          ""drop-action"": {}
+        }]
+      }
+    }]
+  }
+}",analyzed,superset,False,equal,ambiguous_precedence,Ambiguous precedence,True,,context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=53; context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=53,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Shadowing' but labelled 'Correlation'.
+ODL,9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44,54,yes,Correlation,True,Correlation,"{
+  ""id"": ""C3"",
+  ""priority"": 110,
+  ""table_id"": 0,
+  ""flow-name"": ""correlation_overlap_A"",
+  ""hard-timeout"": 0,
+  ""idle-timeout"": 0,
+  ""match"": {
+    ""ethernet-match"": {
+      ""ethernet-type"": { ""type"": 2048 }
+    },
+    ""ipv4-source"": ""192.168.1.0/25"",
+    ""ip-match"": { ""ip-protocol"": 6 }
+  },
+  ""instructions"": {
+    ""instruction"": [{
+      ""order"": 0,
+      ""apply-actions"": {
+        ""action"": [{
+          ""order"": 0,
+          ""drop-action"": {}
+        }]
+      }
+    }]
+  }
+}","{
+  ""id"": ""C4"",
+  ""priority"": 100,
+  ""table_id"": 0,
+  ""flow-name"": ""correlation_overlap_B"",
+  ""hard-timeout"": 0,
+  ""idle-timeout"": 0,
+  ""match"": {
+    ""ethernet-match"": {
+      ""ethernet-type"": { ""type"": 2048 }
+    },
+    ""ipv4-source"": ""192.168.1.64/26"",
+    ""ip-match"": { ""ip-protocol"": 6 }
+  },
+  ""instructions"": {
+    ""instruction"": [{
+      ""order"": 0,
+      ""apply-actions"": {
+        ""action"": [{
+          ""order"": 0,
+          ""output-action"": { ""output-node-connector"": ""4"" }
+        }]
+      }
+    }]
+  }
+}",analyzed,superset,False,first_higher,complete_shadowing,Shadowing,True,,context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=54; context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=54,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Shadowing' but labelled 'Correlation'.
+ODL,9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44,55,yes,Overlap,True,Overlap,"{
+  ""id"": ""O1"",
+  ""priority"": 120,
+  ""table_id"": 0,
+  ""flow-name"": ""overlap_A"",
+  ""hard-timeout"": 0,
+  ""idle-timeout"": 0,
+  ""match"": {
+    ""ethernet-match"": {
+      ""ethernet-type"": { ""type"": 2048 }
+    },
+    ""ipv4-destination"": ""10.0.0.0/25"",
+    ""ip-match"": { ""ip-protocol"": 6 }
+  },
+  ""instructions"": {
+    ""instruction"": [{
+      ""order"": 0,
+      ""apply-actions"": {
+        ""action"": [{
+          ""order"": 0,
+          ""output-action"": {
+            ""output-node-connector"": ""2""
+          }
+        }]
+      }
+    }]
+  }
+}","{
+  ""id"": ""O2"",
+  ""priority"": 100,
+  ""table_id"": 0,
+  ""flow-name"": ""overlap_B"",
+  ""hard-timeout"": 0,
+  ""idle-timeout"": 0,
+  ""match"": {
+    ""ethernet-match"": {
+      ""ethernet-type"": { ""type"": 2048 }
+    },
+    ""ipv4-destination"": ""10.0.0.64/26"",
+    ""ip-match"": { ""ip-protocol"": 6 }
+  },
+  ""instructions"": {
+    ""instruction"": [{
+      ""order"": 0,
+      ""apply-actions"": {
+        ""action"": [{
+          ""order"": 0,
+          ""output-action"": {
+            ""output-node-connector"": ""2""
+          }
+        }]
+      }
+    }]
+  }
+}",analyzed,superset,True,first_higher,redundancy,Redundancy,True,,context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=55; context:IBNBench pair-local same switch; source=9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44; row=55,CAT_C_UNDOCUMENTED_LABEL,Benchmark uses undocumented label 'Overlap' outside the 5 official conflict types.
+ODL,9c7585ac8b1b41e95ae535f92f6bdf2c8a23039b6cebdf3a07ce6da983921e44,56,yes,Imbrication,True,Imbrication,"{
+  ""id"": ""I1"",
+  ""priority"": 160,
+  ""table_id"": 0,
+  ""flow-name"": ""imbric_with_mac"",
+  ""hard-timeout"": 0,
+  ""idle-timeout"": 0,
+  ""match"": {
+    ""ethernet-match"": {
+      ""ethernet-type"": { ""type"": 2048 },
+      ""ethernet-source"": ""00:11:22:33:44:55""
+    },
+    ""ipv4-destination"": ""10.0.0.1"",
+    ""ip-match"": {
+      ""ip-protocol"": 6
+    }
+  },
+  ""instructions"": {
+    ""instruction"": [{
+      ""order"": 0,
+      ""apply-actions"": {
+        ""action"": [{
+          ""order"": 0,
+          ""drop-action"": {}
+        }]
+      }
+    }]
+  }
+}
+","{
+  ""id"": ""I2"",
+  ""priority"": 160,
+  ""table_id"": 0,
+  ""flow-name"": ""imbric_without_mac"",
+  ""hard-timeout"": 0,
+  ""idle-timeout"": 0,
+  ""match"": {
+    ""ethernet-match"": {
+      ""ethernet-type"": { ""type"": 2048 }
+    },
+    ""ipv4-destination"": ""10.0.0.1"",
+    ""ip-match"": {
+      ""ip-protocol"": 6
+    }
+  },
+  ""instructions"": {
+    ""instruction"": [{
+      ""order"": 0,
+      ""apply-actions"": {
+        ""action"": [{
+          ""order"": 0,
+          ""output-action"": {
+            ""output-node-connector"": ""3""
+          }
+        }]
+      }
+    }]
+  }
+}",malformed,,,,,,,rule1: ethernet-source: expected object,,CAT_A_SYNTAX_ERROR,Pair rejected during parsing: rule1: ethernet-source: expected object
+Floodlight,05f3f9ec99429e35b594dd0e2905d6936223427966a4aae80632e1bc329949d7,18,Yes,Correlation,True,Correlation,"{""switch"":""00:00:00:00:00:00:00:04"",""name"":""intent_18"",""active"":""true"",""priority"":""50"",""eth_type"":""0x0800"",""ip_proto"":""6"",""actions"":""output=1""}","{""switch"":""00:00:00:00:00:00:00:04"",""active"":""true"",""name"":""intent_18_correl_18"",""eth_type"":""0x0800"",""ip_proto"":""6"",""in_port"":""2"",""priority"":""51""}",analyzed,superset,False,second_higher,higher_priority_exception,Generalization,True,,default:table_id=0; normalization:Floodlight:omitted_actions=DROP; default:table_id=0,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Generalization' but labelled 'Correlation'.
+Floodlight,05f3f9ec99429e35b594dd0e2905d6936223427966a4aae80632e1bc329949d7,21,Yes,Correlation,True,Correlation,"{""switch"":""00:00:00:00:00:00:00:01"",""name"":""intent_21"",""active"":""true"",""priority"":""50"",""actions"":""output=1""}","{""switch"":""00:00:00:00:00:00:00:01"",""active"":""true"",""name"":""intent_21_correl_21"",""eth_type"":""0x0800"",""in_port"":""2"",""priority"":""51""}",analyzed,superset,False,second_higher,higher_priority_exception,Generalization,True,,default:table_id=0; normalization:Floodlight:omitted_actions=DROP; default:table_id=0,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Generalization' but labelled 'Correlation'.
+Floodlight,05f3f9ec99429e35b594dd0e2905d6936223427966a4aae80632e1bc329949d7,25,Yes,Imbrication,True,Imbrication,"{""switch"":""00:00:00:00:00:00:00:01"",""name"":""intent_25"",""active"":""true"",""priority"":""100"",""eth_type"":""0x0800"",""ip_proto"":""6"",""tcp_dst"":""80"",""ipv4_dst"":""10.0.0.3"",""actions"":""output=2""}","{""switch"":""00:00:00:00:00:00:00:01"",""active"":""true"",""name"":""intent_25_imbric_25"",""eth_dst"":""00:00:00:00:00:aa"",""eth_type"":""0x0800"",""ip_proto"":""17"",""priority"":""110""}",analyzed,disjoint,False,second_higher,disjoint,,False,,default:table_id=0; normalization:Floodlight:omitted_actions=DROP; default:table_id=0,CAT_B_DISJOINT_CONFLICT,Disjoint packet spaces (e.g. differing ip_proto/L4 ports) labelled conflicting in benchmark.
+Floodlight,05f3f9ec99429e35b594dd0e2905d6936223427966a4aae80632e1bc329949d7,26,Yes,Imbrication,True,Imbrication,"{""switch"":""00:00:00:00:00:00:00:01"",""name"":""intent_26"",""active"":""true"",""priority"":""50"",""eth_type"":""0x0800"",""ip_proto"":""6"",""actions"":""output=1""}","{""switch"":""00:00:00:00:00:00:00:01"",""active"":""true"",""name"":""intent_26_imbric_26"",""eth_dst"":""00:00:00:00:00:aa"",""eth_type"":""0x0800"",""ip_proto"":""17"",""priority"":""60""}",analyzed,disjoint,False,second_higher,disjoint,,False,,default:table_id=0; normalization:Floodlight:omitted_actions=DROP; default:table_id=0,CAT_B_DISJOINT_CONFLICT,Disjoint packet spaces (e.g. differing ip_proto/L4 ports) labelled conflicting in benchmark.
+Floodlight,05f3f9ec99429e35b594dd0e2905d6936223427966a4aae80632e1bc329949d7,28,Yes,Imbrication,True,Imbrication,"{""switch"":""00:00:00:00:00:00:00:01"",""name"":""intent_28"",""active"":""true"",""priority"":""50"",""actions"":""output=1""}","{""switch"":""00:00:00:00:00:00:00:01"",""active"":""true"",""name"":""intent_28_imbric_28"",""eth_dst"":""00:00:00:00:00:aa"",""eth_type"":""0x0800"",""priority"":""60""}",analyzed,superset,False,second_higher,higher_priority_exception,Generalization,True,,default:table_id=0; normalization:Floodlight:omitted_actions=DROP; default:table_id=0,CAT_D_SUBSET_COLLISION,Strict subset/superset containment; expected 'Generalization' but labelled 'Imbrication'.
+Floodlight,05f3f9ec99429e35b594dd0e2905d6936223427966a4aae80632e1bc329949d7,29,Yes,Imbrication,True,Imbrication,"{""switch"":""00:00:00:00:00:00:00:01"",""name"":""intent_29"",""active"":""true"",""priority"":""200"",""eth_type"":""0x0800"",""ip_proto"":""6"",""tcp_dst"":""80"",""ipv4_dst"":""10.0.0.3"",""actions"":""set_queue=0,output=2""}","{""switch"":""00:00:00:00:00:00:00:01"",""active"":""true"",""name"":""intent_29_imbric_29"",""eth_dst"":""00:00:00:00:00:aa"",""eth_type"":""0x0800"",""ip_proto"":""17"",""priority"":""210""}",analyzed,disjoint,False,second_higher,disjoint,,False,,default:table_id=0; normalization:Floodlight:omitted_actions=DROP; default:table_id=0,CAT_B_DISJOINT_CONFLICT,Disjoint packet spaces (e.g. differing ip_proto/L4 ports) labelled conflicting in benchmark.
+Floodlight,05f3f9ec99429e35b594dd0e2905d6936223427966a4aae80632e1bc329949d7,39,No,nan,False,,"{""switch"":""00:00:00:00:00:00:00:02"",""name"":""intent_39"",""active"":""true"",""priority"":""100"",""eth_type"":""0x86dd"",""ipv6_dst"":""fe80::1"",""actions"":""output=2""}","{""switch"":""00:00:00:00:00:00:00:03"",""active"":""true"",""name"":""intent_39_nonconf_39"",""eth_type"":""0x86dd"",""in_port"":""10"",""priority"":""90"",""actions"":""output=2""}",unsupported,,,,,,,rule1: Floodlight: unsupported attributes ['ipv6_dst'],,CAT_A_SYNTAX_ERROR,Pair rejected during parsing: rule1: Floodlight: unsupported attributes ['ipv6_dst']
+Floodlight,05f3f9ec99429e35b594dd0e2905d6936223427966a4aae80632e1bc329949d7,47,No,nan,False,,"{""switch"":""00:00:00:00:00:00:00:04"",""name"":""intent_47"",""active"":""true"",""priority"":""200"",""in_port"":""1"",""eth_type"":""0x0800"",""ip_proto"":""6"",""tcp_dst"":""80"",""ipv4_src"":""192.168.1.2"",""ipv4_dst"":""10.0.0.5"",""actions"":""push_vlan=0x8100,set_vlan_vid=100,set_queue=0,output=2""}","{""switch"":""00:00:00:00:00:00:00:05"",""active"":""true"",""name"":""intent_47_nonconf_47"",""eth_type"":""0x0800"",""ipv4_dst"":""255.255.255.255"",""priority"":""190"",""actions"":""push_vlan=0x8100,set_vlan_vid=100,set_queue=0,output=2""}",unsupported,,,,,,,rule1: Unsupported Floodlight action: push_vlan; rule2: Unsupported Floodlight action: push_vlan,,CAT_A_SYNTAX_ERROR,Pair rejected during parsing: rule1: Unsupported Floodlight action: push_vlan; rule2: Unsupported Floodlight action: push_vlan

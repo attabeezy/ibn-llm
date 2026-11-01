@@ -2,7 +2,7 @@
 
 These pin down parser behavior against real edge cases surfaced during full
 IBNBench evaluation runs (see evaluate_conflict.py's "Unparseable pairs"
-counter and project.md's "Known Limitations" / data-quality-quirks notes):
+counter and the historical data-quality registry in docs/dataset_audit.md):
 
 1. Some ODL rows in data/ibnbench/FlowConflict-ODL.csv have malformed/
    truncated JSON with an extra trailing "}" (json.JSONDecodeError:
@@ -179,7 +179,7 @@ class TestCleanHappyPath:
     def test_floodlight_clean_parses(self):
         rule, used_fallback = parse_rule(FLOODLIGHT_CLEAN, controller="Floodlight")
         assert used_fallback is False
-        assert rule.dpid == "00:00:00:00:00:00:00:01"
+        assert rule.dpid == 1
         assert rule.priority == 100
         assert rule.match["eth_type"].value == 0x0800
         assert rule.match["ip_proto"].value == 1
