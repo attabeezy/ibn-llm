@@ -1,0 +1,158 @@
+=== PAGE 1 ===
+#413 (1571348731): LLM-Driven Intent-Based Networking: Translation Accuracy and Formal Conflict Detection Across
+SDN Controllers
+Welcome to CCNC 2027.
+Held in conjunction with the International Consumer Electronics Show (CES), the world's largest tradeshow on
+consumer technology, the IEEE Consumer Communications and Networking Conference (CCNC) is a major annual
+international conference organized with the objective of bringing together researchers, developers, and
+practitioners from academia and industry working in all areas of consumer communications and networking. IEEE
+CCNC 2027 will present the latest developments and technical solutions in the areas of home networking, consumer
+networking, enabling technologies (such as middleware), and novel applications and services. The conference will
+include a peer-reviewed program of technical sessions, workshops, business application panels, tutorials,
+demonstration sessions, and keynotes from leading figures in industry and academia.
+#413 (1571348731): LLM-Driven Intent-Based Networking:
+Translation Accuracy and Formal Conflict Detection Across SDN
+Controllers
+Hide details
+Authors
+Benjamin Ekow Attabra, Nafiu Webabe Mohammed and Isaiah Lawerteh (Kwame Nkrumah University of
+Science and Technology, Ghana); Shaddrack Yaw Nusenu (Koforidua Technical University & University of
+Electronic Science and Technology of China, Ghana); Isaac Kweku Boakye (Kwame Nkrumah University of
+Science and Technology, Ghana & Ghana Civil Aviation Authority, Ghana); Desiree Akewele Ajegewe
+Kampusi, Vera Baiden and Kwotuah Mandela Wepeamo Kelly (Kwame Nkrumah University of Science and
+Technology, Ghana)
+  
+Full paper
+title
+LLM-Driven Intent-Based Networking: Translation Accuracy and Formal Conflict Detection Across SDN
+Controllers Only the chairs can edit
+Conference
+and track
+2027 IEEE 24th Consumer Communications & Networking Conference (CCNC) - T10: AI/ML for
+Communications and Networking
+Abstract
+ Only the chairs can edit Software-Defined Networking (SDN) still requires administrators to hand-write
+low-level,…
+Keywords Large Language Models; Intent-Based Networking; Autonomous Network Management; Trustworthy and
+Explainable AI Only the chairs can edit
+􏌞
+07/10/2026, 20:02 #413 (1571348731): LLM-Driven Intent-Based Networking: Translation Accuracy and Formal Conflict Detection Across SDN Contr…
+https://edas.info/showPaper.php?m=1571348731 1/3
+
+=== PAGE 2 ===
+Reject (50-
+75%)
+1
+Relevant 3
+Minor tweak of
+prior schemes
+1
+Minor flaws but
+conclusions are still
+believable
+2
+The paper is overall well written.
+There are small flaws that are
+correctable.
+3
+Somewhat comfortable
+reviewing (but not my
+area)
+1
+Personal
+notes
+Roles You are the creator and an author for this paper.
+Status Rejected
+Review manuscript Final manuscript Virtual Presenter Upload
+  
+CCNC 2027 main tracks review
+Rev.
+Overall
+Rating Relevance Novelty Technical Strength Presentation
+Reviewer
+Confidence
+A
+􏒲
+  
+Short Summary
+This paper proposes an intent based networking pipeline that translates plain English requests into structured flow rules and then performs 
+conflict detection using a symbolic, formal detector. The novelty is in the Large Language Model usage for intent to flow translation coupled with 
+formal methods for rule conflict detection and classification to minimize errors and improve the determinacy of the results. The paper evaluates 
+the proposed system across the four major open source Software Defined Networking controllers - Ryu, ONOS, OpenDaylight and Floodlight and 
+evaluates the results against the IBNBench dataset.
+Main Strengths (Reasons to Accept)
+The research addresses a pertinent issue and the usage of LLM for rule translation coupled with formal methods for conflict detection is a neat 
+approach. The experimental setup is comprehensive, evaluating the proposed system across four Software Defined networking controllers 
+utilizing the IBNBench benchmarking suite. The discussion and analysis of the obtained results are thoroughly presented.
+Main Weaknesses (Reasons to reject)
+There is not enough detail about the proposed system: in the case of the intent to flow translation, the authors provide a high level overview of 
+context provided to the Large Language Model and measures to reduce hallucinations but more detail can be provided in regard to this. The 
+authors do not provide detail about how the detected conflicts are classified into the five conflict categories mentioned in the paper.
+Detailed Comments
+The integration of Large Language Models with formal methods is a promising strategy to ease the management of flow rules in Software 
+Defined Networking controllers. The experimental set up is comprehensive and the authors have thoroughly analysed and discussed the results 
+obtained. However, more detail is needed about the system, there are some key questions about the proposed system that remain unaddressed 
+- specifically in regard to the conflict detector, the proposed system does not explain how the detected conflicts are classified. In regard to the 
+intent to flow translation component, more detail can be provided about the prompting strategy, how the model was augmented with additional 
+07/10/2026, 20:02 #413 (1571348731): LLM-Driven Intent-Based Networking: Translation Accuracy and Formal Conflict Detection Across SDN Contr…
+https://edas.info/showPaper.php?m=1571348731 2/3
+
+=== PAGE 3 ===
+Reject (50-
+75%)
+1
+Relevant 3
+Minor tweak of
+prior schemes
+1
+Significant flaws that may
+call key result of the paper
+into question
+1
+The paper is overall well written.
+There are small flaws that are
+correctable.
+3
+Comfortable reviewing the
+paper (close to my area)
+2
+Rev.
+Overall
+Rating Relevance Novelty Technical Strength Presentation
+Reviewer
+Confidence
+B
+EDAS at golf (Wed, 07 Oct 2026 19:42:23 +0000 GMT) [User 2589200 at 102.176.95.71 asagnfqpwkmv6KgpyDssIwAAAAQ] Request help
+context, specifically, how many translation samples were provided to the model for augmentation and how different strategies impacted the 
+accuracy of the flow rule translation output. Adding detailed descriptions about each component of the proposed system can improve the 
+strength of the paper.
+Short Summary
+The paper separates LLM-based intent-to-flow translation from a symbolic, controller-normalizing pairwise conflict detector. This decomposition 
+is sensible, but the detector largely instantiates established rule-overlap, priority, and action-comparison logic, while the translation component 
+performs poorly under exact match for three of the four controllers. The evaluation is small and benchmark-bound, and the claimed end-to-end 
+IBN pipeline is not validated through a complete live deployment.
+Main Strengths (Reasons to Accept)
+The paper clearly identifies that conflict checking should not be delegated blindly to the same LLM that generates a rule. Separating translation 
+from deterministic safety checking is a sound engineering principle, and the discussion candidly reports weak five-way conflict-type performance 
+and translation limitations. The manuscript is generally well organized and reports per-controller outcomes rather than only one aggregate score.
+Main Weaknesses (Reasons to reject)
+The claimed “formally specified” conflict detector is not presented with sufficient formal detail for verification or reproduction: the canonical rule 
+representation, match-space semantics, overlap test, priority/action logic, and treatment of controller-specific rule features are described only at 
+a high level. The main detector evaluation comprises only 234 rule pairs, and the translation evaluation contains about 50 examples per 
+controller; this is not sufficient to substantiate broad claims across SDN controllers or operational network configurations. Most importantly, the 
+authors state that full live deployment is blocked by a Ryu/Python/eventlet incompatibility, leaving only a minimal Ryu/Mininet conflict-blocking 
+demonstration and no complete end-to-end validation.
+Detailed Comments
+The central symbolic conflict-checking idea appears to be a direct application of known policy-conflict relations, and the paper should articulate 
+more precisely what technical advance is introduced beyond controller-specific normalization and implementation. The detector is called formally 
+specified, but the manuscript does not provide a formal rule language, complete definitions for every relation, pseudocode, or a proof that the 
+controller parsers preserve the relevant semantics. The strong binary F1 is based on only 234 benchmark pairs, while the five-way accuracy drops 
+to 40.7% and 44.4% on ONOS and OpenDaylight; attributing these results primarily to label ambiguity requires independent validation rather 
+than inspection-based argument alone. The translation component has zero exact-match accuracy for ONOS, OpenDaylight, and Floodlight, and 
+the proposed field-level soft-match metric is not sufficient by itself to establish that generated rules are semantically valid or safely deployable. 
+The end-to-end system latency is dominated by multi-second LLM translation, whereas the sub-millisecond result applies only to the symbolic 
+pairwise detector, so the paper should avoid implying sub-millisecond operation for the complete IBN pipeline. Finally, the lack of full live 
+deployment, coupled with evaluation only on pairwise benchmark rules rather than realistic evolving rule sets, leaves the practical safety and 
+interoperability claims insufficiently supported.
+07/10/2026, 20:02 #413 (1571348731): LLM-Driven Intent-Based Networking: Translation Accuracy and Formal Conflict Detection Across SDN Contr…
+https://edas.info/showPaper.php?m=1571348731 3/3

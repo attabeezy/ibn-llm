@@ -1,0 +1,52 @@
+2 of 4 - RELATED WORK; FORMAL MODEL (All figures and captions omitted; table displayed as text)
+
+2. RELATED WORK
+
+The paper is bordered by two lines of research, neither of which provide the working layer that we make quantitative. On the first line, LLM-based IBN work has quickly translated from natural language into flow rules for a series of controller targets [Fuad et al., 2024; Angi et al., 2025; Mekrache et al., 2024; Wang et al., 2025; Dzeparoska and Leon-Garcia, 2025; Lin et al., 2025]. Perhaps the most relevant to our evidence chain, Net Intent [Hossain and Aljoby, 2025], is a study of the IBNBench benchmark that compared many LLMs on Open Daylight and ONOS; its conflict decisions, however, are model outputs, and there is no measurement layer to check their correctness independently. We consider that benchmark only as a static, read-only snapshot of annotations: we do not compare model scores and make no latency claim relative to any single system.
+
+The second thread contains the verification machinery that could theoretically be placed below such a gate, though at another granularity. Anteater [Mai et al., 2011], Header Space Analysis [Kazemian et al., 2013], and Veri Flow [Khurshid et al., 2013] all consider network-wide reachability, forwarding loops, and invariants, while firewall and policy-anomaly systems reason about rule relationships at similar scales [Al-Shaer and Hamed, 2004; Khairi et al., 2021]. Our view of the problem is intentionally constrained in contrast: just two single-entry rules, one switch/table context recorded, closed-form match-space relationships, and a local interaction flag imported from a gate ingress point. None of these considers the network topology, virtual traversals of multi-table pipelines, or network-wide noninterference; none publish a fail-closed multi-format reader contract, let alone an orthodox log of the kinds of ingestion benchmark audit that the first thread imposes.
+
+3. FORMAL MODEL
+
+Formal: this layer makes every subsequent claim auditable: the meaning of a rule, the store of two rules, the output of the checker, all within an explicitly enforced profile. The center piece of the model is a canonical rule, its definition of feasible packet set based on explicit field domain knowledge, thus the interaction of two rules is a simple set comparison of packet sets and ordered actions. This section proceeds in order through the canonical rule and the restricting profile; packet-set semantics and prerequisite completion; the interaction predicate, along with the explanations and context indexing; and finally, the per-pair complexity granted by the profile.
+
+3.1 Canonical Rules and Scope
+
+All the comparisons that the checker makes are precise since the canonical form is deliberately narrow. A canonical rule is of the form
+
+r = (switch, table, priority, M, A),
+
+Where switch is a normalized identity or unknown, table is in [0, 254], priority is in [0, 65535], M assigns each of the n fields to a constraint, and A is an ordered list of actions. The model includes seven fields ethtype, ipv4src, ipv4dst, ipproto, icmpv4type, ethsrc, eth_dst, as well as the four TCP and UDP port fields. At most 12 fields are constrained and at most two canonical actions may occur, so that the profile is constant-bounded (Sec. 3.4).
+
+The action surface is closed for the same reason. Supported actions are DROP, a single OUTPUT(port), or a single QUEUE(qid), a single OUTPUT(port). And explicitly empty supported sequence is read as DROP, and order is preserved. Unknown actions, transformations of packets, groups, meters, VLAN and MPLS handling, IPv6 match fields, arbitrary masks, numeric ranges, and multi-table programs are all outside the profile, and are refused, thus ensuring that no accepted rule has a construct that the semantics cannot express exactly.
+
+3.2 Feasible Packets and Prerequisites
+
+Packet-set semantics answers the two questions that the bare canonical rule can't: what the rule refers to, and what happens if a rule's fields appear without the protocol prerequisites that they depend on. Let S(r) be the set of feasible packets that satisfy all match constraints. The IPv4 address and protocol fields are present only if eth_type=2048; TCP ports are present only for IPv4 protocol 6, UDP ports only for 17, and ICMPv4 type only for 1. Missing prerequisites are inserted and registered as assumptions before any relation is computed. A rule is invalid if its prerequisites are incompatible, or if it carries simultaneously incompatible transport fields. Completing a prerequisite is a bounded analysis decision, not an affirmation that a live controller would accept the original payload.
+
+With two valid packet sets, the match-space relation is computed in closed form and coordinate by coordinate - the identity which makes it deterministic. The relation Rel(r1, r2) is one of disjoint, equal, strict subset, strict superset or partial overlap, depending on whether S(r1) and S(r2) compare equal, contain each other strictly, or partially overlap when compared without the context of processing. Exact scalar and MAC constraints compare equal or disjoint; IPv4 CIDRs compare nested or disjoint; an omitted dimension denotes the universal domain; a dimension is disjoint when its constraints are disjoint, otherwise its relation is like coordinate containment, and it is partial overlap when the strict containment directions disagree. Prerequisite closure reveals protocol contradictions before the relation is evaluated.
+
+3.3 Interaction Explanations
+
+Thus, the interaction predicate combines three ingredients: the match-space relation, an ordered comparison of actions, and the direction of priority into one - the installationappropriate outcome. For a familiar common context, the binary interaction predicate is:
+
+Intersects(S1, S2) and ( differs(A1, A2) or S1 is contained in S2 or S2 is contained in S1 ).
+
+Actions are treated as ordered tuples of actions. When one rule installs actions with unequal priorities and they conflict at equal priority, the result is of indeterminate precedence, the case where installation order is not assumed. The canonical explanations resulting from the relation, action equality and priority direction are:
+
+- disjoint spaces -> disjoint
+- Confinement or equivalence, capable act of growth -> growth in cells
+- Partial overlap, diff actions -> partialoverlapsame-action (no interaction)
+- At any intersection, dissimilar action, equal priority -> ambiguous_precedence
+- Unequal spaces, different actions, unequal prioritization -> complete_shadowing
+- Strict containment, wider rule greater than -> complete_shadowing
+- Strict containment, narrower rule higher -> higherpriorityexception
+- Partial overlap, different actions, unequal priority -> partialoverlapdifferent_actions
+
+Original labels are maintained as annotations and are never used as ground-truth.
+
+Processing contexts are considered an explicit special case in case we never make a decision silently in the absence of data. Rules in previously known switch or table contexts have a differentprocessingcontexts flag and a false local interaction flag -- which is not a network-wide noninterference result. The frozen dataset adapter never produces binary prediction if the context is unknown; the snapshot has no switch identification, so no switch is frozen when provided. Pair-local same-switch tokens with source hash and row index use no labels and no prediction; they are a dataset assumption, not recovered control plane state.
+
+3.4 Complexity
+
+Cost of checking two rules Cost of checking two rules is O(F + A) time and O(F) space, with F the number of constrained fields and A the number of actions. Exact values and fixed-width IPv4 CIDRs: constant time. Fixed-width IPv4 CIDRs exact values: Constant time. Ternary IPv4 CIDRs: Constant time. Because our enforced profile takes 12 fields and 2 actions at most, pairwise checking will be a bounded constant-cost inside the profile. Cost of parsing Cost of parsing is O(B) in payload size, and O(n log n) where n is number of nodes in the explicit ODL action ordering. We claim no constant-time parsing, no scalability to arbitrary rule programs.

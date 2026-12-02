@@ -11,7 +11,6 @@ build/
 .env
 
 # Dataset (large, not tracked)
-data/ibnbench/
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
@@ -21,18 +20,12 @@ data/ibnbench/
 Thumbs.db
 
 # Track current documentation and research evidence; keep local manuscripts and archives ignored
-docs/*
-!docs/*.md
-!docs/results/
-docs/results/*
-!docs/results/research_v1/
-tmp/*
 
 # Release figures are paper figures; keep local like the manuscript
-figures/fig_release_*.png
 
 # LaTeX build intermediates
 *.aux
 *.log
 *.out
 *.synctex.gz
+tmp/miktex-*/

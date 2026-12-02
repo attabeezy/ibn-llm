@@ -1,0 +1,38 @@
+BATCH 3 OF 4 - CONTROLLER CONTRACTS AND VALIDATION, BENCHMARK AUDIT (figures and captions removed; actual table follows below)
+
+4. CONTROLLER CONTRACTS AND VALIDATION
+
+4.1 Fail-Closed Readers
+
+All four controller formats go into the checker via a reader whose contract is fail-closed, since a gentle approximation at parse-time could contaminate all upstream claims. The four readers will only accept the explicitly declared container, field, and actions. Missing or unknown keys, missing container-end, behavior flags outside the profile, and unsupported instructions are all rejected instead of being quietly lost. Defaults are only used for the explicit empty-action and no-treatment cases; they are never inferred by skipping the identifier. No effort is made to install rules onto a native controller.
+
+- Match fields – native for Ryu, ONOS, ODL, and Floodlight.
+- OUTPUT and DROP: This feature is supported on all four formats.
+- ‫OUTPUT in relation toQUEUE: suported on all four formats.
+- Switch identifier: dpid on Ryu deviceId on ONOS external on ODL switch on Floodlight.
+- Figures and ranking: native in all four formats.
+- Unknown Stated on all forms.
+
+4.2 Independent Finite Validation
+
+It is independent by construction, so a problem in the production detector cannot be concealed by a test that exercises identical code. There are 128 canonical rules in the validation corpus, not to mention a published reduced universe of packets. An independent reference interpreter enumerates the feasible packets and generates the same relation and explanation directly from the definition, without ever invoking the production detector. Ordered reference pairs are generated for every one of the 128 x 128 set of pairs, including order of presentation. All test cases succeed: 64 canonical pairs, 64 native encoded equivalents, 64 native rejection test vectors, 16K ordered reference pairs. The implementation is validated against its declared finite contract, but not universal equivalence on every packet or correctness on every controller version. The corpus and the enumeration and the reference pairs constitute the declared finite contract, all to which the results adhere.
+
+5. BENCHMARK AUDIT
+
+5.1 Frozen Inputs and Accounting
+
+The benchmark is frozen as evidence and all pairs in the snapshot are included whether forward or backwards. Released is based on the IBNBench Flow Conflict snapshot from existing conditions: 50 Ryu pairs, 74 ONOS pairs, 60 Open Daylight pairs, 50 Floodlight pairs–234 pairs in all. Four files are selected and pinned with their sha256 hashes and the reproduction runner will not proceed on missing or modified bytes. Original labels and source row order are kept, and every row has a assigned explicit result: analyzed, malformed, unsupported, invalid semantics, or unknown context. Rejected rows are voiced with reasons and never quietly disregarded so account always sums to full 234.
+
+In aggregate, we have analyzed 224/234 pairs (95.7%). The 10 rejections consist of 5 ill-formed inputs, 4 unsupported constructs, and 1 invalid-semantics case, with no rows classified as an unknown context. There were 18 Floodlight pairs, without conflict, placed in distinct switch or table contexts; these are noted as such and flagged as a false local interaction. By controller: the analyzed/rejected counts are: Ryu (47/3), ONOS (74/0), Open Daylight (55/5), and Floodlight (48/2). Using the preserved labels as ground truth: true-positives/true-negatives/false-negatives counts are: Ryu (30/17/0), ONOS (26/47/1), Open Daylight (16/38/1), and Floodlight (27/18/3); for an aggregate of 99 true-positives, 120 true-negatives, and 5 false-negatives. Precision is 1.000 for all controllers; Recall is 1.000 (Ryu), 0.963 (ONOS), 0.941 (Open Daylight), and 0.900 (Floodlight); producing F1 scores of 1.000, 0.981, 0.970, and 0.947 respectively; an aggregate precision 1.000, recall 0.952, and F1 0.975.
+
+Aggregate binary agreement: high, none of the misses is without a known explanation. Precision: 1.000 [0.963, 1.000] (95% Wilson CI); recall: 0.952 [0.892, 0.979]; F1: 0.975. No false positives. The five false negatives are all pairs for which the match spaces of the (originally disagreeing) original annotation are disjoint under the model. That is, a label/model disagreement that on its own does not make the annotation appear to be wrong.
+
+5.2 Label and Explanation Discrepancies
+
+Binary agreement is less difficult; it is in the five-way taxonomy that the checker and the benchmark part ways, such that the divergence is explicit. Five-way label agreement is 0.683 (71/104). This is a comparison of the canonical explanation with the preserved benchmark label and is not an adjudicated score of correctness. Redundancy is the most stable (22/22);Shadowing maps to complete shadowing in 15 of 17 cases, and Generalization maps to a higher-priority exception in 17 of 18 cases. Correlation and Imbrication are less stable because the benchmark taxonomy is not uniquely determined by the canonical relation.
+
+In order to keep the divergence auditable rather than anecdotal, the rows that were flagged are placed in a category that indicates that they are anomalies. There are 42 of the 234 pairings flagged that are placed in an anomaly category. Category A contains the 10 rejected rows, the top 10 last rejected lines. Category B contains the five disjoint-space pairs discussed above. Category C contains an undocumented Overlap label. Category D contains 15 strict-containment cases for which the original label is inconsistent with the direction of priority implied by the explanation. Category E contains 10 equal-space pairings where the label was Correlation. Category F contains one cross-layer case. The remaining 192 rows are well formed under the stated policy. These categories indicate differences; they do not make claims that they are benchmark errors.
+
+5.3 Sensitivity Views
+
+A cynic might wonder if this aggregate is an artifact of the one anomaly label, so the audit reports sensitivity views in parallel with the main one. The main view holds all 234 rows and all the original labels. A second, a priori view discards the one undocumented-label row; 223 pairs remain in analysis, with precision still at 1.000, recall at 0.951, F1 at 0.975, five-way agreement at 0.689 (71/103), and an additional 25 author-derived alternative labels with relation and priority evidence to support them. These are more exploratory than independent adjudication, so no "adjudicated" accuracy is reported. The concordance of the primary and model-compatible views suggests the aggregate isn't sustained by the undocumented label.

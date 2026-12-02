@@ -1,0 +1,312 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{orcidlink}
+\hypersetup{hidelinks}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{LLM-Driven Intent-Based Networking: Formal Conflict Detection over SDN Controllers}
+
+\author{
+\IEEEauthorblockN{Benjamin Ekow Attabra\textsuperscript{1\,\orcidlink{0009-0008-6963-5422}},
+Nafiu Webabe Mohammed\textsuperscript{1},
+Isaiah Lawerteh\textsuperscript{1},\\
+Isaac Kweku Boakye\textsuperscript{2\,\orcidlink{0000-0002-5870-8234}},\\
+Philip Ofori\textsuperscript{1},
+Vera Baiden\textsuperscript{1},
+Naa Norley Norteye\textsuperscript{1},
+Phoebe Dede Tetteh\textsuperscript{1},
+Kwotuah Mandela Wepeamo Kelly\textsuperscript{1}}
+\IEEEauthorblockA{\footnotesize
+\textsuperscript{1}Department of Telecommunications Engineering, Kwame Nkrumah University of Science and Technology (KNUST)\\
+\textsuperscript{2}Air Traffic Safety Engineering Department, Ghana Civil Aviation Authority\\
+Corresponding author: Benjamin Ekow Attabra (benjaminekowattabra@gmail.com)}
+}
+
+\maketitle
+
+\begin{abstract}
+Before a controller installs a new flow rule, it should be able to settle a bounded question: does the candidate overlap, duplicate, or contradict a rule already stored on the switch? In intent-based networking (IBN), large language models (LLMs) increasingly propose candidate rules, so rule provenance is stochastic; the interaction question, however, is a deterministic property of the packet-header spaces involved, and answering it correctly hinges on implicit, controller-specific rule semantics. We make the checker auditable through a canonical packet-set model, in closed form for two rules in one recorded switch and table context, which emits one of five match-space relations and a relation-based interaction explanation; strict fail-closed readers for the Ryu, ONOS, OpenDaylight, and Floodlight formats refuse unsupported constructs and return reasons; and an independent finite reference interpreter validates 64 canonical vectors, 64 equivalent native encodings, 64 rejection fixtures, and 16,384 ordered pairs over 128 rules. Auditing a frozen 234-pair snapshot of the IBNBench FlowConflict benchmark against its preserved annotations, 224 pairs are analyzed and 10 are rejected with reasons; the checker attains precision 1.000 [0.963, 1.000], recall 0.952 [0.892, 0.979], and F1 0.975, with all five binary false negatives involving match spaces judged disjoint; five-way label agreement is 0.683 (71/104), and 42 pairs carry neutral anomaly flags. Diagnostic ablations, per-stage timing, and a one-command offline reproduction route complete the evidence. Claims are bounded to the declared corpus and snapshot: they imply neither universal controller conformance, deployment safety, nor translation quality.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Intent-based networking, software-defined networking, flow-rule conflict detection, benchmark audit, reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+In SDN, an operator's intent ends up at the data plane as flow rules in a controller-specific representation, where what makes a candidate acceptable is how it interacts with the rules the switch already stores~\cite{refkreutz,refmckeown,refcasado}. SDN centralizes control-plane decision-making into a single program, yet operators still write rules directly and must figure out for themselves whether a new entry overlaps with, duplicates, or contradicts the current state. Configuration errors and conflicting rules have long been known as sources of availability and security issues at the packet level~\cite{refyin,reffortnox}. Intent-based networking (IBN) abstracts beyond individual rules~\cite{refleivadeas,refclemm,refpang,refjacobs}, but each intent boils down to a concrete rule, which is why a cheap, deterministic pairwise check remains the last line of defense before installation.
+
+That final gate gets less trustworthy on three grounds, all of which have emerged from the nature of candidate rule formation. First, candidate rules are now produced by translation from natural language carried out by LLMs~\cite{ref3,ref7}; the translation model is stochastic, so the rules it produces no longer have the backing of a human who reasons through every stored rule. Second, whether two rules interact is not a matter of belief but a logical consequence of the packet-header spaces they refer to; the failure mode of concern is therefore ambiguity in rule semantics, which each controller format encodes differently. Third, there is little help on the evaluation side: data-plane verifiers like Anteater and VeriFlow uphold network-wide invariants, but they are disproportionate for an ingestion gate, and benchmark conflict labels, such as IBNBench's~\cite{ref7}, are themselves model output whose accuracy is seldom checked. In this environment, a candidate-rule checker remains useful only if its semantics are explicit, its parser cannot quietly weaken them, and its quantitative measures are reproducible.
+
+This paper thus considers the pairwise checker as a bounded, measurable object of study, isolated from any translation model. Its semantics are expressed as a canonical rule model for two rules in one recorded switch/table context: packet-set denotation, explicit field domains, protocol prerequisites, ordered action comparison, and a relation-based interaction explanation closed over five match-space relations. Around the realization of that model we build an evidence chain that preserves the credibility of its measurements: strict readers for the Ryu, ONOS, OpenDaylight, and Floodlight representations, built to fail closed on unsupported constructs; an independent finite reference that verifies the implementation against an explicitly declared corpus; and a fully accounted audit of a frozen benchmark snapshot that preserves the original labeling and reports every difference rather than arbitrating it. This isolation allows intent translation to develop freely upstream while rule checking remains a deterministic, auditable process; the paper does not, by design, evaluate a translation model or claim that a symbolic interaction flag proves a violation of the operator's intent.
+
+The contributions are fourfold:
+\begin{enumerate}
+    \item \textbf{A bounded formal model.} We introduce canonical rules, feasible packet sets, prerequisite completion, the five match-space relations, ordered action equality, and a relation-based explanation for two rules in one logged context. Complexity is stated in terms of fields and actions, and constant cost can be assured only under the enforced profile.
+    \item \textbf{Strict multi-format readers.} We define fail-closed contracts for the Ryu, ONOS, OpenDaylight, and Floodlight encodings, so that constructs that are unsupported or ambiguous in these encodings are rejected with reasons rather than quietly approximated.
+    \item \textbf{Independent finite validation.} We validate the model against 64 canonical vectors, 64 equivalent native encodings, 64 rejection fixtures, and all 16,384 ordered reference pairs (self-pairs included) over the 128 rules. This provides finite evidence over a declared corpus --- not an exhaustive proof over all packets, and not an assertion of controller conformance.
+    \item \textbf{A reproducible benchmark audit.} We account for all 234 pairs of a pinned IBNBench FlowConflict snapshot, maintain the original labels, report coverage and disagreements in an unbiased manner, and accompany the results with diagnostic ablations, stage timing, and a single offline reproduction command.
+\end{enumerate}
+
+The rest of the paper follows the same structure: Sec.~\ref{sec:related} places the checker into the context of LLM translation and network-wide verification; Sec.~\ref{sec:model} states the formal boundary; Sec.~\ref{sec:contracts} defines the reader contracts and verifies them; Secs.~\ref{sec:audit} and~\ref{sec:diagnostics} describe the audit and its diagnostics; and Secs.~\ref{sec:limitations} and~\ref{sec:conclusion} keep track of the limitations and the conclusion that flows from the evidence.
+
+\section{Related Work}
+\label{sec:related}
+
+The paper is bordered by two lines of research, neither of which provides the checking layer we make measurable. On the first line, LLM-based IBN work has in quick succession translated natural language into flow rules for a series of controller targets~\cite{ref3,ref4,ref5,ref6,ref1,ref2}. The system most relevant to our evidence chain is NetIntent~\cite{ref7}, which introduced the IBNBench benchmark and evaluated many LLMs across OpenDaylight and ONOS; its conflict decisions, however, are model outputs, and there is no measurement layer to check their correctness independently. We treat that benchmark only as a frozen, read-only snapshot of annotations: we compare no model scores and make no latency claim against any single system.
+
+The second thread contains the verification machinery that could in principle be placed below such a gate, though at another granularity. Anteater~\cite{refanteater}, Header Space Analysis~\cite{refhsa}, and VeriFlow~\cite{refveriflow} all consider network-wide reachability, forwarding loops, and invariants, while firewall and policy-anomaly systems reason about rule relationships at similar scales~\cite{refalshaer,ref8}. Our view of the problem is intentionally narrower and complementary: just two single-entry rules, one recorded switch/table context, closed-form match-space relations, and a local interaction flag intended for an ingestion gate. We infer no network topology, walk no multi-table pipelines, and certify no network-wide noninterference; conversely, none of these systems publishes a fail-closed multi-format reader contract or a fully accounted benchmark audit of the kind the first thread demands.
+
+\section{Formal Model}
+\label{sec:model}
+
+The formal model is the layer that makes every downstream claim auditable: it fixes the meaning of a rule, what two rules can be to each other, and the output of the checker, all within an explicitly enforced profile. The centerpiece of the model is a canonical rule whose feasible packet set is defined over explicit field domains, so the interaction of two rules reduces to a closed-form comparison of packet sets and ordered actions. This section proceeds in order through the canonical rule and the profile that bounds it; packet-set semantics and prerequisite completion; the interaction predicate, along with its explanations and the treatment of contexts; and finally, the per-pair complexity granted by the profile.
+
+\subsection{Canonical Rules and Scope}
+
+All the comparisons that the checker makes are precise because the canonical form is deliberately narrow. A canonical rule is of the form
+\begin{equation}
+r = (\mathit{switch}, \mathit{table}, \mathit{priority}, M, A),
+\end{equation}
+where $\mathit{switch}$ is a normalized identity or unknown, $\mathit{table}\in[0,254]$, $\mathit{priority}\in[0,65535]$, $M$ assigns each field a constraint, and $A$ is an ordered list of actions. The modeled fields are in\_port, eth\_type, eth\_src, eth\_dst, ipv4\_src, ipv4\_dst, ip\_proto, icmpv4\_type, and the four TCP and UDP port fields. At most 12 fields are constrained and at most two canonical actions may occur, so that the profile is constant-bounded (Sec.~\ref{sec:complexity}).
+
+The action surface is closed for the same reason. Supported actions are DROP, a single OUTPUT(port), or a single QUEUE(qid) followed by a single OUTPUT(port). An explicitly empty supported sequence is read as DROP, and order is preserved. Unknown actions, transformations of packets, groups, meters, VLAN and MPLS handling, IPv6 match fields, arbitrary masks, numeric ranges, and multi-table programs are all outside the profile and are refused, thus ensuring that no accepted rule carries a construct that the semantics cannot express exactly.
+
+\subsection{Feasible Packets and Prerequisites}
+
+Packet-set semantics answer the two questions that the bare canonical rule cannot: what the rule refers to, and what happens if a rule's fields appear without the protocol prerequisites they depend on. Let $S(r)$ be the set of feasible packets that satisfy all match constraints. The IPv4 address and protocol fields are present only if eth\_type=2048; TCP ports are present only for IPv4 protocol 6, UDP ports only for 17, and ICMPv4 type only for 1. Missing prerequisites are inserted and registered as assumptions before any relation is computed. A rule is invalid if its prerequisites are contradictory, or if it carries simultaneously incompatible transport fields. Completing a prerequisite is a bounded analysis decision, not an affirmation that a live controller would accept the original payload.
+
+With two feasible packet sets, the match-space relation is computed in closed form and coordinate by coordinate, which is what makes it deterministic. The relation $\mathrm{Rel}(r_1,r_2)$ is one of \emph{disjoint}, \emph{equal}, \emph{strict subset}, \emph{strict superset}, or \emph{partial overlap}, and it compares $S(r_1)$ with $S(r_2)$ without regard to the processing context. Exact scalar and MAC constraints compare equal or disjoint; IPv4 CIDRs compare nested or disjoint; an omitted field denotes the universal domain. A dimension is disjoint when its constraints are disjoint; otherwise the relation follows coordinate containment, and it is partial overlap when the strict containment directions disagree. Prerequisite closure reveals protocol contradictions before the relation is evaluated.
+
+\subsection{Interaction Explanations}
+
+The interaction predicate combines three ingredients --- the match-space relation, an ordered comparison of actions, and the direction of priority --- into one installation-relevant verdict. For a known common context, the binary interaction predicate is
+\begin{equation}
+\mathrm{intersects}(S_1,S_2) \land
+\bigl(\mathrm{differs}(A_1,A_2) \lor S_1\subseteq S_2 \lor S_2\subseteq S_1\bigr).
+\end{equation}
+Actions are compared as ordered tuples. When two rules with different actions overlap at equal priority, the outcome is ambiguous precedence; installation order is not assumed. Table~\ref{tab:explanations} gives the canonical explanations, which follow from the relation, action equality, and priority direction. Original benchmark labels are maintained as annotations and are never used as ground truth.
+
+\begin{table}[t]
+\caption{Canonical interaction explanations.}
+\label{tab:explanations}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\columnwidth}>{\raggedright\arraybackslash}p{0.54\columnwidth}@{}}
+\toprule
+Condition & Explanation \\
+\midrule
+Disjoint spaces & Disjoint \\
+Containment or equality, equal actions & Redundancy \\
+Partial overlap, equal actions & Same action, no interaction \\
+Any intersection, different actions, equal priority & Ambiguous precedence \\
+Equal spaces, different actions, unequal priority & Complete shadowing \\
+Strict containment, broader rule higher & Complete shadowing \\
+Strict containment, narrower rule higher & Higher-priority exception \\
+Partial overlap, different actions, unequal priority & Partial-overlap interaction \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Processing contexts are treated as an explicit special case, so that no decision is ever made silently in the absence of information. Rules in different known switch or table contexts are treated as separate processing contexts and receive a false local interaction flag --- which is not a network-wide noninterference result. When the context is unknown, no binary prediction is issued. The ODL snapshot carries no switch identification, so the frozen dataset adapter supplies pair-local same-switch tokens keyed by source hash and row index. These tokens use no labels and no predictions; they are a dataset assumption, not recovered controller state.
+
+\subsection{Complexity}
+\label{sec:complexity}
+
+Checking two rules costs $O(F+A)$ time and $O(F)$ auxiliary space, where $F$ is the number of constrained fields and $A$ the number of actions. Exact values and fixed-width IPv4 CIDRs compare in constant time. Because the enforced profile admits 12 fields and at most two actions, pairwise checking is a bounded constant-cost operation inside the profile. Parsing costs $O(B)$ in payload size, with an $O(n\log n)$ term for explicit ODL action ordering. We claim neither constant-time parsing nor scalability to arbitrary rule programs.
+
+\section{Controller Contracts and Validation}
+\label{sec:contracts}
+
+\subsection{Fail-Closed Readers}
+
+Every controller format enters the checker through a reader whose contract is fail-closed, since a silent approximation at parse time would contaminate every later claim. Table~\ref{tab:contracts} summarizes the four readers. The four readers accept only their declared containers, fields, and actions. Unknown or missing keys, incomplete containers, behavioral flags outside the profile, and unsupported instructions are all rejected instead of being quietly lost. Recorded defaults are limited to the documented empty-action and omitted-treatment cases; they are never inferred from missing identifying fields. No effort is made to install rules onto a native controller.
+
+\begin{table}[t]
+\caption{Bounded reader contracts for the four formats.}
+\label{tab:contracts}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Contract & Ryu & ONOS & ODL & Floodlight \\
+\midrule
+Match fields & native & native & native & native \\
+OUTPUT / DROP & yes & yes & yes & yes \\
+QUEUE+OUTPUT & yes & yes & yes & yes \\
+Switch identity & dpid & deviceId & external & switch \\
+Table / priority & native & native & native & native \\
+Unknown constructs & reject & reject & reject & reject \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Finite Validation}
+
+Validation is independent by construction, so a defect in the production detector cannot be concealed by a test that exercises the same code. The validation corpus holds 128 canonical rules together with a published reduced universe of packets. Table~\ref{tab:validation} lists the required outcomes. An independent reference interpreter enumerates the feasible packets and derives the same relation and explanation directly from the formal definition, without ever invoking the production detector. Ordered reference pairs are generated for every one of the $128\times128$ combinations, self-pairs included. All required cases pass: 64 canonical pair vectors, 64 equivalent native encodings, 64 native rejection inputs, and 16,384 ordered reference pairs. The implementation is thereby validated against its declared finite contract; this does not prove equivalence for every packet or correctness for every controller version.
+
+\begin{table}[t]
+\caption{Independent finite validation outcomes.}
+\label{tab:validation}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Family & Cases & Passed \\
+\midrule
+Canonical pair vectors & 64 & 64 \\
+Equivalent native encodings & 64 & 64 \\
+Native rejection inputs & 64 & 64 \\
+Ordered reference pairs & 16,384 & 16,384 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Benchmark Audit}
+\label{sec:audit}
+
+\subsection{Frozen Inputs and Accounting}
+
+The audit treats the benchmark as frozen evidence and includes every pair in the snapshot, in either direction, forward or backward. The release draws on the existing IBNBench FlowConflict snapshot: 50 Ryu pairs, 74 ONOS pairs, 60 OpenDaylight pairs, and 50 Floodlight pairs --- 234 pairs in all. Four files are selected and pinned with their SHA-256 hashes, and the reproduction runner will not proceed on missing or modified bytes. Original labels and source row indices are kept, and every row receives an assigned explicit outcome: analyzed, malformed, unsupported, invalid semantics, or unknown context. Rejected rows are reported with reasons and never quietly disregarded, so the accounting always sums to the full 234.
+
+Coverage and binary outcomes are summarized in Table~\ref{tab:outcomes} and Fig.~\ref{fig:coverage}. In total, 224 of the 234 pairs are analyzed (95.7\%). The ten rejections consist of five ill-formed inputs, four unsupported constructs, and one invalid-semantics case, with no rows classified as unknown context. Eighteen non-conflicting Floodlight pairs sit in distinct switch or table contexts; these are noted as such and carry a false local interaction flag.
+
+\begin{table*}[t]
+\caption{Per-controller coverage and binary agreement with original labels.}
+\label{tab:outcomes}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Controller & Pairs & Analyzed & Rejected & TP & TN & FN & Precision & Recall & F1 \\
+\midrule
+Ryu & 50 & 47 & 3 & 30 & 17 & 0 & 1.000 & 1.000 & 1.000 \\
+ONOS & 74 & 74 & 0 & 26 & 47 & 1 & 1.000 & 0.963 & 0.981 \\
+OpenDaylight & 60 & 55 & 5 & 16 & 38 & 1 & 1.000 & 0.941 & 0.970 \\
+Floodlight & 50 & 48 & 2 & 27 & 18 & 3 & 1.000 & 0.900 & 0.947 \\
+\midrule
+Aggregate & 234 & 224 & 10 & 99 & 120 & 5 & 1.000 & 0.952 & 0.975 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Aggregate binary agreement is high, and none of the misses is without a known explanation. Precision is 1.000 with a 95\% Wilson interval of [0.963, 1.000], recall is 0.952 [0.892, 0.979], and F1 is 0.975, with no false positives. Each of the five false negatives involves a pair whose match spaces are disjoint under the model even though the original annotation marks it as conflicting. That is a label/model disagreement within the snapshot; on its own it does not make the annotation appear to be wrong.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\columnwidth]{fig_release_coverage.png}}
+\caption{Coverage and binary outcomes. (a) Analyzed pairs and rejection reasons per controller. (b) TP, TN, FN, and FP among analyzed pairs. Counts come from the frozen G3 evidence.}
+\label{fig:coverage}
+\end{figure}
+
+\subsection{Label and Explanation Discrepancies}
+
+Binary agreement is the less difficult part; it is in the five-way taxonomy that the checker and the benchmark part ways, so the divergence is measured explicitly. Five-way label agreement is 0.683 (71/104). This is a comparison of the canonical explanation with the preserved benchmark label, and it is not an adjudicated score of correctness. Fig.~\ref{fig:matrix} shows the full label/explanation matrix. Redundancy is the most stable category (22/22); Shadowing maps to complete shadowing in 15 of 17 cases, and Generalization maps to a higher-priority exception in 17 of 18 cases. Correlation and Imbrication are less stable because the benchmark taxonomy is not uniquely determined by the canonical relation.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\columnwidth]{fig_release_label_matrix.png}}
+\caption{Original benchmark labels versus canonical explanations for the 224 analyzed pairs. The matrix reports counts, not adjudicated errors.}
+\label{fig:matrix}
+\end{figure}
+
+In order to keep the divergence auditable rather than anecdotal, each flagged row is placed in a neutral anomaly category, and 42 of the 234 pairs receive a flag; Table~\ref{tab:anomalies} records this taxonomy. Category A contains the ten rejected rows. Category B contains the five disjoint-space pairs discussed above. Category C contains a single undocumented Overlap label. Category D contains 15 strict-containment cases for which the original label is inconsistent with the direction of priority implied by the explanation. Category E contains ten equal-space pairings labeled Correlation. Category F contains one cross-layer case. The remaining 192 rows are well formed under the stated policy. These categories indicate differences; they do not assert that the benchmark is in error.
+
+\begin{table}[t]
+\caption{Neutral anomaly flags in the frozen snapshot.}
+\label{tab:anomalies}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.07\columnwidth}>{\raggedright\arraybackslash}p{0.10\columnwidth}>{\raggedright\arraybackslash}p{0.73\columnwidth}@{}}
+\toprule
+Cat. & Count & Description \\
+\midrule
+A & 10 & Rejected rows: 5 malformed, 4 unsupported, 1 invalid \\
+B & 5 & Disjoint spaces annotated as conflicting \\
+C & 1 & Undocumented Overlap label \\
+D & 15 & Containment label/priority-direction difference \\
+E & 10 & Equal spaces labeled Correlation \\
+F & 1 & Cross-layer partial-overlap ambiguity \\
+-- & 192 & No flag under the stated policy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sensitivity Views}
+
+A skeptic might wonder whether the aggregate is an artifact of the one anomalous label, so the audit reports sensitivity views in parallel with the main one. The main view holds all 234 rows and all the original labels. A second, a priori view discards the single undocumented-label row; 223 pairs remain in analysis, with precision still at 1.000, recall at 0.951, F1 at 0.975, and five-way agreement at 0.689 (71/103). We additionally record 25 author-derived alternative labels supported by relation and priority evidence. These are exploratory rather than independent adjudication, so no adjudicated accuracy is reported. The concordance of the primary and model-compatible views suggests that the aggregate is not sustained by the undocumented label.
+
+\section{Diagnostics, Timing, and Reproduction}
+\label{sec:diagnostics}
+
+\subsection{Diagnostic Ablations}
+
+Two ablations probe whether strict enforcement actually changes outcomes on this snapshot or is merely for show. The first compares strict parsing with a captured legacy permissive path; the second turns off prerequisite completion and reruns the analysis. The question matters because the release numbers are produced under strict parsing: if the permissive path reached identical decisions, the fail-closed machinery would add cost without changing anything. Neither comparison is intended to be definitive, and legacy permissive output is never regarded as safe input. In the strict-versus-legacy comparison, strict parsing accepts 224 pairs and rejects 10, while the captured legacy path accepts 230 and rejects four. Six input pairs flip between the two paths; in all six cases, the legacy parser allowed an input that the strict reader declared unsupported or malformed. The second ablation turns prerequisite closure off: omitted completion inserts three assumptions yet changes no relation and no binary decision among the 224 analyzed pairs. This is clear evidence that the closure policy is not masking a large set of protocol contradictions in this snapshot. Taken together, the ablations show that strict enforcement changes a small, identified set of outcomes on this snapshot while prerequisite closure changes none among the analyzed pairs.
+
+\subsection{Stage Timing}
+
+Timing is reported to show what the safety property costs, not to claim end-to-end speed comparisons with other systems. The measurement setup performs one warm-up run and then five runs with 100 repetitions per accepted pair; file loading and console output are not timed. Two stages are timed separately for visibility --- parsing and normalization on one side, pairwise detection on the other --- with the combined path reported alongside. On the recorded Linux/WSL2 host, parsing and normalization take 0.724\,ms mean (0.526\,ms median, 1.643\,ms p95); pairwise detection takes 0.047\,ms mean (0.042\,ms median, 0.086\,ms p95); and the combined path takes 0.772\,ms mean (0.578\,ms median, 1.699\,ms p95); see Fig.~\ref{fig:timing}. These values are machine-specific: they describe this offline implementation on this host, they do not account for end-to-end network latency, and no cross-paper speedup is claimed.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\columnwidth]{fig_release_timing.png}}
+\caption{Stage timing for 224 accepted pairs: one warm-up pass, then five passes with 100 repeats per pair. The vertical axis is logarithmic because detection is much faster than parsing.}
+\label{fig:timing}
+\end{figure}
+
+\subsection{Reproduction}
+
+Reproducibility is achieved by tooling, not by declaration. {\raggedright
+The release contains one offline runner that verifies the interpreter and the pinned input hashes, runs the independent validation and the benchmark measurement, re-builds the audit, and checks the deterministic results against the checked-in baseline. The command is \mbox{\texttt{python scripts/run\_research\_validation.py}}, which writes to the release evidence directory by default. Since the results are compared against the checked-in baseline, a reproducing run either matches the recorded numbers or fails loudly. The path is offline from start to finish: the reproduction environment depends only on pandas and openpyxl, with LLM and controller packages optional and outside the path altogether; nothing in it invokes a model or touches a controller. A fresh checkout with no Git directory available completed on the recorded host, and the full offline suite passed 225 tests without any skips. Missing or hash-mismatched inputs fail before the analysis even starts.\par}
+
+\section{Discussion and Limitations}
+\label{sec:limitations}
+
+The evidence supports four bounded observations, each grounded in a design decision rather than in a general claim about SDN controllers; all four are specific to the stated corpus and snapshot. First, the checker considers every pair in the frozen snapshot and never falsely flags as conflicting a pair that the original labels mark non-conflicting. Second, the five false negatives are all due to disjoint packet spaces under the model. Third, five-way label agreement falls well below binary agreement, a gap explained by taxonomy and label/model differences rather than by a failure of binary detection. Fourth, applying strict parsing changes six predictions relative to the legacy path, which is why permissive output is not used for release evidence.
+
+The limits matter. We study one snapshot of 234 pairs from one host environment. The label data are nominal annotations, not independently adjudicated ground truth. The five-way taxonomy does not generalize beyond this benchmark, and Imbrication is not uniquely determined by the canonical semantics. The ODL context tokens are a dataset assumption rather than recovered controller state. The checker evaluates two rules in one logged context; it performs no whole-network reachability check, no multi-table traversal, and no deployment validation. Timing is offline, excluding file loading and output, so it is no basis for a deployment figure. Since the validation corpus is finite, the checker cannot rule out behavior on inputs outside it. Intent translation, live controller installation, and packet-level operational validation all lie outside this paper; they are not evidence for the claims made here.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented a reproducible, bounded exploration of pairwise SDN flow-rule interaction analysis across four controller representations. A canonical packet-set model and strict fail-closed readers give the checker explicit semantics and concrete rejection reasons. Independent finite validation covered the required vectors, encodings, rejection cases, and reference pairs. The offline runner reconstitutes the audit from start to finish, which is what makes the benchmark figures reproducible. The frozen 234-pair audit accounts for every row and yields precision 1.000, recall 0.952, F1 0.975, and five-way label agreement of 0.683, with all five binary false negatives traced to disjoint match spaces. Our results argue a modest conclusion: the checker performs correctly on its stated finite validation corpus, its benchmark results are reproducible, and its interaction explanations are open to inspection. No claim is made to universal controller conformance or to deployment safety. The natural continuations of this work follow the same bounded pattern: enlarging the validation corpus, adjudicating the flagged label/model disagreements with the benchmark authors, and studying multi-rule and multi-table scenarios in which the pairwise analysis serves as the innermost check.
+
+\begin{thebibliography}{00}
+\bibitem{refkreutz} D. Kreutz, F. M. V. Ramos, P. E. Verissimo, C. E. Rothenberg, S. Azodolmolky, and S. Uhlig, ``Software-Defined Networking: A Comprehensive Survey,'' \textit{Proc. IEEE}, vol. 103, no. 1, pp. 14--76, Jan. 2015.
+\bibitem{refmckeown} N. McKeown et al., ``OpenFlow: Enabling Innovation in Campus Networks,'' \textit{ACM SIGCOMM Comput. Commun. Rev.}, vol. 38, no. 2, pp. 69--74, Mar. 2008.
+\bibitem{refcasado} M. Casado, M. J. Freedman, J. Pettit, J. Luo, N. McKeown, and S. Shenker, ``Ethane: Taking Control of the Enterprise,'' in \textit{Proc. ACM SIGCOMM}, 2007, pp. 1--12.
+\bibitem{refyin} Z. Yin, X. Ma, J. Zheng, Y. Zhou, L. N. Bairavasundaram, and S. Pasupathy, ``An Empirical Study on Configuration Errors in Commercial and Open Source Systems,'' in \textit{Proc. 23rd ACM Symp. Operating Syst. Principles (SOSP)}, 2011, pp. 159--172.
+\bibitem{reffortnox} P. Porras, S. Shin, V. Yegneswaran, M. Fong, M. Tyson, and G. Gu, ``A Security Enforcement Kernel for OpenFlow Networks,'' in \textit{Proc. 1st ACM Workshop Hot Topics Softw. Defined Netw. (HotSDN)}, 2012, pp. 121--126.
+\bibitem{refleivadeas} A. Leivadeas and M. Falkner, ``A Survey on Intent-Based Networking,'' \textit{IEEE Commun. Surveys Tuts.}, vol. 25, no. 1, pp. 625--655, 1st Quart. 2023.
+\bibitem{refclemm} A. Clemm, L. Ciavaglia, L. Z. Granville, and J. Tantsura, ``Intent-Based Networking -- Concepts and Definitions,'' IRTF RFC 9315, Oct. 2022.
+\bibitem{refpang} Z. Pang et al., ``A Survey on Intent-Based Networking: Architecture, Key Technologies, and Challenges,'' \textit{IEEE Commun. Surveys Tuts.}, vol. 22, no. 4, pp. 2487--2515, 4th Quart. 2020.
+\bibitem{refjacobs} A. S. Jacobs et al., ``Refining Network Intents for Self-Driving Networks,'' in \textit{Proc. ACM SIGCOMM Workshop Self-Driving Netw. (SelfDN)}, 2018, pp. 15--21.
+\bibitem{refanteater} H. Mai, A. Khurshid, R. Agarwal, M. Caesar, P. B. Godfrey, and S. T. King, ``Debugging the Data Plane with Anteater,'' in \textit{Proc. ACM SIGCOMM}, 2011, pp. 290--301.
+\bibitem{refhsa} P. Kazemian, M. Chang, H. Zeng, G. Varghese, N. McKeown, and S. Whyte, ``Real Time Network Policy Checking Using Header Space Analysis,'' in \textit{Proc. 10th USENIX Symp. Netw. Syst. Design Implement. (NSDI)}, 2013, pp. 99--111.
+\bibitem{refveriflow} A. Khurshid, X. Zou, W. Zhou, M. Caesar, and P. B. Godfrey, ``VeriFlow: Verifying Network-Wide Invariants in Real Time,'' in \textit{Proc. 10th USENIX Symp. Netw. Syst. Design Implement. (NSDI)}, 2013, pp. 15--27.
+\bibitem{ref3} A. Fuad, A. H. Ahmed, M. A. Riegler, and T. \v{C}i\v{c}i\'{c}, ``An Intent-based Networks Framework based on Large Language Models,'' in \textit{Proc. IEEE NFV-SDN}, 2024.
+\bibitem{ref7} M. K. Hossain and W. Aljoby, ``NetIntent: Leveraging Large Language Models for End-to-End Intent-Based SDN Automation,'' \textit{IEEE Open J. Commun. Soc.}, vol. 6, pp. 10512--10541, 2025.
+\bibitem{ref4} A. Angi, A. Sacco, and G. Marchetto, ``LLNet: An Intent-Driven Approach to Instructing Softwarized Network Devices Using a Small Language Model,'' \textit{IEEE Trans. Netw. Service Manag.}, vol. 22, no. 4, pp. 3403--3418, 2025.
+\bibitem{ref5} A. Mekrache, A. Ksentini, and C. Verikoukis, ``Intent-Based Management of Next-Generation Networks: an LLM-Centric Approach,'' \textit{IEEE Network}, vol. 38, no. 5, pp. 29--36, 2024.
+\bibitem{ref6} D. Wang, R. Su, and S. Zhang, ``Next-Generation Networking: Enhancing Intent-Based Architectures with Large Language Models and Retrieval-Augmented Generation,'' in \textit{Proc. IEEE ICC}, 2025.
+\bibitem{ref1} K. Dzeparoska and A. Leon-Garcia, ``Intent-Based Management for Network Automation,'' in \textit{Proc. IEEE/IFIP Netw. Operations and Manag. Symp. (NOMS)}, 2025, pp. 1--7.
+\bibitem{ref2} C. Lin, Q. Huang, and Y. Lin, ``SentiNet: Semantic-Driven Intent Networking for SDN,'' in \textit{Proc. IEEE GLOBECOM}, 2025.
+\bibitem{refalshaer} E. Al-Shaer and H. Hamed, ``Discovery of Policy Anomalies in Distributed Firewalls,'' in \textit{Proc. IEEE INFOCOM}, 2004, pp. 2605--2616.
+\bibitem{ref8} M. H. H. Khairi, S. H. S. Ariffin, N. M. A. Latiff, and K. M. Yusof, ``Detection and Classification of Conflict Flows in SDN Using Machine Learning Algorithms,'' \textit{IEEE Access}, vol. 9, pp. 76024--76037, 2021.
+\end{thebibliography}
+
+\end{document}
